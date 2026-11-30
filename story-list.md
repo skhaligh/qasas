@@ -1,6 +1,6 @@
 # Qasas — story list
 
-111 stories (110 in the first plan, plus «درِ بزرگ», added in batch 2). Tell me changes by number ("drop 39", "swap 47 for R3", "make 14 6+").
+114 stories (110 in the first plan, plus «درِ بزرگ», added in batch 2). Tell me changes by number ("drop 39", "swap 47 for R3", "make 14 6+").
 
 **How to read the table**
 
@@ -62,11 +62,11 @@
 
 | # | عنوان | What happens | Source | Type | Age | |
 |---|---|---|---|---|---|---|
-| 41 | کودکی در صحرا | Baby Muhammad with Halimah in the desert, and the blessing he brought | سیره ابن هشام ج۱ · بحار ج۱۵ | T | 3+ | |
+| 41 | کودکی در صحرا | Halima takes the orphan baby no one wanted; her milk, the old camel, the thin donkey and the flock are all blessed | سیره ابن هشام ۱/۱۶۲–۱۶۴ · الخرائج (بحار ۱۵/۳۳۱) · کافی ۲/۱۶۱ (خواهر شیری) | T | 3+ | |
 | 42 | محمدِ امین (ص) و سنگ سیاه | The tribes quarrel over the Black Stone; the Trustworthy solves it with a cloak | کافی ج۴ ص۲۱۷–۲۱۸ · سیره ابن هشام ج۱ | H | 6+ | |
 | 43 | حضرت خدیجه (س)، اولین یار | The honest young trader, the caravan, and the first to believe | سیره ابن هشام ج۱ | T | 6+ | |
 | 44 | کوه حرا | His yearly retreat on Mount Hira, and "Read!"; the first three to pray | 96:1–5 · نهج‌البلاغه خطبهٔ ۱۹۲ · تفسیر قمی ج۲ · اعلام‌الوری ج۱ · بحار ج۱۸ | Q+H | 6+ | |
-| 45 | دعوت خویشان | The family meal; only a boy named Ali stands up | 26:214 · تاریخ طبری ج۲ · ارشاد مفید | Q+T | 6+ | |
+| 45 | دعوت خویشان | The meal for forty kinsmen; Abu Lahab scatters them; on the second day only the youngest, Imam Ali, stands | 26:214 · امالی طوسی ص۵۸۱–۵۸۳ · تاریخ طبری ۲/۳۱۹ · ارشاد مفید ۱/۴۸–۵۰ · علل‌الشرایع ۱/۱۷۰ | Q+H | 6+ | |
 | 46 | خورشید در دست راست | "Even if they put the sun in my right hand…" | سیره ابن هشام ج۱ | T | 6+ | |
 | 47 | مهاجران و پادشاه حبشه | Ja'far speaks before the just king; the king weeps at Sura Maryam | تفسیر قمی ج۱ ص۱۷۶–۱۷۸ · اعلام‌الوری ج۱ · سیره ابن هشام ج۱ · تهذیب ج۳ ص۱۸۶ · 19:25–26 · 5:83 | Q+T | 9+ | |
 | 48 | موریانه و پیمان‌نامه | Three hungry years in the valley; termites eat the unjust pact | سیره ابن هشام ج۱–۲ · بحار ج۱۹ | T | 9+ | |
@@ -82,6 +82,7 @@
 | 58 | سلام به بچه‌ها | Five habits he would never give up; one is greeting children | امالی صدوق مجلس ۱۷ · کافی ۶/۲۷۱ · کافی ۵/۸۶ · نهج‌البلاغه خطبه ۱۶۰ · مکارم‌الاخلاق ص ۱۶ | H | 3+ | |
 | 59 | سجدهٔ طولانی | A grandson climbs on his back in prayer, so he stays down; "what a good camel you have" | مناقب ۴/۲۴ · ارشاد مفید ۲/۲۸ · مناقب ۳/۳۸۷ (from Companions; no Imam chain) | H | 3+ | |
 | 60 | بوسهٔ پدرانه | "I have ten children and never kissed one." — "Who shows no mercy…" | روضةالواعظین ۲/۳۶۹ (no chain) · کافی ۶/۴۸ ح ۴ (حسن) · کافی ۶/۴۹–۵۰ · فقیه ۳/۴۸۳ | H | 3+ | |
+| 114 | هفت تکبیر | The Prophet carries little Husayn to the prayer and repeats the takbir seven times with him; he shortens a prayer for a crying child; how the Imams' children prayed | فقیه ۱/۳۰۵ ش۹۱۷ (صحیح) · علل‌الشرایع ۲/۳۳۲ · کافی ۶/۴۸ (حسن) · کافی ۳/۴۰۹ | H | 3+ | |
 | 61 | «هیزم با من» | On a journey each takes a job; the Prophet gathers the firewood | شرف‌المصطفی (خرگوشی) ۴/۳۷۸ · مکارم‌الاخلاق ص ۲۵۱ (no chain) | T | 3+ | ★ |
 | 62 | دو حلقه در مسجد | One circle prays, one learns; he sits with the learners; what the Prophet and Imam Baqir said about knowledge | منیة‌المرید ص۱۰۶ · بحار ج۱ · کافی ج۱ ص۳۰–۳۵ | H | 6+ | |
 | 63 | هیزم از بیابانِ خالی | "There is no firewood here" — yet a pile gathers: small wrongs add up | کافی ۲/۲۸۸، ح ۳ | H | 6+ | |
@@ -104,7 +105,7 @@
 | 73 | برادر و آهن داغ | Aqil asks for more from the public treasury | نهج‌البلاغه خطبهٔ ۲۲۴ · امالی صدوق ح۹۸۸ · کافی ج۸ ص۱۸۲ | H | 9+ | |
 | 74 | دو پیراهن | He buys two shirts and gives the better one to Qanbar | الغارات ج۱ ص۱۰۵ · مکارم‌الاخلاق · امالی صدوق مجلس ۴۷ · کافی ج۸ | H | 3+ | |
 | 75 | بار هستهٔ خرما | "A hundred thousand palm trees, God willing"; the spring at Yanbu' given to travellers | کافی ۵/۷۴ ح ۶ · کافی ۷/۵۴ ح ۹ (صحیح) · کافی ۸/۱۶۵ · نهج‌البلاغه نامه ۲۴ | H | 3+ | |
-| 76 | محراب کوفه | His last days, and his order to treat his attacker fairly | نهج‌البلاغه نامه ۴۷ · ارشاد مفید | T | 9+ | |
+| 76 | سحرِ کوفه | The night of 19 Ramadan; struck at the dawn prayer, his first order is food, water and fair treatment for his attacker; the will (renamed from «محراب کوفه»: the old books do not say "mihrab") | ارشاد مفید ۱/۹–۲۲ · قرب‌الاسناد ص۱۴۳ · نهج‌البلاغه نامه ۴۷ و ۲۳ · کافی ۷/۵۱ (صحیح) · امالی طوسی ص۳۶۵ | T | 9+ | |
 
 ### Hazrat Fatima (س) and the family
 
@@ -125,8 +126,9 @@
 | 84 | غلام و سگ | A servant shares his bread with a dog; Imam Hasan frees him and gives him the garden | بحار ج۴۳ ⚠ | T | 3+ | |
 | 85 | دستهٔ ریحان | A maid greets Imam Husayn with a bunch of basil and he frees her; "when greeted, answer with better" | 4:86 · کشف‌الغمّة ج۱ · نزهة‌الناظر · بحار ج۴۴ | H | 3+ | |
 | 86 | سفرهٔ فقیران | Imam Husayn sits down with poor men to share their bread, then invites them home | تفسیر عیاشی ۲/۲۵۷ (ذیل نحل ۲۳، no full chain) · بحار ۴۴/۱۸۹ | H | 3+ | |
-| 87 | آب برای لشکر تشنه | He gives water to the army sent to stop him, and to their horses | ارشاد مفید ج۲ · تاریخ طبری ج۵ | T | 6+ | |
-| 88 | بازگشت حُر | The commander who changed sides on the morning of Ashura | ارشاد مفید · لهوف | T | 9+ | |
+| 87 | آب برای لشکر تشنه | He gives water to the thousand riders sent to stop him, and to their horses; both sides pray behind him | ارشاد مفید ۲/۷۶–۸۰ · تاریخ طبری ۵/۴۰۰–۴۰۲ | T | 6+ | |
+| 88 | بازگشت حُر | "I see myself between Paradise and the Fire"; the commander who crossed over on the morning of Ashura | ارشاد مفید ۲/۹۹–۱۰۴ · تاریخ طبری ۵/۴۲۷–۴۲۸ · لهوف | T | 9+ | |
+| 113 | نمازِ ظهرِ عاشورا | One night's delay asked only for prayer; at noon in the battle: "this is the beginning of its time" | ارشاد مفید ۲/۹۰–۱۰۵ · تاریخ طبری ۵/۴۳۹ · لهوف · بحار ۴۵/۲۱ | T | 9+ | |
 | 89 | حضرت عباس (ع) و مشک آب | The water-carrier who would not drink before the children | ارشاد مفید · مقاتل‌الطالبیین · بحار ج۴۵ | T | 9+ | |
 | 90 | حضرت زینب (س)، بانوی صبر | "I saw nothing but beauty" | لهوف · بحار ج۴۵ | T | 9+ | |
 
@@ -145,12 +147,13 @@
 | 99 | مزرعه مرد بدزبان | Imam Kazim visits the farm of a man who insults him | ارشاد مفید ج۲ ص۲۳۳ · تاریخ بغداد ج۱۳ · بحار ج۴۸ · کافی ج۲ ص۱۰۷–۱۰۹ | T | 6+ | |
 | 100 | همه سرِ یک سفره | Imam Reza eats at one cloth with every servant | کافی ۸/۲۳۰، ح ۲۹۶ · عیون اخبار الرضا ۲/۱۵۹ و ۲/۱۸۴ · کافی ۶/۲۹۸ | H | 3+ | |
 | 101 | کاروان نیشابور | Thousands of pens wait by the camel litter for one hadith | عیون اخبار الرضا ج۲ · توحید صدوق | H | 6+ | |
+| 112 | نماز عیدِ امام رضا (ع) | He goes out to the Eid prayer barefoot, as the Prophet did; the city weeps and Ma'mun turns him back (was R9) | کافی ۱/۴۸۸–۴۹۰ ح۷ (صحیح) · عیون اخبار الرضا ۲/۱۵۰ · ارشاد مفید ۲/۲۶۴ | H | 9+ | |
 | 102 | مرد ناشناس در حمام | A man asks a stranger in the bathhouse to scrub his back; it is the Imam | مناقب ج۴ · بحار ج۴۹ ⚠ | T | 6+ | |
 | 103 | کودکی که فرار نکرد | The children run from the caliph's riders; young Jawad stays and explains why | مطالب‌السؤول ص ۳۰۴ · کشف‌الغمّة ۳/۱۳۵ · مناقب ۴/۳۸۸ (no chain, doubted; kept at the parent's request) | T | 3+ | ★ |
 | 111 | درِ بزرگ | Imam Reza's letter to his son: use the big door, carry gold and silver, give to whoever asks | کافی ۴/۴۳، ح ۵ (صحیح) · عیون اخبار الرضا ۲/۸ | H | 3+ | |
 | 104 | امام هادی (ع) و شیرها | The lions' enclosure | الخرائج و الجرائح · بحار ج۵۰ ⚠ | T | 6+ | |
 | 105 | زندانبان‌ها | Harsh guards are chosen for Imam Askari; they come out changed | کافی ج۱ · ارشاد مفید ج۲ | T | 9+ | |
-| 106 | نماز کودک | A small boy steps forward to lead his father's funeral prayer | کمال‌الدین صدوق | H | 6+ | |
+| 106 | نماز کودک | Three signs; the child pulls his uncle's cloak and leads his father's funeral prayer | کمال‌الدین صدوق ۲/۴۷۵–۴۷۶ (found written, no connected chain) · کافی ۱/۵۰۵ | T | 6+ | |
 
 ## D. Companions and the wise (107–110)
 
@@ -158,7 +161,7 @@
 |---|---|---|---|---|---|---|
 | 107 | سلمان در جستجوی حقیقت | A boy from Iran travels from teacher to teacher until Madina | سیره ابن هشام ج۱ · کمال‌الدین صدوق | T | 6+ | |
 | 108 | ابوذر، تنها در بیابان | His camel fails; he walks on alone to catch the caravan | سیره ابن هشام ج۴ · داستان راستان «وامانده قافله» | T | 6+ | |
-| 109 | بلال: «اَحَد، اَحَد» | Under the hot stone he says one word; later he calls the first azan | سیره ابن هشام ج۱–۲ | T | 6+ | |
+| 109 | بلال: «اَحَد، اَحَد» | Under the hot rock he says one word; the adhan comes by revelation and is taught to him; he calls it from the Ka'ba | سیره ابن هشام ۱/۳۱۷ · کافی ۳/۳۰۲ ح۲ (حسن) · فقیه ۱/۲۸۲–۲۹۸ · اعلام‌الوری (بحار ۲۱/۱۳۲) | H | 6+ | |
 | 110 | نصیحت‌های لقمان حکیم | A father's advice to his son | 31:12–19 · کافی ج۱ ص۱۶ · تفسیر قمی ج۲ | Q+H | 6+ | |
 
 ---
@@ -175,7 +178,7 @@
 | R6 | مباهله | 3:61 | 9+ |
 | R7 | هشام و فرزدق | مناقب · داستان راستان | 9+ |
 | R8 | عرق کار (امام کاظم در مزرعه) | کافی ج۵ · داستان راستان | 3+ |
-| R9 | نماز عید امام رضا | عیون اخبار الرضا · ارشاد | 9+ |
+| R9 | نماز عید امام رضا (now story 112) | عیون اخبار الرضا · ارشاد | 9+ |
 | R10 | امام حسین و اعرابی | مناقب · بحار ج۴۴ | 6+ |
 | R11 | گاو بنی‌اسرائیل | 2:67–73 | 9+ |
 | R12 | آهو و امام رضا — only the report in عیون اخبار الرضا, not the popular «ضامن آهو» version ⚠ | عیون اخبار الرضا ج۲ | 3+ |

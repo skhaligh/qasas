@@ -16,7 +16,7 @@ Then open http://localhost:4173. To install it on a phone or tablet (and use it 
 
 | Path | What |
 |---|---|
-| `story-list.md` | The 111 planned stories with sources. Single source for titles, ages and types. |
+| `story-list.md` | The planned stories with sources (114 so far; the list keeps growing). Single source for titles, ages and types. |
 | `content/stories/NNN.js` | One file per written story: Farsi and English text, pages, sounds, sources, questions. |
 | `content/catalog.js`, `content/ayat.js` | Generated. Do not edit by hand. |
 | `tools/build_catalog.py` | Rebuilds the two generated files. |

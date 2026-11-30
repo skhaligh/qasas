@@ -38,6 +38,11 @@ READY = {
     39: ("Dhul-Qarnayn and the Iron Wall", "zul6", 0), 47: ("The Migrants and the King of Habasha", "hbs1", 0),
     49: ("The Journey to Taʾif", "tyf4", 0), 73: ("The Brother and the Heated Iron", "aql2", 0),
     97: ("Too Much Profit", "sud3", 0),
+    # batch 6 (three prayer stories 112–114, and seven from the waiting list; Farsi and English)
+    112: ("Imam Reza’s Eid Prayer", "eid4", 0), 113: ("The Noon Prayer of Ashura", "ksh5", 0), 114: ("Seven Takbirs", "tkb2", 0),
+    41: ("A Child in the Desert", "hlm5", 0), 45: ("The Meal for the Kin", "dwt2", 0), 76: ("Dawn in Kufa", "kuf3", 0),
+    87: ("Water for the Thirsty Army", "abt3", 0), 88: ("The Return of Hurr", "hur2", 0),
+    106: ("The Child’s Prayer", "nmk3", 0), 109: ("Bilal: “One, One”", "bll3", 0),
 }
 rows, group = [], None
 for line in open(os.path.join(root, "story-list.md"), encoding="utf-8"):
@@ -54,7 +59,7 @@ for line in open(os.path.join(root, "story-list.md"), encoding="utf-8"):
             if READY[i][0]: r["en"] = READY[i][0]
             if READY[i][2]: r["caution"] = 1
         rows.append(r)
-assert len(rows) == 111, len(rows)
+assert len(rows) == 114, len(rows)
 groups = {"A": {"fa": "قرآن و پیامبران", "en": "Qur'an and the prophets"}, "B": {"fa": "پیامبر (ص)", "en": "The Prophet"},
           "C": {"fa": "اهل بیت (ع)", "en": "Ahl al-Bayt"}, "D": {"fa": "یاران و حکیمان", "en": "Companions and the wise"}}
 with open(os.path.join(root, "content", "catalog.js"), "w", encoding="utf-8") as f:
