@@ -43,6 +43,8 @@ READY = {
     41: ("A Child in the Desert", "hlm5", 0), 45: ("The Meal for the Kin", "dwt2", 0), 76: ("Dawn in Kufa", "kuf3", 0),
     87: ("Water for the Thirsty Army", "abt3", 0), 88: ("The Return of Hurr", "hur2", 0),
     106: ("The Child’s Prayer", "nmk3", 0), 109: ("Bilal: “One, One”", "bll3", 0),
+    # one more for ages 9+
+    48: ("The Termites and the Pact", "pmn5", 0),
 }
 rows, group = [], None
 for line in open(os.path.join(root, "story-list.md"), encoding="utf-8"):

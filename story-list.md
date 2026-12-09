@@ -69,7 +69,7 @@
 | 45 | دعوت خویشان | The meal for forty kinsmen; Abu Lahab scatters them; on the second day only the youngest, Imam Ali, stands | 26:214 · امالی طوسی ص۵۸۱–۵۸۳ · تاریخ طبری ۲/۳۱۹ · ارشاد مفید ۱/۴۸–۵۰ · علل‌الشرایع ۱/۱۷۰ | Q+H | 6+ | |
 | 46 | خورشید در دست راست | "Even if they put the sun in my right hand…" | سیره ابن هشام ج۱ | T | 6+ | |
 | 47 | مهاجران و پادشاه حبشه | Ja'far speaks before the just king; the king weeps at Sura Maryam | تفسیر قمی ج۱ ص۱۷۶–۱۷۸ · اعلام‌الوری ج۱ · سیره ابن هشام ج۱ · تهذیب ج۳ ص۱۸۶ · 19:25–26 · 5:83 | Q+T | 9+ | |
-| 48 | موریانه و پیمان‌نامه | Three hungry years in the valley; termites eat the unjust pact | سیره ابن هشام ج۱–۲ · بحار ج۱۹ | T | 9+ | |
+| 48 | موریانه و پیمان‌نامه | Three or four hungry years in the valley; Abu Talib guards the Prophet by night; the termite eats the unjust pact and leaves only God's name | اعلام‌الوری ۱/۱۲۵–۱۲۹ · مناقب ۱/۶۳–۶۶ · احتجاج ۱/۲۱۵ · نهج‌البلاغه نامه ۹ · سیره ابن هشام ۱/۳۵۰ و ۳۷۴ | T | 9+ | |
 | 49 | سفر طائف | Stones, a vineyard, a bunch of grapes, and a prayer instead of anger | اعلام‌الوری ج۱ ص۱۳۳–۱۳۶ · مناقب ج۱ ص۶۸ · سیره ابن هشام ج۱ ص۴۱۹–۴۲۱ · 21:107 | T | 9+ | |
 | 50 | سفر شبانه | The night journey to Masjid al-Aqsa and the heavens (kept to what the ayat say) | 17:1 · 53:1–18 | Q | 6+ | |
 | 51 | شب هجرت | Ali sleeps in the Prophet's bed so he can leave safely | 8:30 · 2:207 · امالی طوسی مجلس ۱۶ · خصال ج۲ · تفسیر قمی ج۱ · کافی ج۸ ص۳۴۰ | Q+H | 6+ | |
