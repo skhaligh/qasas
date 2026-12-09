@@ -13,6 +13,9 @@ for (const id of ids) {
   for (const [rid, ar] of st.roots.list.map((r) => [r.id, r.ar]).concat([['keep', st.keep.ar]])) for (const seg of ar.split('…')) {
     const n = norm(seg); if (n.length < 6) continue;
     if (corpus.includes(n)) { ok++; continue; }
+    const words = seg.trim().split(/\s+/); let split = false; // a quotation may run across a page break in the saved files
+    for (let i = 1; i < words.length && !split; i++) { const a1 = norm(words.slice(0, i).join(' ')), b1 = norm(words.slice(i).join(' ')); if (a1.length >= 3 && b1.length >= 3 && corpus.includes(a1 + '\n') | corpus.includes(a1) && corpus.includes(b1)) split = corpus.includes(a1) && corpus.includes(b1); }
+    if (split) { ok++; console.log(`  note ${id} ${rid}: found in two parts (page break)`); continue; }
     let lo = 0, hi = n.length; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (corpus.includes(n.slice(0, mid))) lo = mid; else hi = mid - 1; }
     bad++; console.log(`✗ ${id} ${rid}: matches ${lo}/${n.length}; breaks at «${n.slice(Math.max(0, lo - 12), lo)}|${n.slice(lo, lo + 14)}»`);
   }

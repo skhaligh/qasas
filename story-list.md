@@ -76,7 +76,7 @@
 | 52 | غار ثور | "Do not be sad, God is with us"; the spider's web at the cave mouth | 9:40 · سیره ابن هشام ۱/۴۸۵ · web: مسند احمد ۳۲۵۱، تفسیر قمی ۱/۲۷۶ | Q+T | 3+ | ★ |
 | 53 | شتر و مسجد مدینه | He waits at Quba for Imam Ali; the camel chooses; he pays the orphans for the land; all build the mosque together | کافی ج۸ ص۳۳۹ · اعلام‌الوری ج۱ · کافی ج۳ ص۲۹۵ | H | 3+ | |
 | 54 | پیمان برادری | Every migrant gets a brother in Madina; the Prophet chooses Ali | سیره ابن هشام ج۲ | T | 6+ | |
-| 55 | تیراندازان کوه اُحُد | The archers who left their post | 3:152–153 · سیره ابن هشام ج۳ | Q+T | 9+ | |
+| 55 | تیراندازان کوه اُحُد | Fifty archers at the mouth of the pass; "whether we win or lose, do not move"; they leave for the spoils and victory turns; Imam Ali stays | 3:152–155 · تفسیر قمی ۱/۱۱۰–۱۲۴ · علل‌الشرایع ۱/۷ · کافی ۸/۱۱۰ و ۸/۳۱۸ · مجمع‌البیان ۲/۸۲۴ | Q+H | 9+ | |
 | 56 | کندن خندق | Salman's idea; the Prophet digs with everyone, hungry like them | 33:9–11 · سیره ابن هشام ج۳ | Q+T | 6+ | |
 | 57 | ستون حنّانه | The palm trunk that cried when he moved to the minbar | الخرائج ج۱ · اعلام‌الوری ج۱ · مناقب ج۱ · تفسیر منسوب به امام عسکری (ع) · صحیح بخاری (مناقب) | H | 3+ | |
 | 58 | سلام به بچه‌ها | Five habits he would never give up; one is greeting children | امالی صدوق مجلس ۱۷ · کافی ۶/۲۷۱ · کافی ۵/۸۶ · نهج‌البلاغه خطبه ۱۶۰ · مکارم‌الاخلاق ص ۱۶ | H | 3+ | |
@@ -152,7 +152,7 @@
 | 103 | کودکی که فرار نکرد | The children run from the caliph's riders; young Jawad stays and explains why | مطالب‌السؤول ص ۳۰۴ · کشف‌الغمّة ۳/۱۳۵ · مناقب ۴/۳۸۸ (no chain, doubted; kept at the parent's request) | T | 3+ | ★ |
 | 111 | درِ بزرگ | Imam Reza's letter to his son: use the big door, carry gold and silver, give to whoever asks | کافی ۴/۴۳، ح ۵ (صحیح) · عیون اخبار الرضا ۲/۸ | H | 3+ | |
 | 104 | امام هادی (ع) و شیرها | The lions' enclosure | الخرائج و الجرائح · بحار ج۵۰ ⚠ | T | 6+ | |
-| 105 | زندانبان‌ها | Harsh guards are chosen for Imam Askari; they come out changed | کافی ج۱ · ارشاد مفید ج۲ | T | 9+ | |
+| 105 | زندانبان‌ها | The worst guards turn to prayer; the most hostile is humbled in a day; among the beasts he stands praying; he never says a word to them | کافی ۱/۵۰۸، ۵۱۲، ۵۱۳ · ارشاد مفید ۲/۳۲۹–۳۳۵ · اعلام‌الوری ۲/۱۴۰ | H | 9+ | |
 | 106 | نماز کودک | Three signs; the child pulls his uncle's cloak and leads his father's funeral prayer | کمال‌الدین صدوق ۲/۴۷۵–۴۷۶ (found written, no connected chain) · کافی ۱/۵۰۵ | T | 6+ | |
 
 ## D. Companions and the wise (107–110)
