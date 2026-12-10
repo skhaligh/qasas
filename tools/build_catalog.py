@@ -78,6 +78,12 @@ if os.path.exists(ayp):
     with open(os.path.join(root, "content", "ayat.js"), "w", encoding="utf-8") as f:
         f.write("// Qur'an text from Tanzil.net (simple, fully vowelled), fetched via api.alquran.cloud. Verbatim; do not edit.\n")
         f.write("export const A = " + json.dumps(ay, ensure_ascii=False, indent=1) + ";\n")
+# the pages search engines read (fa/N/, en/N/, the list inside index.html, sitemap.xml): tools/build_pages.mjs
+import subprocess, shutil
+if shutil.which("node"):
+    subprocess.run(["node", "--no-warnings", os.path.join(root, "tools", "build_pages.mjs")], check=True)
+else:
+    print("WARNING: node was not found, so the story pages and sitemap were NOT rebuilt.")
 # keep the offline list in sw.js in step with the written stories
 sw = os.path.join(root, "sw.js"); t = open(sw, encoding="utf-8").read()
 t = re.sub(r"\.\.\.\[[\d, ]+\]\.map", "...[" + ", ".join(str(i) for i in sorted(READY)) + "].map", t)
@@ -88,7 +94,7 @@ for d, _, fs in sorted(os.walk(root)):
     rel = os.path.relpath(d, root).replace(os.sep, "/")
     if not (rel == "." or rel.split("/")[0] in ("css", "js", "content", "fonts", "icons")): continue
     for f in sorted(fs):
-        if rel == "." and f not in ("index.html", "manifest.webmanifest"): continue
+        if rel == "." and f not in ("index.html", "privacy.html", "manifest.webmanifest"): continue
         if f.startswith("."): continue
         h.update((rel + "/" + f).encode()); h.update(open(os.path.join(d, f), "rb").read())
 h.update(re.sub(r"const CACHE = '[^']*';", "", t).encode())

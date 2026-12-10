@@ -1,6 +1,6 @@
 // Everything the family records stays on this device (localStorage). Export a backup from Settings.
 const KEY = 'qasas.v1';
-const DEF = { kids: [], log: [], recs: [], favs: {}, checked: {}, set: { night: null, vol: 0.7, amb: true, size: 1, who: 'all', src: false } };
+const DEF = { kids: [], log: [], recs: [], favs: {}, checked: {}, set: { night: null, vol: 0.7, amb: true, size: 1, who: 'all', src: false, count: true } };
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
 function read() {

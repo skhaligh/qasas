@@ -214,3 +214,18 @@ textarea { width: 100%; border-radius: 10px; border: 1.5px solid var(--line); ba
 .more[open] summary::after { content: '−'; }
 .more p { margin: 0.8em 0 0; }
 .more h5 { margin: 1.1em 0 0; color: var(--muted); font-size: 0.9em; }
+
+/* ---------- the text search engines read (index.html, fa/N/, en/N/) ---------- */
+/* Written into the page by tools/build_pages.mjs and replaced by the app as soon as it starts.
+   Hidden while the app is loading; shown as a plain readable page if scripts are off or the app fails to start. */
+.js .static { display: none; }
+.static { max-width: 720px; margin: 0 auto; padding: 20px 18px 60px; }
+.static h1 { font-size: 1.7rem; font-weight: 800; margin: 8px 0; }
+.static h2 { font-size: 1.15rem; margin: 22px 0 6px; }
+.static h3 { font-size: 0.95rem; color: var(--muted); margin: 14px 0 2px; }
+.static p, .static li { margin: 0 0 10px; }
+.static a { color: var(--lapis); text-decoration: underline; }
+.static [lang=ar] { font-size: 1.25em; line-height: 2.1; }
+.fulltext p, .fulltext ul { margin-top: 10px; }
+.fulltext ul { padding-inline-start: 20px; }
+.setv a, .about a { color: var(--lapis); text-decoration: underline; }

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آمار استفاده | قصص</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+<style>
+/* The owner's private usage page. Numbers come from the counter (api/qasas.js beside the Noorestan API); this page is never counted. */
+:root { --series: #257de0; }
+html[data-theme='night'] { --series: #338ced; }
+main { max-width: 980px; margin: 0 auto; padding: 18px 16px 60px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 14px; }
+.head h1 { font-size: 1.4rem; font-weight: 800; margin-inline-end: auto; }
+.card { background: var(--surface); border-radius: var(--r); padding: 14px 16px; box-shadow: inset 0 0 0 1px var(--line); margin-bottom: 14px; }
+.card h2 { font-size: 1rem; margin-bottom: 2px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.tile { background: var(--surface); border-radius: var(--r); padding: 12px 14px; box-shadow: inset 0 0 0 1px var(--line); }
+.tile b { display: block; font-size: 1.7rem; font-weight: 800; line-height: 1.3; }
+.tile span { display: block; font-size: 0.85rem; }
+.tile small { color: var(--muted); font-size: 0.75rem; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.two .card { margin: 0; }
+.two { margin-bottom: 14px; }
+/* daily bars: time runs left to right */
+.plot { position: relative; direction: ltr; margin-top: 10px; }
+.bars { display: flex; align-items: flex-end; gap: 2px; height: 130px; border-bottom: 1px solid var(--line); }
+.bars.dense { gap: 1px; }
+.bars i { flex: 1; min-width: 0; height: 100%; display: flex; align-items: flex-end; }
+.bars i::after { content: ''; display: block; width: 100%; height: var(--h); min-height: var(--min); background: var(--series); border-radius: 4px 4px 0 0; }
+.bars.dense i::after { border-radius: 2px 2px 0 0; }
+.bars i:hover::after, .bars i.on::after { filter: brightness(1.25); }
+.axis { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+.peak { position: absolute; top: -4px; left: 0; font-size: 0.72rem; color: var(--muted); }
+.tip { position: fixed; z-index: 9; pointer-events: none; background: var(--ink); color: var(--bg); border-radius: 8px; padding: 4px 10px; font-size: 0.8rem; white-space: nowrap; transform: translate(-50%, -130%); direction: rtl; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { padding: 6px 8px; text-align: start; border-top: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; font-size: 0.78rem; border-top: 0; }
+td.n, th.n { text-align: end; font-variant-numeric: tabular-nums; }
+td.t { white-space: normal; min-width: 150px; }
+.scroll { overflow-x: auto; }
+.meter { display: block; height: 6px; border-radius: 3px; background: var(--series); min-width: 2px; margin-top: 3px; }
+.rows > div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-top: 1px solid var(--line); font-size: 0.9rem; }
+.rows > div:first-child { border-top: 0; }
+.rows b { font-variant-numeric: tabular-nums; }
+.gate { max-width: 420px; margin: 12vh auto 0; }
+.gate input { width: 100%; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); padding: 9px 12px; margin: 8px 0 12px; direction: ltr; }
+.err { color: var(--terra); font-size: 0.9rem; }
+.note { color: var(--muted); font-size: 0.8rem; }
+details summary { cursor: pointer; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main id="page"></main>
+<script type="module">
+import { CATALOG } from './content/catalog.js';
+
+document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+const page = document.getElementById('page');
+const get = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const put = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* blocked */ } };
+// Same address the app counts to (js/count.js); 'qasas.api' points both at a local counter when testing.
+const API = (get('qasas.api') || 'https://api.noorestan.com/qasas/v1/track').replace(/track$/, 'stats');
+const KEY = 'qasas.statskey';
+const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fa = (n) => Number(n || 0).toLocaleString('fa-IR', { maximumFractionDigits: 1 });
+const pct = (a, b) => (b ? fa(Math.round((a / b) * 100)) + '٪' : '—');
+const dayFmt = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const day = (d) => dayFmt.format(new Date(d + 'T00:00:00Z'));
+const title = Object.fromEntries(CATALOG.map((s) => [s.id, s.fa]));
+let days = 30, tip = null;
+
+function gate(msg = '') {
+  page.innerHTML = `<form class="card gate"><h1>آمار استفادهٔ قصص</h1><p class="note">این صفحه فقط برای مدیر برنامه است. کلید دسترسی را وارد کنید.</p>
+    <input type="password" id="key" autocomplete="current-password" aria-label="کلید دسترسی" required>
+    ${msg ? `<p class="err">${msg}</p>` : ''}<button class="btn">ورود</button></form>`;
+  page.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); put(KEY, page.querySelector('#key').value.trim()); load(); });
+}
+
+async function load() {
+  const key = get(KEY);
+  if (!key) return gate();
+  if (!page.querySelector('.tiles')) page.innerHTML = '<p class="note">در حال دریافت…</p>';
+  let res;
+  try { res = await fetch(`${API}?days=${days}`, { headers: { 'x-stats-key': key }, cache: 'no-store' }); }
+  catch (e) { return gate('دریافت آمار ناموفق بود. اتصال را بررسی و دوباره تلاش کنید.'); }
+  if (res.status === 401) { put(KEY, null); return gate('کلید درست نیست.'); }
+  if (res.status === 429) return gate('تلاشِ نادرست زیاد بود. یک ربع دیگر دوباره امتحان کنید.');
+  if (res.status === 503) return gate('کلیدِ آمار هنوز روی سرور تنظیم نشده است (QASAS_STATS_KEY).');
+  if (!res.ok) return gate('سرور آمار پاسخ درستی نداد (' + res.status + ').');
+  draw(await res.json());
+}
+
+// One measure per chart, one bar per day. A day with a value always shows at least a sliver.
+function bars(series, field, unit) {
+  const max = Math.max(1, ...series.map((r) => r[field]));
+  return `<div class="plot"><span class="peak">${fa(max)}</span><div class="bars ${series.length > 45 ? 'dense' : ''}">${series.map((r) =>
+    `<i style="--h:${(r[field] / max) * 100}%;--min:${r[field] ? 2 : 0}px" data-tip="${day(r.day)}: ${fa(r[field])} ${unit}"></i>`).join('')}</div>
+    <div class="axis"><span>${day(series[0].day)}</span><span>${day(series[series.length - 1].day)}</span></div></div>`;
+}
+const rows = (pairs) => `<div class="rows">${pairs.map(([k, v, extra]) => `<div><span>${k}</span><b>${fa(v)}${extra ? ` <small class="note">${extra}</small>` : ''}</b></div>`).join('')}</div>`;
+
+function draw(d) {
+  const w = d.window, a = d.allTime, top = Math.max(1, ...d.stories.map((s) => s.opens));
+  const sum = (o) => Object.values(o).reduce((x, y) => x + y, 0);
+  const share = (o, k) => pct(o[k] || 0, sum(o));
+  page.innerHTML = `
+  <div class="head"><h1>آمار استفادهٔ قصص</h1>
+    <div class="seg" role="group" aria-label="بازه">${[7, 30, 90].map((n) => `<button class="${n === days ? 'on' : ''}" data-days="${n}">${fa(n)} روز</button>`).join('')}</div>
+    <button class="btn ghost" data-do="reload">تازه‌سازی</button><button class="btn ghost" data-do="out">خروج</button></div>
+
+  <div class="tiles">
+    <div class="tile"><b>${fa(d.active.today)}</b><span>بازدیدکنندهٔ امروز</span><small>۷ روز: ${fa(d.active.d7)} · ۳۰ روز: ${fa(d.active.d30)}</small></div>
+    <div class="tile"><b>${fa(a.visitors)}</b><span>همهٔ بازدیدکننده‌ها</span><small>از ${day(d.started)}</small></div>
+    <div class="tile"><b>${fa(a.returning)}</b><span>دوباره برگشته‌اند</span><small>${pct(a.returning, a.visitors)} از همه؛ در روزی دیگر</small></div>
+    <div class="tile"><b>${fa(a.readers)}</b><span>قصه را تا آخر خوانده‌اند</span><small>${pct(a.readers, a.visitors)} از همه؛ دست‌کم یک قصه</small></div>
+    <div class="tile"><b>${fa(a.finishes)}</b><span>قصهٔ تمام‌شده</span><small>از آغاز تا امروز</small></div>
+  </div>
+
+  <div class="two">
+    <section class="card"><h2>بازدیدکننده در هر روز</h2><p class="note">${fa(w.visitors)} نفر در ${fa(d.days)} روز · ${fa(w.fresh)} نفرِ تازه</p>${bars(d.series, 'visitors', 'بازدیدکننده')}</section>
+    <section class="card"><h2>قصهٔ تمام‌شده در هر روز</h2><p class="note">${fa(w.opens)} بار باز شد · ${fa(w.starts)} بار شروع شد · ${fa(w.ends)} بار به آخر رسید</p>${bars(d.series, 'ends', 'قصهٔ تمام‌شده')}</section>
+  </div>
+
+  <section class="card"><h2>قصه‌ها</h2><p class="note">در ${fa(d.days)} روز گذشته، به ترتیبِ بیشترین بازشدن. «از جستجو» یعنی کسی مستقیم روی صفحهٔ همان قصه وارد سایت شده است.</p>
+    ${d.stories.length ? `<div class="scroll"><table><thead><tr><th>قصه</th><th class="n">باز شد</th><th class="n">شروع شد</th><th class="n">تمام شد</th><th class="n">خواننده</th><th class="n">ستاره (از ۳)</th><th class="n">از جستجو</th></tr></thead><tbody>
+    ${d.stories.map((s) => `<tr><td class="t">${fa(s.id)}. ${esc(title[s.id] || '؟')}<span class="meter" style="width:${(s.opens / top) * 100}%"></span></td>
+      <td class="n">${fa(s.opens)}</td><td class="n">${fa(s.starts)}</td><td class="n">${fa(s.ends)}</td><td class="n">${fa(s.readers)}</td>
+      <td class="n">${s.ratings ? `${fa(s.stars)} <small class="note">(${fa(s.ratings)})</small>` : '—'}</td><td class="n">${fa(s.landings)}</td></tr>`).join('')}
+    </tbody></table></div>` : '<p class="note">هنوز قصه‌ای باز نشده است.</p>'}</section>
+
+  <div class="two">
+    <section class="card"><h2>چطور استفاده می‌کنند</h2>${rows([
+      ['در مرورگر', d.platform.web || 0, share(d.platform, 'web')], ['برنامهٔ نصب‌شده', (d.platform.pwa || 0) + (d.platform.android || 0), pct((d.platform.pwa || 0) + (d.platform.android || 0), sum(d.platform))],
+      ['با گوشی یا تبلت', d.device.mobile || 0, share(d.device, 'mobile')], ['با رایانه', d.device.desktop || 0, share(d.device, 'desktop')],
+      ['شروعِ قصه به فارسی', d.lang.fa || 0, share(d.lang, 'fa')], ['شروعِ قصه به انگلیسی', d.lang.en || 0, share(d.lang, 'en')],
+      ['نسخهٔ کوتاه', d.version.short || 0, share(d.version, 'short')], ['نسخهٔ کامل', d.version.full || 0, share(d.version, 'full')]])}</section>
+    <section class="card"><h2>از کجا آمده‌اند</h2><p class="note">سایتی که بازدیدکننده را به قصص فرستاده است.</p>
+      ${d.refs.length ? rows(d.refs.map((r) => [r.ref === 'direct' ? 'مستقیم یا برنامهٔ نصب‌شده' : `<span dir="ltr">${esc(r.ref)}</span>`, r.visits])) : '<p class="note">هنوز بازدیدی ثبت نشده است.</p>'}
+      <h2 style="margin-top:14px">امکانات</h2>${rows([['ضبطِ قصه با صدای خانواده', d.features.rec], ['گوش‌دادن به صدای ضبط‌شده', d.features.play], ['بازکردنِ منبعِ قصه', d.features.src]])}</section>
+  </div>
+
+  <section class="card"><details><summary>جدول روزانه</summary><div class="scroll"><table><thead><tr><th>روز</th><th class="n">بازدیدکننده</th><th class="n">تازه</th><th class="n">قصهٔ بازشده</th><th class="n">قصهٔ تمام‌شده</th></tr></thead><tbody>
+    ${d.series.slice().reverse().map((r) => `<tr><td>${day(r.day)}</td><td class="n">${fa(r.visitors)}</td><td class="n">${fa(r.fresh)}</td><td class="n">${fa(r.opens)}</td><td class="n">${fa(r.ends)}</td></tr>`).join('')}</tbody></table></div></details></section>
+  <p class="note">شمارش بی‌نام است: هر بازدیدکننده یک شمارهٔ تصادفی روی دستگاه خودش دارد؛ نام، سن، یادداشت، صدا و نشانیِ اینترنتی ذخیره نمی‌شود. کسی که شمارش را در تنظیمات خاموش کرده، شمرده نمی‌شود. هر روز به وقتِ جهانی (UTC) حساب می‌شود. ربات‌های شناخته‌شده شمرده نمی‌شوند.</p>`;
+}
+
+page.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.days) { days = +b.dataset.days; load(); }
+  if (b.dataset.do === 'reload') load();
+  if (b.dataset.do === 'out') { put(KEY, null); gate(); }
+});
+// hover (or tap) a bar to read its day and value
+function showTip(el) {
+  hideTip(); if (!el) return;
+  const r = el.getBoundingClientRect();
+  tip = Object.assign(document.createElement('div'), { className: 'tip', textContent: el.dataset.tip });
+  tip.style.left = Math.max(90, Math.min(innerWidth - 90, r.left + r.width / 2)) + 'px'; tip.style.top = r.top + 'px';
+  document.body.append(tip); el.classList.add('on');
+}
+function hideTip() { if (tip) tip.remove(); tip = null; page.querySelectorAll('.bars i.on').forEach((x) => x.classList.remove('on')); }
+page.addEventListener('pointermove', (e) => { const el = e.target.closest('.bars i'); if (!el) return hideTip(); if (!el.classList.contains('on')) showTip(el); });
+page.addEventListener('pointerleave', hideTip);
+addEventListener('scroll', hideTip, { passive: true });
+load();
+</script>
+</body>
+</html>

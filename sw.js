@@ -2,9 +2,9 @@
 // the app is served only from that cache, so an old page never runs with a mix of old and new files.
 // A new version arrives as a new worker (tools/build_catalog.py changes CACHE whenever any file changes);
 // when it takes over, the page reloads itself once (see the end of js/app.js).
-const CACHE = 'qasas-7b99c1b1ac';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/art.css', 'fonts/Vazirmatn-wght.woff2',
-  'js/app.js', 'js/audio.js', 'js/store.js', 'js/rec.js', 'js/art/lib.js', 'js/art/scenes.js', 'js/art/scenes2.js',
+const CACHE = 'qasas-7200e0ea51';
+const CORE = ['./', 'index.html', 'privacy.html', 'manifest.webmanifest', 'css/app.css', 'css/art.css', 'fonts/Vazirmatn-wght.woff2',
+  'js/app.js', 'js/audio.js', 'js/store.js', 'js/rec.js', 'js/count.js', 'js/art/lib.js', 'js/art/scenes.js', 'js/art/scenes2.js',
   'content/catalog.js', 'content/ayat.js', 'content/util.js', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 44, 45, 47, 48, 49, 51, 52, 53, 55, 57, 58, 59, 60, 61, 62, 63, 64, 66, 68, 69, 71, 73, 74, 75, 76, 77, 78, 79, 80, 82, 85, 86, 87, 88, 91, 92, 93, 94, 96, 97, 99, 100, 103, 105, 106, 109, 110, 111, 112, 113, 114].map((n) => `content/stories/${String(n).padStart(3, '0')}.js`)];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
@@ -15,7 +15,12 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(caches.open(CACHE).then(async (c) => {
     const hit = await c.match(req, { ignoreSearch: true });
     if (hit) return hit;
-    const res = await fetch(req, { cache: 'no-cache' });
+    // A story's own page (fa/4/, en/4/) is not kept offline: without a connection, open that story inside the app instead.
+    const res = await fetch(req, { cache: 'no-cache' }).catch(() => null);
+    if (!res) {
+      const m = req.mode === 'navigate' && new URL(req.url).pathname.match(/\/(?:fa|en)\/(\d+)\/(?:index\.html)?$/);
+      return m ? Response.redirect(new URL('./#/s/' + m[1], self.registration.scope).href, 302) : Response.error();
+    }
     if (res.ok) c.put(req, res.clone());
     return res;
   }));

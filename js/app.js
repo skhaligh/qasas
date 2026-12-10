@@ -3,6 +3,17 @@ import { scene, cover } from './art/scenes.js';
 import { CATALOG, GROUPS } from '../content/catalog.js';
 import { Store } from './store.js';
 import { Clips, Mic, Voice, toB64, fromB64 } from './rec.js';
+import { Count } from './count.js';
+
+window.__qasas = 1;   // tells the page's fallback timer that the app has started
+// The app's own folder, wherever the site is hosted, and the story page this visit landed on (fa/4/, en/4/), if any.
+const ROOT = new URL('../', import.meta.url).pathname;
+const html = document.documentElement;
+let PAGE = html.dataset.story ? { id: +html.dataset.story, lang: html.dataset.lang === 'en' ? 'en' : 'fa' } : null;
+const LANDED = PAGE;
+html.lang = 'fa'; html.dir = 'rtl';   // each view sets its own language and direction
+const pageUrl = (id, lang = 'fa') => `${ROOT}${lang}/${id}/`;
+const TITLE0 = document.title, HOME_TITLE = 'قصص | قصه‌های قرآنی و زندگی پیامبران و امامان برای کودکان';
 
 const app = document.getElementById('app');
 const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -26,8 +37,8 @@ const I = {
 };
 
 const T = {
-  fa: { next: 'بعدی', prev: 'قبلی', start: 'شروع قصه', short: 'کوتاه', full: 'کامل', min: 'دقیقه', prep: 'پیش از خواندن', words: 'واژه‌ها', care: 'حواستان باشد', roots: 'ریشهٔ قصه', ours: 'آنچه ما افزوده‌ایم', left: 'آنچه نیاورده‌ایم', talk: 'حرف بزنیم', lesson: 'درس قصه', keep: 'با هم تکرار کنیم', who: 'چه کسانی شنیدند؟', liked: 'چقدر دوستش داشتید؟', likedSolo: 'چقدر دوستش داشتی؟', note: 'یادداشت: بچه‌ها چه گفتند یا پرسیدند؟', save: 'ثبت و پایان', end: 'پایان قصه', srcOn: 'نمایش منبع', checked: 'خودم بازبینی کردم', caution: 'پیش از خواندن بدانید', page: 'صفحه', everyone: 'همه', back: 'بازگشت', strength: 'اعتبار', version: 'اندازه', lang: 'زبان', tapSound: 'برای صدا، روی این دکمه‌ها بزنید', gold: 'رنگ طلایی یعنی عینِ متنِ منبع', more: 'بیشتر بدانیم', moreSub: 'برای بزرگ‌ترها' },
-  en: { next: 'Next', prev: 'Back', start: 'Start the story', short: 'Short', full: 'Full', min: 'min', prep: 'Before you read', words: 'Words', care: 'Take care', roots: 'Roots of the story', ours: 'What we added', left: 'What we left out', talk: "Let's talk", lesson: 'The lesson', keep: 'Say it together', who: 'Who listened?', liked: 'How much did you like it?', likedSolo: 'How much did you like it?', note: 'Note: what did the children say or ask?', save: 'Save and finish', end: 'The end', srcOn: 'Show sources', checked: 'I have checked this myself', caution: 'Know this before reading', page: 'Page', everyone: 'Everyone', back: 'Back', strength: 'How solid', version: 'Length', lang: 'Language', tapSound: 'Tap these buttons for sound', gold: 'Gold ink marks words taken from the source', more: 'Learn more', moreSub: 'for older children' },
+  fa: { next: 'بعدی', prev: 'قبلی', start: 'شروع قصه', short: 'کوتاه', full: 'کامل', min: 'دقیقه', prep: 'پیش از خواندن', words: 'واژه‌ها', care: 'حواستان باشد', roots: 'ریشهٔ قصه', ours: 'آنچه ما افزوده‌ایم', left: 'آنچه نیاورده‌ایم', talk: 'حرف بزنیم', lesson: 'درس قصه', keep: 'با هم تکرار کنیم', who: 'چه کسانی شنیدند؟', liked: 'چقدر دوستش داشتید؟', likedSolo: 'چقدر دوستش داشتی؟', note: 'یادداشت: بچه‌ها چه گفتند یا پرسیدند؟', save: 'ثبت و پایان', end: 'پایان قصه', whole: 'متن کامل قصه (برای مرور)', srcOn: 'نمایش منبع', checked: 'خودم بازبینی کردم', caution: 'پیش از خواندن بدانید', page: 'صفحه', everyone: 'همه', back: 'بازگشت', strength: 'اعتبار', version: 'اندازه', lang: 'زبان', tapSound: 'برای صدا، روی این دکمه‌ها بزنید', gold: 'رنگ طلایی یعنی عینِ متنِ منبع', more: 'بیشتر بدانیم', moreSub: 'برای بزرگ‌ترها' },
+  en: { next: 'Next', prev: 'Back', start: 'Start the story', short: 'Short', full: 'Full', min: 'min', prep: 'Before you read', words: 'Words', care: 'Take care', roots: 'Roots of the story', ours: 'What we added', left: 'What we left out', talk: "Let's talk", lesson: 'The lesson', keep: 'Say it together', who: 'Who listened?', liked: 'How much did you like it?', likedSolo: 'How much did you like it?', note: 'Note: what did the children say or ask?', save: 'Save and finish', end: 'The end', whole: 'Full text of the story (to look over)', srcOn: 'Show sources', checked: 'I have checked this myself', caution: 'Know this before reading', page: 'Page', everyone: 'Everyone', back: 'Back', strength: 'How solid', version: 'Length', lang: 'Language', tapSound: 'Tap these buttons for sound', gold: 'Gold ink marks words taken from the source', more: 'Learn more', moreSub: 'for older children' },
 };
 const SEAL = {
   fa: { Q: 'قرآن', 'Q+H': 'قرآن و روایت', 'Q+T': 'قرآن و تاریخ', H: 'حدیث', T: 'نقل تاریخی' },
@@ -39,7 +50,7 @@ Object.assign(I, {
   send: '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 });
 // mode: 'read' (someone reads aloud) · 'rec' (recording a family voice) · 'play' (listening to one)
-const ui = { group: 'all', show: 'all', ver: 'full', lang: 'fa', page: 0, stars: 0, sheet: null, story: null, mode: 'read', rec: null, play: null, note: null, pick: false };
+const ui = { group: 'all', show: 'all', ver: 'full', lang: PAGE ? PAGE.lang : 'fa', page: 0, stars: 0, sheet: null, story: null, mode: 'read', rec: null, play: null, note: null, pick: false };
 const fmtT = (sec) => faNum(Math.floor(sec / 60) + ':' + String(Math.floor(sec % 60)).padStart(2, '0'));
 const langOf = (st) => (st.title.en && ui.lang === 'en' ? 'en' : 'fa');
 const MIC_MSG = 'برای ضبط، باید به میکروفون اجازه بدهید.';
@@ -74,7 +85,7 @@ function stateOf(s) {
 }
 function card(s) {
   const st = stateOf(s), parent = !solo();
-  return `<a class="card ${s.ready ? '' : 'soon'} ${st.n ? 'read' : ''}" href="#/s/${s.id}">
+  return `<a class="card ${s.ready ? '' : 'soon'} ${st.n ? 'read' : ''}" ${s.ready ? `href="${pageUrl(s.id)}" data-go="#/s/${s.id}"` : `href="#/s/${s.id}"`}>
     <div class="cover">${cover(s)}${st.n ? `<span class="done">${I.check}</span>` : ''}${st.fav ? `<span class="fav">${I.heart}</span>` : ''}${s.ready ? '' : '<span class="tag">به‌زودی</span>'}</div>
     <div class="meta"><span class="no">${faNum(s.id)}</span><h3>${esc(s.fa)}</h3></div>
     <div class="chips">${ageChip(s.age)}${parent ? sealChip(s.type) : ''}${s.en ? '<span class="chip en">EN</span>' : ''}${parent && s.caution ? '<span class="chip warn">!</span>' : ''}</div>
@@ -94,11 +105,12 @@ function tonight() {
 }
 
 // ---------- views ----------
-function header(active) {
+function header(active, lang = 'fa') {
   const night = document.documentElement.dataset.theme === 'night';
-  return `<header class="top"><a class="brand" href="#/"><b>قصص</b><span>قصه‌های راست، برای شب‌های ما</span></a>
-    <nav><a href="#/" class="${active === 'home' ? 'on' : ''}">قصه‌ها</a><a href="#/sky" class="${active === 'sky' ? 'on' : ''}">آسمانِ ما</a><a href="#/set" class="${active === 'set' ? 'on' : ''}">تنظیمات</a>
-    <button class="icon" data-act="night" title="روز / شب">${night ? '☀' : '☾'}</button></nav></header>`;
+  const w = lang === 'en' ? ['True stories for our nights', 'Stories', 'Our sky', 'Settings', 'Day / night'] : ['قصه‌های راست، برای شب‌های ما', 'قصه‌ها', 'آسمانِ ما', 'تنظیمات', 'روز / شب'];
+  return `<header class="top" ${lang === 'en' ? 'dir="ltr" lang="en"' : ''}><a class="brand" href="#/"><b>قصص</b><span>${w[0]}</span></a>
+    <nav><a href="#/" class="${active === 'home' ? 'on' : ''}">${w[1]}</a><a href="#/sky" class="${active === 'sky' ? 'on' : ''}">${w[2]}</a><a href="#/set" class="${active === 'set' ? 'on' : ''}">${w[3]}</a>
+    <button class="icon" data-act="night" title="${w[4]}">${night ? '☀' : '☾'}</button></nav></header>`;
 }
 function whoRow() {
   const who = set().who, kids = Store.d.kids;
@@ -121,7 +133,7 @@ function home() {
   const gp = [['all', 'همه'], ...Object.entries(GROUPS).map(([k, v]) => [k, v.fa])];
   const sh = [['all', 'همه'], ['ready', 'آماده'], ['unread', 'نخوانده'], ['read', 'خوانده'], ['fav', 'دلخواه'], ['small', 'برای کوچولوها']];
   return header('home') + `<main class="home">${whoRow()}
-    ${t ? `<a class="tonight" href="#/s/${t.id}"><div class="tart">${cover(t)}</div><div class="tinfo"><span class="k">${kid ? 'پیشنهاد برای تو' : 'قصهٔ امشب'}</span><h2>${esc(t.fa)}</h2><p>${ageChip(t.age)}${kid ? '' : sealChip(t.type)}<span class="go">بخوانیم ←</span></p></div></a>` : ''}
+    ${t ? `<a class="tonight" href="${pageUrl(t.id)}" data-go="#/s/${t.id}"><div class="tart">${cover(t)}</div><div class="tinfo"><span class="k">${kid ? 'پیشنهاد برای تو' : 'قصهٔ امشب'}</span><h2>${esc(t.fa)}</h2><p>${ageChip(t.age)}${kid ? '' : sealChip(t.type)}<span class="go">بخوانیم ←</span></p></div></a>` : ''}
     <div class="filters"><div class="row">${gp.map(([k, v]) => `<button class="pill sm ${ui.group === k ? 'on' : ''}" data-act="group" data-id="${k}">${v}</button>`).join('')}</div>
     <div class="row">${sh.filter(([k]) => !(kid && (k === 'ready' || k === 'small'))).map(([k, v]) => `<button class="pill sm ${ui.show === k ? 'on' : ''}" data-act="show" data-id="${k}">${v}</button>`).join('')}</div></div>
     <p class="count">${faNum(list.length)} قصه · ${faNum(readN)} تا خوانده شده</p>
@@ -137,6 +149,17 @@ function rootsPanel(st, c, lang) {
     ${r.ours ? `<h5>${t.ours}</h5><p>${esc(r.ours[lang] || r.ours.fa)}</p>` : ''}
     ${r.left ? `<h5>${t.left}</h5><p>${esc(r.left[lang] || r.left.fa)}</p>` : ''}
     <label class="checkrow"><input type="checkbox" data-chg="checked" ${chk ? 'checked' : ''}> ${t.checked}</label></details>`;
+}
+// The whole story on its first page, closed by default: a parent can look it over before reading aloud,
+// and it is what lets a search engine find the story by its words.
+const plain = (text) => esc(text).replace(/\{\{(.+?)\}\}/g, '<span class="q">$1</span>').replace(/\s*\[\[\w+\]\]/g, '').replace(/\s*\(\(.+?\)\)/g, '');
+function fullText(st, lang) {
+  const t = T[lang], more = st.more && (st.more[lang] || st.more.fa);
+  return `<details class="roots fulltext"><summary>${I.root}<span>${t.whole}</span></summary>
+    ${st.full.map((pg) => (pg[lang] || pg.fa).map((x) => `<p>${plain(x)}</p>`).join('')).join('')}
+    ${st.lesson ? `<h5>${t.lesson}</h5><p>${esc(st.lesson[lang] || st.lesson.fa)}</p>` : ''}
+    ${st.talk ? `<h5>${t.talk}</h5><ul>${(st.talk[lang] || st.talk.fa).map((q) => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}
+    ${more ? `<h5>${t.more}</h5>${more.map((x) => (x.startsWith('## ') ? `<h5>${esc(x.slice(3))}</h5>` : `<p>${plain(x)}</p>`)).join('')}` : ''}</details>`;
 }
 function voicesBox(c) {
   const recs = Store.d.recs.filter((r) => r.story === c.id), kid = solo();
@@ -158,7 +181,7 @@ function intro(c) {
   const lang = st.title.en && ui.lang === 'en' ? 'en' : 'fa', t = T[lang], dir = lang === 'en' ? 'ltr' : 'rtl';
   if (!st.short) ui.ver = 'full';
   const p = st.prep[lang] || st.prep.fa, fav = !!Store.d.favs[c.id], n = Store.entries(c.id, set().who).length;
-  return header('home') + `<main class="intro" dir="${dir}" lang="${lang}"><div class="hero">${scene(st.cover || c.cover)}</div><div class="body">
+  return header('home', lang) + `<main class="intro" dir="${dir}" lang="${lang}"><div class="hero">${scene(st.cover || c.cover)}</div><div class="body">
     <span class="no">${lang === 'fa' ? 'قصهٔ ' + faNum(c.id) : 'Story ' + c.id}${n ? ` · ${I.check} ${num(n, lang)}` : ''}</span>
     <h1>${esc(st.title[lang])}</h1>
     <p class="chips">${ageChip(c.age)}${kid ? '' : sealChip(c.type, lang)}<button class="chip favbtn ${fav ? 'on' : ''}" data-act="fav">${I.heart}</button></p>
@@ -173,7 +196,7 @@ function intro(c) {
     <section class="prep"><h4>${t.prep}</h4><p>${esc(p.gist)}</p>
       ${p.words && p.words.length ? `<h5>${t.words}</h5><dl>${p.words.map(([w, m]) => `<div><dt>${esc(w)}</dt><dd>${esc(m)}</dd></div>`).join('')}</dl>` : ''}
       ${p.care ? `<h5>${t.care}</h5><p>${esc(p.care)}</p>` : ''}</section>
-    ${rootsPanel(st, c, lang)}`}
+    ${rootsPanel(st, c, lang)}${fullText(st, lang)}`}
   </div></main>`;
 }
 
@@ -279,7 +302,10 @@ function settings() {
     <section class="about"><h3>دربارهٔ قصص</h3>
       <p>هر قصه از قرآن یا کتاب‌های کهن گرفته شده و با زبان ساده بازنویسی شده است. منبع و متن عربی هر قصه در بخش «ریشهٔ قصه» آمده است. چیزی به رویدادها افزوده نشده است.</p>
       <p>در تصویرها چهرهٔ پیامبران و امامان (ع) کشیده نمی‌شود. صداها فقط صدای طبیعت و محیط است.</p>
-      <p class="sub">متن قرآن: Tanzil.net (متن ساده، بدون تغییر). قلم: وزیرمتن (مجوز OFL).</p></section></main>`;
+      <p class="sub">متن قرآن: Tanzil.net (متن ساده، بدون تغییر). قلم: وزیرمتن (مجوز OFL).</p>
+      <p class="sub">قصص رایگان است. خواندن و پخش‌کردنِ قصه‌ها با ذکر نام «قصص» آزاد است؛ استفادهٔ تجاری نه. <a href="${ROOT}privacy.html#licence">مجوز</a></p></section>
+    <section><h3>حریم خصوصی</h3><p class="sub">همه‌چیزِ خانوادهٔ شما روی همین دستگاه می‌ماند. فقط بی‌نام می‌شماریم که کدام قصه‌ها خوانده می‌شوند. <a href="${ROOT}privacy.html">بیشتر</a></p>
+      <label class="line"><span>شمارشِ بی‌نام</span><input type="checkbox" data-chg="count" ${s.count !== false ? 'checked' : ''}></label></section></main>`;
 }
 
 // ---------- router ----------
@@ -291,6 +317,7 @@ async function keepAwake(on) {
   } catch (e) { /* not allowed right now */ }
 }
 function parse() {
+  if (PAGE && !location.hash) return { v: 'intro', id: PAGE.id };
   const h = location.hash.replace(/^#\/?/, '').split('/');
   if (h[0] === 's' && h[1]) return { v: h[2] === 'read' ? 'read' : 'intro', id: +h[1] };
   if (h[0] === 'sky') return { v: 'sky' };
@@ -328,20 +355,24 @@ async function syncVoice() {
 }
 async function go() {
   route = parse(); applyTheme();
+  if (PAGE && location.hash && route.id !== PAGE.id) { history.replaceState(null, '', ROOT + location.hash); PAGE = null; }
   const key = route.v + (route.id || '');
   if (route.v === 'intro' || route.v === 'read') {
     const c = byId[route.id];
     ui.story = c && c.ready ? await loadStory(c.id).catch(() => null) : null;
     if (route.v === 'read' && !ui.story) { location.hash = '#/s/' + route.id; return; }
-    if (key !== lastKey && route.v === 'read') { ui.page = 0; ui.stars = 0; ui.sheet = null; }
+    if (key !== lastKey && route.v === 'read') { ui.page = 0; ui.stars = 0; ui.sheet = null; ui.ended = false; }
   }
   if (route.v !== 'read') { Sound.stop(); keepAwake(false); leaveReader(); }
   if (key !== lastKey) ui.pick = false;
+  if (route.v === 'intro' && ui.story) Count.ev('open', { s: route.id, l: langOf(ui.story) }, 'open' + route.id);
   render(); if (key !== lastKey) window.scrollTo(0, 0); lastKey = key;
 }
 function render() {
   const c = byId[route.id];
   document.body.className = 'v-' + route.v;
+  // The tab's title: a story page keeps the title it was served with; elsewhere it follows the view.
+  document.title = PAGE && route.id === PAGE.id ? TITLE0 : (route.v === 'intro' || route.v === 'read') && ui.story ? `${ui.story.title[langOf(ui.story)]} | قصص` : HOME_TITLE;
   app.innerHTML = route.v === 'home' ? home() : route.v === 'intro' ? intro(c) : route.v === 'read' ? reader(c) : route.v === 'sky' ? sky() : settings();
   if (route.v === 'read') {
     const pages = pagesOf(ui.story), pg = pages[ui.page];
@@ -356,7 +387,10 @@ function render() {
 function turn(d) {
   const pages = pagesOf(ui.story), n = Math.max(0, Math.min(pages.length, ui.page + d));
   if (ui.mode === 'rec' && ui.rec && (Mic.on || (d > 0 && !ui.rec.takes[ui.page]))) return;
-  if (n !== ui.page) { ui.page = n; ui.sheet = null; render(); }
+  if (n !== ui.page) {
+    ui.page = n; ui.sheet = null; render();
+    if (n === pages.length && ui.mode !== 'rec' && !ui.ended) { ui.ended = true; Count.ev('end', { s: route.id, l: langOf(ui.story), ver: ui.ver }); }
+  }
 }
 
 // ---------- actions ----------
@@ -370,7 +404,7 @@ const ACT = {
   fav: () => { Store.toggleFav(route.id); render(); },
   ver: (el) => { ui.ver = el.dataset.id; render(); },
   lang: (el) => { ui.lang = el.dataset.id; render(); },
-  begin: () => { ui.mode = 'read'; Sound.unlock(); Sound.volume(set().vol); Sound.ambienceOn(set().amb); },
+  begin: () => { ui.mode = 'read'; Sound.unlock(); Sound.volume(set().vol); Sound.ambienceOn(set().amb); Count.ev('start', { s: route.id, l: langOf(ui.story), ver: ui.ver }); },
   // While a page is being recorded the sound button stays silent (the microphone would pick it up);
   // its moment is remembered and the sound is played again at that point when someone listens.
   cue: (el) => {
@@ -379,7 +413,7 @@ const ACT = {
     el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
   },
   amb: () => { Sound.unlock(); set().amb = !set().amb; Store.save(); Sound.ambienceOn(set().amb); render(); },
-  src: () => { set().src = !set().src; Store.save(); render(); },
+  src: () => { set().src = !set().src; Store.save(); render(); if (set().src) Count.ev('src', { s: route.id }, 'src' + route.id); },
   size: () => { const steps = [1, 1.15, 1.3, 0.9]; set().size = steps[(steps.indexOf(set().size) + 1) % steps.length] || 1; Store.save(); applyTheme(); },
   next: () => turn(1), prev: () => turn(-1),
   sheet: (el) => { ui.sheet = el.dataset.id; render(); },
@@ -392,6 +426,7 @@ const ACT = {
     if (ui.mode === 'play' && ui.play) entry.rec = ui.play.rec.by;
     if (ui.note && ui.note.on) await ACT.noteStop();
     if (ui.note && ui.note.clip) { const id = 'n' + Date.now().toString(36); try { await Clips.put('n:' + id, ui.note.clip); entry.voice = id; } catch (e) { /* storage full: keep the written entry */ } }
+    if (ui.stars) Count.ev('rate', { s: route.id, st: ui.stars });
     Store.log(entry); Sound.stop(); location.hash = '#/sky';
   },
   // ----- family voices -----
@@ -418,7 +453,7 @@ const ACT = {
   recSave: () => {
     const r = ui.rec; if (!r) return; const takes = Object.values(r.takes);
     Store.d.recs.push({ id: r.id, story: route.id, ver: ui.ver, lang: langOf(ui.story), by: r.by, t: Date.now(), pages: takes.length, dur: takes.reduce((a, x) => a + x.dur, 0) });
-    Store.save(); r.saved = true;
+    Store.save(); r.saved = true; Count.ev('rec', { s: route.id });
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     location.hash = '#/s/' + route.id;
   },
@@ -437,7 +472,7 @@ const ACT = {
   playRec: (el) => {
     const r = Store.d.recs.find((x) => x.id === el.dataset.id); if (!r) return;
     Sound.unlock(); Voice.prime(); Sound.volume(set().vol * 0.5); Sound.ambienceOn(set().amb);
-    ui.mode = 'play'; ui.play = { rec: r, paused: false, missing: false }; ui.ver = r.ver; ui.lang = r.lang;
+    ui.mode = 'play'; ui.play = { rec: r, paused: false, missing: false }; ui.ver = r.ver; ui.lang = r.lang; Count.ev('play', { s: r.story });
     playKey = ''; lastKey = ''; location.hash = `#/s/${r.story}/read`;
   },
   voiceToggle: () => {
@@ -478,9 +513,15 @@ const CHG = {
   vol: (el) => { set().vol = +el.value; Store.save(); Sound.volume(set().vol); },
   amb: (el) => { set().amb = el.checked; Store.save(); Sound.ambienceOn(set().amb); },
   src: (el) => { set().src = el.checked; Store.save(); },
+  count: (el) => { set().count = el.checked; Store.save(); },
   import: async (el) => { const f = el.files[0]; if (!f) return; try { if (!confirm('دفتر فعلی با این پشتیبان جایگزین شود؟')) return; Store.importText(await f.text()); applyTheme(); render(); } catch (e) { alert('این فایل، پشتیبانِ قصص نیست.'); } },
 };
-app.addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (el && ACT[el.dataset.act]) ACT[el.dataset.act](el, e); });
+app.addEventListener('click', (e) => {
+  const go = e.target.closest('a[data-go]');
+  if (go && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button)) { e.preventDefault(); location.hash = go.dataset.go; return; }
+  const el = e.target.closest('[data-act]'); if (el && ACT[el.dataset.act]) ACT[el.dataset.act](el, e);
+});
+app.addEventListener('toggle', (e) => { if (e.target.open && e.target.matches('details.roots:not(.fulltext)') && route.id) Count.ev('src', { s: route.id }, 'src' + route.id); }, true);
 app.addEventListener('change', (e) => { const el = e.target.closest('[data-chg]'); if (el && CHG[el.dataset.chg]) CHG[el.dataset.chg](el, e); });
 app.addEventListener('input', (e) => { const el = e.target.closest('input[type=range][data-chg]'); if (el && CHG[el.dataset.chg]) CHG[el.dataset.chg](el, e); });
 
@@ -507,6 +548,7 @@ if ('serviceWorker' in navigator && !['localhost', '127.0.0.1'].includes(locatio
   const reloadIfIdle = () => { if (fresh && !done && route.v !== 'read') { done = true; location.reload(); } };
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadWorker) { fresh = true; reloadIfIdle(); } });
   window.addEventListener('hashchange', () => setTimeout(reloadIfIdle, 0));
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.register(ROOT + 'sw.js').catch(() => {});
 }
+Count.visit(LANDED);
 go();

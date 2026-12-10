@@ -1,6 +1,6 @@
 # قصص (Qasas)
 
-A private, offline story companion: a parent reads grounded stories from the Qur'an and the lives of the prophets and Imams to their children, with pictures, ambient sound and a reading log. The app never narrates; the parent is the reader.
+A free, offline story companion: a parent reads grounded stories from the Qur'an and the lives of the prophets and Imams to their children, with pictures, ambient sound and a reading log. The app never narrates; the parent is the reader. Everything a family writes or records stays on their device; the app only counts usage anonymously (see `privacy.html`).
 
 ## Run it
 
@@ -19,7 +19,12 @@ Then open http://localhost:4173. To install it on a phone or tablet (and use it 
 | `story-list.md` | The planned stories with sources (114 so far; the list keeps growing). Single source for titles, ages and types. |
 | `content/stories/NNN.js` | One file per written story: Farsi and English text, pages, sounds, sources, questions. |
 | `content/catalog.js`, `content/ayat.js` | Generated. Do not edit by hand. |
-| `tools/build_catalog.py` | Rebuilds the two generated files. |
+| `tools/build_catalog.py` | Rebuilds the two generated files, then runs `tools/build_pages.mjs`. |
+| `tools/build_pages.mjs` | Builds what search engines read (needs Node): `fa/N/` and `en/N/` story pages, the story list inside `index.html`, `sitemap.xml`, `robots.txt`. |
+| `fa/`, `en/`, `sitemap.xml`, `robots.txt` | Generated. Do not edit by hand. |
+| `js/count.js` | Anonymous usage counting. Sends to the counter, which lives beside the Noorestan API (`api/qasas.js` in that project). |
+| `stats.html` | The owner's private usage page. Asks for the stats key. |
+| `privacy.html`, `LICENSE.md` | What families are told about privacy, and the licence (CC BY-NC 4.0). |
 | `js/art/` | Pictures, drawn in code (`lib.js` = shared pieces, `scenes.js` and `scenes2.js` = one function per picture). |
 | `js/audio.js` | Sounds, synthesised in the browser (no audio files). |
 | `js/app.js`, `js/store.js` | The app and the on-device reading log. |
@@ -51,7 +56,19 @@ Then open http://localhost:4173. To install it on a phone or tablet (and use it 
 
 The app is hosted on GitHub Pages from the `main` branch of `skhaligh/qasas`: push to `main` and the site updates in a minute or two. Always run `python3 tools/build_catalog.py` before pushing: it names the cache in `sw.js` after the content of the app's files, so any change gives installed copies a new version. An installed copy keeps running its current version until the new one has been fetched in full, then reloads itself once (never in the middle of a story or a recording).
 
+## Being found in search
+
+Every written story has its own address, `fa/N/` (and `en/N/` when it has English). That page is the app itself, opened on that story, with the story's text also written into the page so a search engine can read it. Inside the app the same text is on the story's first page under «متن کامل قصه». The public address of the site is one constant, `SITE`, at the top of `tools/build_pages.mjs`: when the site moves, change it, rebuild, and give the new `sitemap.xml` to Google Search Console.
+
+## Usage counting
+
+The app posts small anonymous events (opened, story opened / started / finished, stars, a few feature uses, the referring site) to `https://api.noorestan.com/qasas/v1/track`. The counter is a guest in the Noorestan API: its own file (`api/qasas.js`), its own database (`/data/qasas.sqlite`) and its own secret (`QASAS_STATS_KEY`), so the two apps' numbers never mix. Because the counter has its own address, counting keeps working when this site moves. `stats.html` shows the totals after asking for that key. A parent can switch counting off in Settings; nothing is counted on localhost. To test against a local counter, set `localStorage['qasas.api']` to its `/qasas/v1/track` address.
+
 ## Credits
 
 - Qur'an text: Tanzil Project (tanzil.net), "simple" text, quoted unchanged.
 - Font: Vazirmatn by Saber Rastikerdar and the Vazirmatn Project Authors, SIL Open Font License 1.1 (see `fonts/LICENSE.md`).
+
+## Licence
+
+Free to use and share with credit, not for commercial use: CC BY-NC 4.0. See `LICENSE.md` (the Qur'an text and the font have their own terms).
