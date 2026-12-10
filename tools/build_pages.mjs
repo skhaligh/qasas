@@ -114,7 +114,11 @@ ${r.left ? `<h3>${w.left}</h3>\n<p>${esc(pick(r.left))}</p>` : ''}
 }
 
 // ---- story pages ----
-for (const d of ['fa', 'en']) fs.rmSync(path.join(root, d), { recursive: true, force: true });   // both folders hold only generated pages
+// fa/ and en/ hold only generated pages. They are updated in place: a file is rewritten only when its content
+// changes, and whatever does not belong (a story that is gone, a stray copy) is removed at the end. Deleting and
+// recreating the folders on every build made a syncing Documents folder leave duplicates behind ("fa/1 3/").
+const put = (file, text) => { if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) fs.writeFileSync(file, text); };
+const wanted = { fa: new Set(), en: new Set() };
 const ready = CATALOG.filter((c) => c.ready), pages = [];
 for (const c of ready) {
   const file = `content/stories/${String(c.id).padStart(3, '0')}.js`;
@@ -122,8 +126,18 @@ for (const c of ready) {
   for (const lang of st.title.en ? ['fa', 'en'] : ['fa']) {
     const dir = path.join(root, lang, String(c.id));
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.html'), storyPage(c, st, lang));
+    put(path.join(dir, 'index.html'), storyPage(c, st, lang));
+    wanted[lang].add(String(c.id));
     pages.push({ c, st, lang, mod, both: !!st.title.en });
+  }
+}
+
+for (const lang of ['fa', 'en']) {
+  const dir = path.join(root, lang);
+  if (!fs.existsSync(dir)) continue;
+  for (const name of fs.readdirSync(dir)) {
+    if (!wanted[lang].has(name)) fs.rmSync(path.join(dir, name), { recursive: true, force: true });
+    else for (const f of fs.readdirSync(path.join(dir, name))) if (f !== 'index.html') fs.rmSync(path.join(dir, name, f), { recursive: true, force: true });
   }
 }
 
@@ -149,12 +163,12 @@ if (!index.includes(A) || !index.includes(B)) throw new Error('index.html has lo
 index = index.slice(0, index.indexOf(A) + A.length) + '\n' + list + '\n' + index.slice(index.indexOf(B));
 index = index.replace(/(<link rel="canonical" href=")[^"]*/, `$1${SITE}`).replace(/(<meta property="og:url" content=")[^"]*/, `$1${SITE}`)
   .replace(/(<meta property="og:image" content=")[^"]*/, `$1${SITE}icons/icon-512.png`).replace(/("url":")[^"]*(","inLanguage")/, `$1${SITE}$2`);
-fs.writeFileSync(indexFile, index);
+put(indexFile, index);
 
 // ---- sitemap.xml and robots.txt ----
 const newest = pages.reduce((a, p) => (p.mod > a ? p.mod : a), '2000-01-01');
 const entry = (p) => `  <url><loc>${url(p.lang, p.c.id)}</loc><lastmod>${p.mod}</lastmod>${p.both ? ['fa', 'en'].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${url(l, p.c.id)}"/>`).join('') : ''}</url>`;
-fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+put(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>${SITE}</loc><lastmod>${newest}</lastmod></url>
 ${pages.map(entry).join('\n')}
@@ -162,5 +176,5 @@ ${pages.map(entry).join('\n')}
 </urlset>
 `);
 // A robots file only counts at the top of a host; on a project address (…github.io/qasas/) it is ignored, and the sitemap is given to search engines by hand.
-fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /stats.html\nSitemap: ${SITE}sitemap.xml\n`);
+put(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /stats.html\nSitemap: ${SITE}sitemap.xml\n`);
 console.log('pages:', pages.length, `(${pages.filter((p) => p.lang === 'fa').length} fa, ${pages.filter((p) => p.lang === 'en').length} en)`, 'site:', SITE);
