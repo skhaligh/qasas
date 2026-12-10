@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /stats.html
-Sitemap: https://skhaligh.github.io/qasas/sitemap.xml
+Sitemap: https://qasas.noorestan.com/sitemap.xml
