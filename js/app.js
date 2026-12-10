@@ -107,7 +107,7 @@ function tonight() {
 // ---------- views ----------
 function header(active, lang = 'fa') {
   const night = document.documentElement.dataset.theme === 'night';
-  const w = lang === 'en' ? ['True stories for our nights', 'Stories', 'Our sky', 'Settings', 'Day / night'] : ['قصه‌های راست، برای شب‌های ما', 'قصه‌ها', 'آسمانِ ما', 'تنظیمات', 'روز / شب'];
+  const w = lang === 'en' ? ['True stories for our nights', 'Stories', 'Our sky', 'Settings', 'Day / night'] : ['شهر قصه‌های راست', 'قصه‌ها', 'آسمانِ ما', 'تنظیمات', 'روز / شب'];
   return `<header class="top" ${lang === 'en' ? 'dir="ltr" lang="en"' : ''}><a class="brand" href="#/"><b>قصص</b><span>${w[0]}</span></a>
     <nav><a href="#/" class="${active === 'home' ? 'on' : ''}">${w[1]}</a><a href="#/sky" class="${active === 'sky' ? 'on' : ''}">${w[2]}</a><a href="#/set" class="${active === 'set' ? 'on' : ''}">${w[3]}</a>
     <button class="icon" data-act="night" title="${w[4]}">${night ? '☀' : '☾'}</button></nav></header>`;
