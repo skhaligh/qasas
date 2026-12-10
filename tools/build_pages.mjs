@@ -10,7 +10,7 @@ import { execSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // The public address of the site. Change this one line when the site moves, then rebuild.
-const SITE = 'https://qasas.noorestan.com/';
+const SITE = 'https://skhaligh.github.io/qasas/';
 const LICENCE = 'https://creativecommons.org/licenses/by-nc/4.0/';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -161,6 +161,6 @@ ${pages.map(entry).join('\n')}
   <url><loc>${SITE}privacy.html</loc></url>
 </urlset>
 `);
-// A robots file only counts at the top of a host (it does at qasas.noorestan.com; it would not under …github.io/qasas/).
+// A robots file only counts at the top of a host; on a project address (…github.io/qasas/) it is ignored, and the sitemap is given to search engines by hand.
 fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /stats.html\nSitemap: ${SITE}sitemap.xml\n`);
 console.log('pages:', pages.length, `(${pages.filter((p) => p.lang === 'fa').length} fa, ${pages.filter((p) => p.lang === 'en').length} en)`, 'site:', SITE);
