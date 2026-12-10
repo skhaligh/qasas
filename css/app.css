@@ -235,3 +235,8 @@ textarea { width: 100%; border-radius: 10px; border: 1.5px solid var(--line); ba
 .fulltext p, .fulltext ul { margin-top: 10px; }
 .fulltext ul { padding-inline-start: 20px; }
 .setv a, .about a { color: var(--lapis); text-decoration: underline; }
+
+/* ---------- "we have moved" note, shown only at the old address after the move ---------- */
+.moved { margin: 12px 16px 0; padding: 12px 16px; border-radius: var(--r); background: var(--goldbg); box-shadow: inset 0 0 0 1.5px var(--gold); max-width: 900px; }
+.moved p { margin: 0 0 6px; font-size: 0.92rem; }
+.moved .rowbtn { margin-top: 8px; }

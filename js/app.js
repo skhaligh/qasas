@@ -105,12 +105,45 @@ function tonight() {
 }
 
 // ---------- views ----------
+// ---------- the site has moved ----------
+// Qasas started at …github.io/qasas/ and now lives at NEW_HOME. Once the move is made, the old address answers
+// every request with a redirect, so a copy that is installed there (or kept by its offline worker) can no longer
+// update itself. It notices the redirect here and says so. A visitor with nothing saved is simply sent on.
+const NEW_HOME = 'https://qasas.noorestan.com/';
+let moved = false;
+async function checkMoved() {
+  const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+  if (local ? location.search !== '?moved' : !location.hostname.endsWith('.github.io')) return;   // ?moved: try the notice on a development machine
+  try {
+    // CNAME does not exist at the old address before the move (404); after it, the request is redirected.
+    const r = local ? { type: 'opaqueredirect' } : await fetch(ROOT + 'CNAME', { redirect: 'manual', cache: 'no-store' });
+    if (r.type !== 'opaqueredirect') return;
+  } catch (e) { return; }
+  moved = true; applyMoved();
+}
+function applyMoved() {
+  if (!moved || route.v === 'read') return;   // never in the middle of a story; go() calls this again afterwards
+  const d = Store.d, hasData = d.log.length || d.kids.length || d.recs.length || Object.keys(d.favs).length;
+  const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (hasData || installed) { if (!app.querySelector('.moved')) render(); return; }
+  // Nothing to lose: let go of this address's offline copy and continue at the new one.
+  const to = NEW_HOME + (PAGE ? `${PAGE.lang}/${PAGE.id}/` : location.hash);
+  moved = false;
+  Promise.resolve().then(async () => {
+    try { const reg = await navigator.serviceWorker.getRegistration(); if (reg) await reg.unregister(); for (const k of await caches.keys()) await caches.delete(k); } catch (e) { /* go anyway */ }
+    location.replace(to);
+  });
+}
+const movedNote = () => (moved ? `<div class="moved" dir="rtl" lang="fa"><p><b>قصص به نشانی تازه رفته است:</b> <span dir="ltr">qasas.noorestan.com</span></p>
+  <p>قصه‌های تازه فقط آنجا می‌آیند. دفترتان همین‌جا می‌ماند؛ برای بردنش، اول پشتیبان بگیرید و در نشانی تازه از «تنظیمات» بازگردانید.</p>
+  <div class="rowbtn"><button class="btn ghost" data-act="export">گرفتن پشتیبان</button><a class="btn" href="${NEW_HOME}">رفتن به نشانی تازه</a></div></div>` : '');
+
 function header(active, lang = 'fa') {
   const night = document.documentElement.dataset.theme === 'night';
   const w = lang === 'en' ? ['True stories for our nights', 'Stories', 'Our sky', 'Settings', 'Day / night'] : ['شهر قصه‌های راست', 'قصه‌ها', 'آسمانِ ما', 'تنظیمات', 'روز / شب'];
   return `<header class="top" ${lang === 'en' ? 'dir="ltr" lang="en"' : ''}><a class="brand" href="#/"><b>قصص</b><span>${w[0]}</span></a>
     <nav><a href="#/" class="${active === 'home' ? 'on' : ''}">${w[1]}</a><a href="#/sky" class="${active === 'sky' ? 'on' : ''}">${w[2]}</a><a href="#/set" class="${active === 'set' ? 'on' : ''}">${w[3]}</a>
-    <button class="icon" data-act="night" title="${w[4]}">${night ? '☀' : '☾'}</button></nav></header>`;
+    <button class="icon" data-act="night" title="${w[4]}">${night ? '☀' : '☾'}</button></nav></header>${movedNote()}`;
 }
 function whoRow() {
   const who = set().who, kids = Store.d.kids;
@@ -365,6 +398,7 @@ async function go() {
   }
   if (route.v !== 'read') { Sound.stop(); keepAwake(false); leaveReader(); }
   if (key !== lastKey) ui.pick = false;
+  applyMoved();
   if (route.v === 'intro' && ui.story) Count.ev('open', { s: route.id, l: langOf(ui.story) }, 'open' + route.id);
   render(); if (key !== lastKey) window.scrollTo(0, 0); lastKey = key;
 }
@@ -552,3 +586,4 @@ if ('serviceWorker' in navigator && !['localhost', '127.0.0.1'].includes(locatio
 }
 Count.visit(LANDED);
 go();
+checkMoved();
