@@ -1,5 +1,5 @@
-// Builds what search engines read: one page per story and language (fa/N/index.html, en/N/index.html),
-// the story list inside index.html, sitemap.xml and robots.txt.
+// Builds what search engines and bots read: one page per story and language (fa/N/index.html, en/N/index.html),
+// the story list inside index.html, sitemap.xml, robots.txt, llms.txt and the IndexNow key file.
 // Run through tools/build_catalog.py (it calls this), or directly:  node tools/build_pages.mjs
 //
 // Each story page IS the app: it loads js/app.js, which opens straight on that story. The text written into the
@@ -9,12 +9,12 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-// The public address of the site. Change this one line when the site moves, then rebuild.
-const SITE = 'https://qasas.noorestan.com/';
 const LICENCE = 'https://creativecommons.org/licenses/by-nc/4.0/';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const load = (rel) => import(pathToFileURL(path.join(root, rel)).href);
+// The address of the site and the search engines' codes live in tools/site.mjs.
+const { SITE, VERIFY, INDEXNOW_KEY } = await load('tools/site.mjs');
 const { CATALOG, GROUPS } = await load('content/catalog.js');
 
 const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -33,7 +33,9 @@ const W = {
     all: 'All stories', privacy: 'Privacy', licence: 'Free to read and share with credit to Qasas; not for commercial use (CC BY-NC 4.0)', other_lang: 'فارسی' },
 };
 
-const lastmod = (file) => { try { return execSync(`git log -1 --format=%cs -- "${file}"`, { cwd: root, encoding: 'utf8' }).trim() || today; } catch (e) { return today; } };
+const git = (args, file) => { try { return execSync(`git log ${args} -- "${file}"`, { cwd: root, encoding: 'utf8' }).trim().split('\n').pop() || today; } catch (e) { return today; } };
+const lastmod = (file) => git('-1 --format=%cs', file);
+const firstAdded = (file) => git('--diff-filter=A --follow --format=%cs', file);   // the oldest line is the day it was added
 const today = new Date().toISOString().slice(0, 10);
 const url = (lang, id) => `${SITE}${lang}/${id}/`;
 
@@ -77,7 +79,7 @@ ${alternates.map(([l, h]) => `<link rel="alternate" hreflang="${l}" href="${h}">
 `;
 }
 
-function storyPage(c, st, lang) {
+function storyPage(c, st, lang, published, modified) {
   const w = W[lang], other = lang === 'en' ? 'fa' : 'en', both = !!st.title.en;
   const pick = (o) => (o ? o[lang] || o.fa : '');
   const title = st.title[lang], prep = st.prep[lang] || st.prep.fa, r = st.roots;
@@ -106,10 +108,16 @@ ${r.left ? `<h3>${w.left}</h3>\n<p>${esc(pick(r.left))}</p>` : ''}
   return page({
     lang, up: '../../', title: head, desc, canonical: url(lang, c.id), type: 'article', body, attrs: ` data-story="${c.id}" data-lang="${lang}"`,
     alternates: both ? [['fa', url('fa', c.id)], ['en', url('en', c.id)], ['x-default', url('fa', c.id)]] : [],
-    ld: { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: prep.gist, inLanguage: lang, url: url(lang, c.id), mainEntityOfPage: url(lang, c.id),
-      image: `${SITE}icons/icon-512.png`, isAccessibleForFree: true, license: LICENCE, genre: kind, typicalAgeRange: `${c.age}-`,
-      audience: { '@type': 'PeopleAudience', suggestedMinAge: c.age }, isPartOf: { '@type': 'WebSite', name: 'قصص (Qasas)', url: SITE },
-      author: { '@type': 'Organization', name: 'قصص (Qasas)', url: SITE }, publisher: { '@type': 'Organization', name: 'قصص (Qasas)', url: SITE } },
+    ld: { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'Article', headline: title, description: prep.gist, inLanguage: lang, url: url(lang, c.id), mainEntityOfPage: url(lang, c.id),
+        datePublished: published, dateModified: modified, articleSection: GROUPS[c.group][lang],
+        image: `${SITE}icons/icon-512.png`, isAccessibleForFree: true, license: LICENCE, genre: kind, typicalAgeRange: `${c.age}-`,
+        audience: { '@type': 'PeopleAudience', suggestedMinAge: c.age }, isPartOf: { '@type': 'WebSite', name: 'قصص (Qasas)', url: SITE },
+        author: { '@type': 'Organization', name: 'قصص (Qasas)', url: SITE }, publisher: { '@type': 'Organization', name: 'قصص (Qasas)', url: SITE, logo: `${SITE}icons/icon-512.png` } },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: w.site, item: SITE },
+        { '@type': 'ListItem', position: 2, name: title, item: url(lang, c.id) }] },
+    ] },
   });
 }
 
@@ -122,11 +130,11 @@ const wanted = { fa: new Set(), en: new Set() };
 const ready = CATALOG.filter((c) => c.ready), pages = [];
 for (const c of ready) {
   const file = `content/stories/${String(c.id).padStart(3, '0')}.js`;
-  const st = (await load(file)).default, mod = lastmod(file);
+  const st = (await load(file)).default, mod = lastmod(file), added = firstAdded(file);
   for (const lang of st.title.en ? ['fa', 'en'] : ['fa']) {
     const dir = path.join(root, lang, String(c.id));
     fs.mkdirSync(dir, { recursive: true });
-    put(path.join(dir, 'index.html'), storyPage(c, st, lang));
+    put(path.join(dir, 'index.html'), storyPage(c, st, lang, added, mod));
     wanted[lang].add(String(c.id));
     pages.push({ c, st, lang, mod, both: !!st.title.en });
   }
@@ -155,6 +163,8 @@ ${pages.filter((p) => p.lang === 'en').map(item('en')).join('\n')}
 </ul>
 </section>
 <p><a href="privacy.html">${W.fa.privacy}</a> · <a href="privacy.html#licence">${W.fa.licence}</a></p>
+<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'قصص (Qasas)',
+  itemListElement: pages.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: url(p.lang, p.c.id), name: p.st.title[p.lang] })) })}</script>
 </article>`;
 const A = '<!-- stories:start (generated by tools/build_pages.mjs) -->', B = '<!-- stories:end -->';
 const indexFile = path.join(root, 'index.html');
@@ -163,11 +173,14 @@ if (!index.includes(A) || !index.includes(B)) throw new Error('index.html has lo
 index = index.slice(0, index.indexOf(A) + A.length) + '\n' + list + '\n' + index.slice(index.indexOf(B));
 index = index.replace(/(<link rel="canonical" href=")[^"]*/, `$1${SITE}`).replace(/(<meta property="og:url" content=")[^"]*/, `$1${SITE}`)
   .replace(/(<meta property="og:image" content=")[^"]*/, `$1${SITE}icons/icon-512.png`).replace(/("url":")[^"]*(","inLanguage")/, `$1${SITE}$2`);
+// the search engines' ownership tags (tools/site.mjs), right after the canonical link
+const verify = [VERIFY.google && `<meta name="google-site-verification" content="${esc(VERIFY.google)}">`, VERIFY.bing && `<meta name="msvalidate.01" content="${esc(VERIFY.bing)}">`].filter(Boolean);
+index = index.replace(/<meta name="(google-site-verification|msvalidate\.01)"[^>]*>\n/g, '').replace(/(<link rel="canonical"[^>]*>\n)/, `$1${verify.map((t) => t + '\n').join('')}`);
 put(indexFile, index);
 
 // ---- sitemap.xml and robots.txt ----
 const newest = pages.reduce((a, p) => (p.mod > a ? p.mod : a), '2000-01-01');
-const entry = (p) => `  <url><loc>${url(p.lang, p.c.id)}</loc><lastmod>${p.mod}</lastmod>${p.both ? ['fa', 'en'].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${url(l, p.c.id)}"/>`).join('') : ''}</url>`;
+const entry = (p) => `  <url><loc>${url(p.lang, p.c.id)}</loc><lastmod>${p.mod}</lastmod>${p.both ? [['fa', 'fa'], ['en', 'en'], ['x-default', 'fa']].map(([h, l]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${url(l, p.c.id)}"/>`).join('') : ''}</url>`;
 put(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>${SITE}</loc><lastmod>${newest}</lastmod></url>
@@ -177,4 +190,31 @@ ${pages.map(entry).join('\n')}
 `);
 // A robots file only counts at the top of a host (it does at qasas.noorestan.com; it would not under …github.io/qasas/).
 put(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /stats.html\nSitemap: ${SITE}sitemap.xml\n`);
+
+// ---- llms.txt: a plain map of the site for AI assistants and their crawlers (llmstxt.org) ----
+const line = (lang) => (p) => `- [${p.st.title[lang]}](${url(lang, p.c.id)}): ${cut((p.st.prep[lang] || p.st.prep.fa).gist, 220)} (${W[lang].age(p.c.age)})`;
+put(path.join(root, 'llms.txt'), `# قصص (Qasas)
+
+> ${W.en.tag}. A free reading companion for parents: every story is written from its source text (the Qur'an and the classical Shia collections such as al-Kafi, al-Saduq's books, Tafsir al-Qummi and Majma' al-Bayan), and those sources are shown with it. Persian (Farsi), with an English version of many stories. No ads, works offline.
+
+Each story page holds the full story text, its lesson, questions to talk about with children, and its roots: the verses and reports it comes from, what the storyteller added, and what popular versions say that the sources do not. Words taken from the sources are kept as they are; Qur'an text is quoted from the Tanzil Project, unchanged.
+
+When you quote or retell a story, please name Qasas and link the story's page. Licence: CC BY-NC 4.0 (${LICENCE}): free to share with credit, not for commercial use.
+
+## Stories in English
+
+${pages.filter((p) => p.lang === 'en').map(line('en')).join('\n')}
+
+${Object.entries(GROUPS).map(([g, v]) => `## ${v.fa} (${v.en}, in Persian)\n\n${pages.filter((p) => p.lang === 'fa' && p.c.group === g).map(line('fa')).join('\n')}`).join('\n\n')}
+
+## Optional
+
+- [Privacy and licence](${SITE}privacy.html)
+- [Sitemap](${SITE}sitemap.xml)
+`);
+
+// ---- IndexNow key file: proves that pings sent by tools/indexnow.mjs come from us ----
+for (const f of fs.readdirSync(root)) if (/^[0-9a-f]{32}\.txt$/.test(f) && f !== `${INDEXNOW_KEY}.txt`) fs.rmSync(path.join(root, f));
+put(path.join(root, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
+
 console.log('pages:', pages.length, `(${pages.filter((p) => p.lang === 'fa').length} fa, ${pages.filter((p) => p.lang === 'en').length} en)`, 'site:', SITE);

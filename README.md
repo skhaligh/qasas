@@ -20,8 +20,10 @@ Then open http://localhost:4173. To install it on a phone or tablet (and use it 
 | `content/stories/NNN.js` | One file per written story: Farsi and English text, pages, sounds, sources, questions. |
 | `content/catalog.js`, `content/ayat.js` | Generated. Do not edit by hand. |
 | `tools/build_catalog.py` | Rebuilds the two generated files, then runs `tools/build_pages.mjs`. |
-| `tools/build_pages.mjs` | Builds what search engines read (needs Node): `fa/N/` and `en/N/` story pages, the story list inside `index.html`, `sitemap.xml`, `robots.txt`. |
-| `fa/`, `en/`, `sitemap.xml`, `robots.txt` | Generated. Do not edit by hand. |
+| `tools/build_pages.mjs` | Builds what search engines and bots read (needs Node): `fa/N/` and `en/N/` story pages, the story list inside `index.html`, `sitemap.xml`, `robots.txt`, `llms.txt`, the IndexNow key file. |
+| `tools/site.mjs` | The site's public address (`SITE`), the search engines' verification codes, the IndexNow key. |
+| `tools/indexnow.mjs` | Tells Bing, Yandex and the other IndexNow engines which pages changed. Run after a push. |
+| `fa/`, `en/`, `sitemap.xml`, `robots.txt`, `llms.txt`, `<key>.txt` | Generated. Do not edit by hand. |
 | `js/count.js` | Anonymous usage counting. Sends to the counter, which lives beside the Noorestan API (`api/qasas.js` in that project). |
 | `stats.html` | The owner's private usage page. Asks for the stats key. |
 | `privacy.html`, `LICENSE.md` | What families are told about privacy, and the licence (CC BY-NC 4.0). |
@@ -58,7 +60,14 @@ The app is hosted on GitHub Pages from the `main` branch of `skhaligh/qasas` and
 
 ## Being found in search
 
-Every written story has its own address, `fa/N/` (and `en/N/` when it has English). That page is the app itself, opened on that story, with the story's text also written into the page so a search engine can read it. Inside the app the same text is on the story's first page under «متن کامل قصه». The public address of the site is one constant, `SITE`, at the top of `tools/build_pages.mjs`: when the site moves, change it, rebuild, and give the new `sitemap.xml` to Google Search Console.
+Every written story has its own address, `fa/N/` (and `en/N/` when it has English). That page is the app itself, opened on that story, with the story's text also written into the page so a search engine can read it. Inside the app the same text is on the story's first page under «متن کامل قصه». The public address of the site is one constant, `SITE`, in `tools/site.mjs`: when the site moves, change it, rebuild, and give the new `sitemap.xml` to Google Search Console and Bing Webmaster Tools.
+
+What each kind of reader gets:
+
+- **Search engines:** `sitemap.xml` lists every story page with its Farsi/English pair; each page has its own title, description, canonical address and structured data (an `Article` with its dates, and a breadcrumb); the home page carries the full story list, also as an `ItemList`. `robots.txt` points to the sitemap, but only counts at the top of a host, so on `…github.io/qasas/` the sitemap has to be submitted by hand.
+- **AI assistants and their crawlers:** `llms.txt` is a plain map of the site: what Qasas is, how the stories are sourced, how to credit them, and every story with a link and a one-line summary. `robots.txt` lets every crawler in.
+- **Proving ownership:** Google Search Console and Bing Webmaster Tools each give a meta tag; paste its `content` value into `VERIFY` in `tools/site.mjs` and rebuild. It is written into `index.html`.
+- **IndexNow:** after a push that adds or changes stories, wait for the site to update, then run `node tools/indexnow.mjs` (or `--all` after a move). It sends the pages whose date changed since the last ping, and records the date in `tools/indexnow-last.txt`. Google does not use IndexNow; for Google the sitemap is enough.
 
 ## Usage counting
 
