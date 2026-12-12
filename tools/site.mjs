@@ -2,7 +2,7 @@
 
 // The public address of the site. Change this one line when the site moves, then rebuild
 // (python3 tools/build_catalog.py) and give the new sitemap.xml to Google Search Console and Bing Webmaster Tools.
-export const SITE = 'https://qasas.noorestan.com/';
+export const SITE = 'https://skhaligh.github.io/qasas/';
 
 // Proving to a search engine that the site is ours. Each one shows a meta tag when you add the site; paste only the
 // content="…" value here and rebuild. The tag is written into index.html. Empty means no tag.
