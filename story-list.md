@@ -44,7 +44,7 @@
 | 25 | حضرت موسی (۵): راهی در دریا | "My Lord is with me" — the sea opens | 26:52–67 · 20:77–79 · 10:90–92 | Q | 3+ | |
 | 26 | حضرت موسی و مرد دانا | The boat, the wall, and learning to be patient | 18:60–82 · علل‌الشرایع ج۱ · کافی ج۲ ص۵۸–۵۹ · تفسیر عیاشی ج۲ | Q+H | 9+ | |
 | 27 | حضرت داوود و جالوت | Talut's small army; young Dawud and the giant | 2:246–251 · کافی ج۸ ص۳۱۶ · تفسیر عیاشی ج۱ · تفسیر قمی ج۱ | Q+H | 6+ | |
-| 28 | حضرت داوود، کوه‌ها و پرنده‌ها | Mountains and birds praise God with him; iron goes soft in his hands | 34:10–11 · 21:79–80 · 38:17–20 | Q | 6+ | |
+| 28 | حضرت داوود، کوه‌ها و پرنده‌ها | Mountains and birds praise God with him; iron goes soft in his hands | 34:10–13 · 21:79–80 · 38:17–20 · 17:55 · 17:44 · 21:105 · تفسیر قمی ج۲ ص۱۲۶، ۱۹۹ | Q+H | 6+ | |
 | 29 | حضرت سلیمان و مورچه | An ant warns her friends; Sulayman smiles and thanks God | 27:15–19 | Q | 3+ | ★ |
 | 30 | حضرت سلیمان و هدهد | The missing hoopoe and its news | 27:20–28 | Q | 3+ | |
 | 31 | حضرت سلیمان و ملکه سبا | The letter, the throne, and the palace of glass | 27:29–44 · کافی ج۱ ص۲۳۰ · مجمع‌البیان ج۷ | Q+H | 6+ | |

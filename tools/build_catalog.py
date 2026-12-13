@@ -46,6 +46,7 @@ READY = {
     # one more for ages 9+
     48: ("The Termites and the Pact", "pmn5", 0),
     55: ("The Archers of Mount Uhud", "ohd2", 0), 105: ("The Jailers", "ask1", 0),
+    28: ("Prophet Dawud, the Mountains and the Birds", "dwd1", 0),
 }
 rows, group = [], None
 for line in open(os.path.join(root, "story-list.md"), encoding="utf-8"):

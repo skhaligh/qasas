@@ -791,4 +791,32 @@ export default function add(S, H) {
     + `<g transform="translate(400 392)"><rect x="-7" y="-150" width="14" height="150" fill="#d9dce2"/><path d="M-7 -150 L-20 -196 L-3 -168 L0 -176 L3 -168 L20 -196 L7 -150Z" fill="#d9dce2"/><rect x="-26" y="-6" width="52" height="10" rx="4" fill="${P.gold}"/><rect x="-6" y="4" width="12" height="34" rx="4" fill="${P.wood3}"/></g>`
     + `<g transform="translate(250 452) rotate(70)"><rect x="-5" y="-60" width="10" height="60" fill="#9aa0aa"/><rect x="-16" y="0" width="32" height="8" rx="3" fill="#8a6a2a"/></g><path d="M300 456 l34 -10 l6 10 l-30 8Z" fill="#9aa0aa"/>` + shield(560, 446, 30, '#6a4a3a') + L.land(480, '#5a3f38', 8, 4);
   S.ohd6 = () => L.sky('dusk') + L.sun(640, 250, 50, '#ffb060') + uhud('#5a3f52', '#6b4a5e') + L.land(330, '#8f6a58', 3, 10) + L.land(400, '#7a5548', 6, 8) + L.banner(400, 430, 150, '#2f7a4a', 1.4) + bow(300, 456, 0.6, 75) + quiver(520, 470, 0.6) + L.flock(220, 130, 9, 6, 100, 1) + L.land(480, '#5a3f38', 8, 4);
+
+  // ---------- 28: Prophet Dawud, the mountains and the birds ----------
+  // A coat of mail: rings woven together (34:11 «سابغات»). Origin = middle of the hem.
+  const mail = (x, y, s = 1) => {
+    const id = L.uid('ml'), d = 'M-40 -170 Q0 -150 40 -170 L92 -150 L106 -84 L76 -78 L62 -120 L60 0 L-60 0 L-62 -120 L-76 -78 L-106 -84 L-92 -150Z';
+    const ring = (cx, cy, c) => `<circle cx="${cx}" cy="${cy}" r="3.4" fill="none" stroke="${c}" stroke-width="1.5"/>`;
+    return `<defs><pattern id="${id}" width="10" height="9" patternUnits="userSpaceOnUse">${ring(5, 4.5, '#dde2e8')}${[[0, 0], [10, 0], [0, 9], [10, 9]].map(([a, b]) => ring(a, b, '#a9b0ba')).join('')}</pattern></defs>`
+      + G(x, y, s, `<path d="${d}" fill="#5e6570"/><path d="${d}" fill="url(#${id})"/><path d="M-60 -5 L60 -5" stroke="#8a919c" stroke-width="5"/><path d="M-40 -170 Q0 -150 40 -170" stroke="#8a919c" stroke-width="5" fill="none"/>`);
+  };
+  const anvil = (x, y, s = 1) => G(x, y, s, `<path d="M-34 0 L-22 -32 L22 -32 L34 0Z" fill="#34343c"/><rect x="-16" y="-52" width="32" height="22" fill="#45454f"/><path d="M-74 -74 L60 -74 Q96 -72 108 -58 Q84 -50 60 -50 L-62 -50Z" fill="#585864"/><rect x="-74" y="-78" width="134" height="6" fill="#7c7c8a"/>`);
+  const hammer = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-4" y="-62" width="8" height="66" rx="3" fill="${P.wood2}"/><rect x="-18" y="-74" width="36" height="16" rx="3" fill="#4a4a54"/></g>`;
+  const rings = (pts, c = '#b8bec8') => pts.map(([x, y, r = 6]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="2.5"/>`).join('');
+  const birdRing = (cx, cy, rx, ry, n, s, c, turn = 0) => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2 + turn; return L.bird(Math.round(cx + Math.cos(a) * rx), Math.round(cy + Math.sin(a) * ry), s, c, 'flap'); }).join('');
+  // mountains at sunrise, birds in the air
+  S.dwd1 = () => L.sky('dawn') + L.glow(400, 260, 320, '#ffd9a0', 0.45) + L.sun(400, 250, 56) + L.peaks(300, '#6a5a8a', 41, 5, 160) + L.peaks(340, '#4e4170', 42, 6, 110)
+    + L.flock(250, 150, 43, 9, 110, 1.2) + L.flock(560, 130, 44, 9, 110, 1.2) + L.flock(400, 80, 45, 6, 150, 1) + L.land(380, '#6f6070', 3, 18) + L.land(440, '#8a7a5a', 6, 10)
+    + rocks([[150, 452, 34], [630, 458, 38], [710, 474, 22]], '#7a6e68') + L.dove(150, 428, 0.7) + L.dove(636, 430, 0.8, '#dfe3e7', true) + L.grass(0, 500, 20, 60, 46, '#6a7a4a') + L.grass(520, 500, 20, 60, 47, '#6a7a4a');
+  // evening: the birds gathered in rings above the mountains, wild goats on the slope (38:18–19)
+  S.dwd2 = () => L.sky('dusk') + L.sun(400, 300, 64, '#ffb060') + L.glow(400, 300, 260, '#ff9a40', 0.35) + L.peaks(320, '#4a3858', 51, 5, 170) + L.peaks(360, '#3a2c48', 52, 6, 110)
+    + birdRing(400, 160, 230, 70, 16, 1.1, '#2a2036') + birdRing(400, 160, 140, 42, 10, 0.95, '#2a2036', 0.3) + L.land(400, '#5a4248', 3, 14) + goat(230, 450, 1.35) + goat(590, 458, 1.15, true) + L.land(472, '#4a3438', 8, 6);
+  // a room before dawn: lamp, mat and the scroll of the Zabur
+  S.dwd3 = () => room('#4a3628', '#2e2119') + openDoor(250, 384, 160, 270, 'dawn') + Pth('M170 384 L330 384 L420 500 L120 500Z', '#f6c98a', 'opacity=".16"') + mat(520, 478, 280, '#2f6f8b') + scroll(520, 446, 1.3) + L.lamp(690, 430, 1.1);
+  // a workshop by day, no fire: anvil, hammer, loose rings and a finished coat of mail on its stand
+  S.dwd4 = () => room('#5a4636', '#3b2a22') + windowArch(160, 250, 'day') + Pth('M116 250 L204 250 L420 500 L200 500Z', '#f6e7c4', 'opacity=".12"') + anvil(370, 476, 1.9) + hammer(400, 318, 1.5, 84)
+    + rings([[296, 322, 8], [326, 318, 8], [250, 482, 9], [470, 488, 9], [504, 474, 9], [214, 470, 7], [536, 494, 7]], '#c9ced6') + G(640, 486, 1, `<rect x="-5" y="-260" width="10" height="260" fill="${P.wood3}"/><rect x="-84" y="-246" width="168" height="10" rx="4" fill="${P.wood2}"/><rect x="-34" y="-4" width="68" height="8" fill="${P.wood4}"/>`) + mail(640, 420, 1);
+  // finished coats of mail hanging from a rail, loose rings on the bench
+  S.dwd5 = () => stall('#2f6f8b') + R(0, 118, 800, 8, P.wood3) + [200, 260, 520, 580].map((x) => `<line x1="${x}" y1="126" x2="${x}" y2="212" stroke="${P.wood4}" stroke-width="3"/>`).join('') + mail(230, 380, 0.95) + mail(550, 380, 0.95)
+    + rings([[370, 420, 8], [398, 426, 8], [426, 418, 8], [660, 426, 9], [688, 420, 9]], '#c9ced6') + hammer(120, 430, 1.2, 80);
 }
