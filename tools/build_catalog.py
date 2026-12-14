@@ -47,6 +47,13 @@ READY = {
     48: ("The Termites and the Pact", "pmn5", 0),
     55: ("The Archers of Mount Uhud", "ohd2", 0), 105: ("The Jailers", "ask1", 0),
     28: ("Prophet Dawud, the Mountains and the Birds", "dwd1", 0),
+    36: ("The Table from Heaven", "mdh1", 0), 50: ("The Night Journey", "isr1", 0),
+    101: ("The Caravan at Nishapur", "nsh1", 0),
+    56: ("Digging the Trench", "khn1", 0),
+    107: ("Salman’s Search for the Truth", "sln1", 0),
+    65: ("The Day of Forgiveness", "fth1", 0),
+    67: ("The Flag of Khaybar", "khb3", 0),
+    81: ("The Five Under the Cloak", "kis1", 0),
 }
 rows, group = [], None
 for line in open(os.path.join(root, "story-list.md"), encoding="utf-8"):

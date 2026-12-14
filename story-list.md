@@ -52,7 +52,7 @@
 | 33 | حضرت زکریا و حضرت یحیی | An old man's quiet prayer is answered | 19:2–15 · 3:37–41 · 21:89–90 · کافی ج۱ ص۳۸۲ | Q+H | 6+ | |
 | 34 | حضرت مریم و میوه‌های محراب | Zakariyya finds food with her each time: "it is from God" | 3:35–37 · تفسیر عیاشی ۱/۱۷۰ · تفسیر قمی ۱/۱۰۱ | Q+H | 3+ | |
 | 35 | حضرت عیسی در گهواره | The palm tree, the spring, and the baby who spoke | 19:16–33 · 3:45–46 · کافی ج۱ ص۳۸۲ · علل‌الشرایع ج۱ | Q+H | 6+ | |
-| 36 | سفره آسمانی | The disciples ask for a table from heaven | 5:112–115 | Q | 6+ | |
+| 36 | سفره آسمانی | The disciples ask for a table from heaven | 5:110–115 · 3:52 · 61:14 | Q | 6+ | |
 | 37 | اصحاب کهف | The young men, their dog, and the long sleep in the cave | 18:9–26 | Q | 3+ | |
 | 38 | صاحبان باغ | The brothers who planned to keep all the fruit from the poor | 68:17–33 · تفسیر قمی ۲/۳۸۱ (Ibn 'Abbas) · کافی ۲/۲۷۱ | Q+H | 6+ | |
 | 39 | ذوالقرنین و سدّ آهنی | The traveller king builds a wall and takes no pay | 18:83–98 · کمال‌الدین ج۲ ص۳۹۳ · علل‌الشرایع ج۱ ص۴۰ · کافی ج۱ ص۲۶۹ · تفسیر عیاشی ج۲ | Q+H | 9+ | |
@@ -71,13 +71,13 @@
 | 47 | مهاجران و پادشاه حبشه | Ja'far speaks before the just king; the king weeps at Sura Maryam | تفسیر قمی ج۱ ص۱۷۶–۱۷۸ · اعلام‌الوری ج۱ · سیره ابن هشام ج۱ · تهذیب ج۳ ص۱۸۶ · 19:25–26 · 5:83 | Q+T | 9+ | |
 | 48 | موریانه و پیمان‌نامه | Three or four hungry years in the valley; Abu Talib guards the Prophet by night; the termite eats the unjust pact and leaves only God's name | اعلام‌الوری ۱/۱۲۵–۱۲۹ · مناقب ۱/۶۳–۶۶ · احتجاج ۱/۲۱۵ · نهج‌البلاغه نامه ۹ · سیره ابن هشام ۱/۳۵۰ و ۳۷۴ | T | 9+ | |
 | 49 | سفر طائف | Stones, a vineyard, a bunch of grapes, and a prayer instead of anger | اعلام‌الوری ج۱ ص۱۳۳–۱۳۶ · مناقب ج۱ ص۶۸ · سیره ابن هشام ج۱ ص۴۱۹–۴۲۱ · 21:107 | T | 9+ | |
-| 50 | سفر شبانه | The night journey to Masjid al-Aqsa and the heavens (kept to what the ayat say) | 17:1 · 53:1–18 | Q | 6+ | |
+| 50 | سفر شبانه | The night journey to Masjid al-Aqsa and the heavens (kept to what the ayat say) | 17:1 · 53:1–18 · تفسیر قمی ج۱ ص۲۰ (حدیث امام رضا ع) | Q+H | 6+ | |
 | 51 | شب هجرت | Ali sleeps in the Prophet's bed so he can leave safely | 8:30 · 2:207 · امالی طوسی مجلس ۱۶ · خصال ج۲ · تفسیر قمی ج۱ · کافی ج۸ ص۳۴۰ | Q+H | 6+ | |
 | 52 | غار ثور | "Do not be sad, God is with us"; the spider's web at the cave mouth | 9:40 · سیره ابن هشام ۱/۴۸۵ · web: مسند احمد ۳۲۵۱، تفسیر قمی ۱/۲۷۶ | Q+T | 3+ | ★ |
 | 53 | شتر و مسجد مدینه | He waits at Quba for Imam Ali; the camel chooses; he pays the orphans for the land; all build the mosque together | کافی ج۸ ص۳۳۹ · اعلام‌الوری ج۱ · کافی ج۳ ص۲۹۵ | H | 3+ | |
 | 54 | پیمان برادری | Every migrant gets a brother in Madina; the Prophet chooses Ali | سیره ابن هشام ج۲ | T | 6+ | |
 | 55 | تیراندازان کوه اُحُد | Fifty archers at the mouth of the pass; "whether we win or lose, do not move"; they leave for the spoils and victory turns; Imam Ali stays | 3:152–155 · تفسیر قمی ۱/۱۱۰–۱۲۴ · علل‌الشرایع ۱/۷ · کافی ۸/۱۱۰ و ۸/۳۱۸ · مجمع‌البیان ۲/۸۲۴ | Q+H | 9+ | |
-| 56 | کندن خندق | Salman's idea; the Prophet digs with everyone, hungry like them | 33:9–11 · سیره ابن هشام ج۳ | Q+T | 6+ | |
+| 56 | کندن خندق | The Prophet digs and carries earth with everyone, hungry like them; Jabir's small meal feeds the whole trench (Salman's idea left out: no sound chain) | 33:9–11, 21–22, 25 · صحیح بخاری ۴۰۹۹–۴۱۰۴، ۴۱۰۶، ۶۶۲۰ | Q+H | 6+ | |
 | 57 | ستون حنّانه | The palm trunk that cried when he moved to the minbar | الخرائج ج۱ · اعلام‌الوری ج۱ · مناقب ج۱ · تفسیر منسوب به امام عسکری (ع) · صحیح بخاری (مناقب) | H | 3+ | |
 | 58 | سلام به بچه‌ها | Five habits he would never give up; one is greeting children | امالی صدوق مجلس ۱۷ · کافی ۶/۲۷۱ · کافی ۵/۸۶ · نهج‌البلاغه خطبه ۱۶۰ · مکارم‌الاخلاق ص ۱۶ | H | 3+ | |
 | 59 | سجدهٔ طولانی | A grandson climbs on his back in prayer, so he stays down; "what a good camel you have" | مناقب ۴/۲۴ · ارشاد مفید ۲/۲۸ · مناقب ۳/۳۸۷ (from Companions; no Imam chain) | H | 3+ | |
@@ -87,7 +87,7 @@
 | 62 | دو حلقه در مسجد | One circle prays, one learns; he sits with the learners; what the Prophet and Imam Baqir said about knowledge | منیة‌المرید ص۱۰۶ · بحار ج۱ · کافی ج۱ ص۳۰–۳۵ | H | 6+ | |
 | 63 | هیزم از بیابانِ خالی | "There is no firewood here" — yet a pile gathers: small wrongs add up | کافی ۲/۲۸۸، ح ۳ | H | 6+ | |
 | 64 | مرد بیابانی و شتر فراری | A rude man is won over with kindness; the runaway camel example; the creditor who would not leave | مسند بزّار · سفینة‌البحار ج۲ · امالی صدوق مجلس ۷۱ · کافی ج۲ ص۶۴۸ | H | 6+ | |
-| 65 | روز بخشش | Return to Makka: "Go, you are free" | 17:81 · 110 · سیره ابن هشام ج۴ | Q+T | 6+ | |
+| 65 | روز بخشش | Return to Makka: the idols round the Ka'ba, and "No blame on you today" | 17:81 · 34:49 · 12:92 · 110 · کافی ۴/۲۲۵–۲۲۶ · بخاری ۴۲۸۱، ۴۲۸۷، ۱۸۳۴، ۴۳۰۲ | Q+H | 6+ | |
 
 ## C. Ahl al-Bayt (ع) (66–106)
 
@@ -96,7 +96,7 @@
 | # | عنوان | What happens | Source | Type | Age | |
 |---|---|---|---|---|---|---|
 | 66 | تولد در کعبه | Fatima bint Asad and the wall of the Ka'ba | امالی صدوق مجلس ۲۷ · علل‌الشرایع ج۱ · امالی طوسی مجلس ۴۲ · ارشاد مفید ج۱ · مستدرک حاکم | H | 3+ | |
-| 67 | پرچم خیبر | "Tomorrow I give the flag to one who loves God and His messenger" | بخاری، مسلم · ارشاد مفید | H | 9+ | |
+| 67 | پرچم خیبر | "Tomorrow I give the flag to one who loves God and His messenger" | بخاری ۴۲۱۰، ۳۷۰۲، ۴۲۱۱ · مسلم ۲۴۰۶، ۱۸۰۷، ۲۴۰۵ · کافی ۵/۲۶۶ ح ۱ · 3:31 · ارشاد مفید ۱/۱۲۴–۱۲۹ (no full chain; compared only) | H | 9+ | |
 | 68 | انگشتر در رکوع | A poor man asks in the mosque; a ring is given during prayer | 5:55 · مجمع‌البیان ۳/۳۶۱ (Abu Dharr) · امالی صدوق مجلس ۲۶ (Imam Baqir) · تفسیر قمی ۱/۱۷۰ | Q+H | 3+ | |
 | 69 | غدیر خم | The caravans stop in the heat; the raised hand | 5:67 · 5:3 · ارشاد مفید ج۱ ص۱۷۴ · کافی ج۱ ص۲۸۷–۲۸۹ · کافی ج۴ ص۱۴۹ | Q+H | 6+ | |
 | 70 | مسیحی و زره | The caliph stands in court like anyone else, and loses | الغارات · بحار ج۴۱ · داستان راستان «مسیحی و زره علی» | T | 6+ | |
@@ -115,7 +115,7 @@
 | 78 | «اول همسایه» | Imam Hasan hears his mother pray all night for everyone else; why praying for others comes first | علل‌الشرایع ۱/۱۸۱ · کافی ۲/۵۰۷–۵۰۹ · کافی ۲/۶۶۷–۶۶۹ · کافی ۷/۵۱ | H | 3+ | |
 | 79 | گردنبند پربرکت | One necklace feeds a hungry man, clothes him, frees a slave, and comes home | بشارة‌المصطفی ص۱۳۷–۱۳۹ · بحار ج۴۳ | H | 6+ | |
 | 80 | هدیه‌ای بهتر از خدمتکار | Tired hands from the mill; the Prophet's gift of the tasbih | من لا یحضره الفقیه ج۱ ص۳۲۰ · علل‌الشرایع ج۲ · کافی ج۳ ص۳۴۲ | H | 6+ | |
-| 81 | زیر یک عبا | The five under the cloak | 33:33 · صحیح مسلم (فضائل) · Shia collections | Q+H | 6+ | |
+| 81 | زیر یک عبا | The five under the cloak | 33:33 · کافی ج۱ ص۲۸۶–۲۸۸ | Q+H | 6+ | |
 
 ### Imam Hasan (ع), Imam Husayn (ع) and Karbala
 
@@ -146,7 +146,7 @@
 | 98 | «بنده است یا آزاد؟» | One sentence from Imam Kazim at a door changes Bishr's life | منهاج‌الکرامة (a later source) · داستان راستان | T | 6+ | |
 | 99 | مزرعه مرد بدزبان | Imam Kazim visits the farm of a man who insults him | ارشاد مفید ج۲ ص۲۳۳ · تاریخ بغداد ج۱۳ · بحار ج۴۸ · کافی ج۲ ص۱۰۷–۱۰۹ | T | 6+ | |
 | 100 | همه سرِ یک سفره | Imam Reza eats at one cloth with every servant | کافی ۸/۲۳۰، ح ۲۹۶ · عیون اخبار الرضا ۲/۱۵۹ و ۲/۱۸۴ · کافی ۶/۲۹۸ | H | 3+ | |
-| 101 | کاروان نیشابور | Thousands of pens wait by the camel litter for one hadith | عیون اخبار الرضا ج۲ · توحید صدوق | H | 6+ | |
+| 101 | کاروان نیشابور | On the way to Marw, the hadith scholars of Nishapur hold the bridle of Imam Reza’s mule; from his litter he tells the hadith of the fortress, “with its conditions” | امالی صدوق مجلس ۴۱ · عیون اخبار الرضا ج۲ · توحید صدوق · کافی ج۱ | H | 6+ | |
 | 112 | نماز عیدِ امام رضا (ع) | He goes out to the Eid prayer barefoot, as the Prophet did; the city weeps and Ma'mun turns him back (was R9) | کافی ۱/۴۸۸–۴۹۰ ح۷ (صحیح) · عیون اخبار الرضا ۲/۱۵۰ · ارشاد مفید ۲/۲۶۴ | H | 9+ | |
 | 102 | مرد ناشناس در حمام | A man asks a stranger in the bathhouse to scrub his back; it is the Imam | مناقب ج۴ · بحار ج۴۹ ⚠ | T | 6+ | |
 | 103 | کودکی که فرار نکرد | The children run from the caliph's riders; young Jawad stays and explains why | مطالب‌السؤول ص ۳۰۴ · کشف‌الغمّة ۳/۱۳۵ · مناقب ۴/۳۸۸ (no chain, doubted; kept at the parent's request) | T | 3+ | ★ |
@@ -159,7 +159,7 @@
 
 | # | عنوان | What happens | Source | Type | Age | |
 |---|---|---|---|---|---|---|
-| 107 | سلمان در جستجوی حقیقت | A boy from Iran travels from teacher to teacher until Madina | سیره ابن هشام ج۱ · کمال‌الدین صدوق | T | 6+ | |
+| 107 | سلمان در جستجوی حقیقت | A boy from Iran travels from teacher to teacher until Madina | مسند احمد ح ۲۳۷۳۷ · سیره ابن هشام ۱/۱۳۹–۱۴۵ · کمال‌الدین ۱/۱۶۱ ح ۲۰ (ح ۲۱، روایتِ دیگر، راویِ بی‌نام دارد و پیروی نشد) · رجال کشی ح ۲۵ · بخاری ح ۳۹۴۷ | T | 6+ | |
 | 108 | ابوذر، تنها در بیابان | His camel fails; he walks on alone to catch the caravan | سیره ابن هشام ج۴ · داستان راستان «وامانده قافله» | T | 6+ | |
 | 109 | بلال: «اَحَد، اَحَد» | Under the hot rock he says one word; the adhan comes by revelation and is taught to him; he calls it from the Ka'ba | سیره ابن هشام ۱/۳۱۷ · کافی ۳/۳۰۲ ح۲ (حسن) · فقیه ۱/۲۸۲–۲۹۸ · اعلام‌الوری (بحار ۲۱/۱۳۲) | H | 6+ | |
 | 110 | نصیحت‌های لقمان حکیم | A father's advice to his son | 31:12–19 · کافی ج۱ ص۱۶ · تفسیر قمی ج۲ | Q+H | 6+ | |

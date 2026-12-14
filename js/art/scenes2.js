@@ -819,4 +819,315 @@ export default function add(S, H) {
   // finished coats of mail hanging from a rail, loose rings on the bench
   S.dwd5 = () => stall('#2f6f8b') + R(0, 118, 800, 8, P.wood3) + [200, 260, 520, 580].map((x) => `<line x1="${x}" y1="126" x2="${x}" y2="212" stroke="${P.wood4}" stroke-width="3"/>`).join('') + mail(230, 380, 0.95) + mail(550, 380, 0.95)
     + rings([[370, 420, 8], [398, 426, 8], [426, 418, 8], [660, 426, 9], [688, 420, 9]], '#c9ced6') + hammer(120, 430, 1.2, 80);
+
+  // ---------- 36: the table from heaven ----------
+  // A spread cloth with covered dishes; what was on it is not said, so the dishes stay covered.
+  const sufra = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="bob"><rect x="-130" y="-14" width="260" height="20" rx="6" fill="#f1e2c0"/><rect x="-130" y="2" width="260" height="6" fill="${P.gold}"/>`
+    + [-80, 0, 80].map((dx) => `<path d="M${dx - 32} -14 Q${dx} -64 ${dx + 32} -14Z" fill="#d9c08a"/><circle cx="${dx}" cy="-48" r="4.5" fill="${P.gold}"/>`).join('') + `</g></g>`;
+  const rays = (x, y, len, n, c = '#fff6d0', op = 0.3) => `<g opacity="${op}">` + Array.from({ length: n }, (_, i) => { const a = Math.PI * (0.25 + (0.5 * i) / (n - 1)), ex = Math.round(x + Math.cos(a) * len), ey = Math.round(y + Math.sin(a) * len); return `<path d="M${x} ${y} L${ex - 18} ${ey} L${ex + 18} ${ey}Z" fill="${c}"/>`; }).join('') + `</g>`;
+  S.mdh1 = () => L.sky('day') + L.glow(400, 60, 340, '#fff6d0', 0.8) + rays(400, 30, 470, 7) + L.cloud(190, 100, 1.3) + L.cloud(630, 86, 1.4) + L.peaks(340, P.rock1, 61, 5, 90) + L.land(370, '#cfe0b0', 3, 14) + L.land(430, P.leaf1, 6, 10)
+    + sufra(400, 270, 1.9) + mat(250, 492, 220, P.terra) + mat(560, 492, 220, '#2f6f8b');
+  S.mdh2 = () => L.sky('day') + L.sun(660, 90, 36) + L.cloud(200, 90, 1) + L.peaks(310, P.rock1, 62, 5, 80) + L.town(330, 63, 7, [P.clay1, '#eedcb8', P.clay2], 0, 0, 380, 30, 60) + L.land(340, '#cfe0b0', 3, 18) + L.land(400, P.leaf1, 6, 12)
+    + tree(570, 452, 2.2, P.leaf2, null, 64) + mat(330, 486, 220, P.terra) + mat(560, 496, 200, '#2f6f8b');
+  S.mdh3 = () => L.sky('night') + L.stars(65, 80, 300) + L.moon(640, 90, 26) + L.peaks(330, '#141838', 66, 5, 100) + L.land(370, '#1d2348', 3, 14) + L.land(440, '#151a38', 8, 6) + L.glow(400, 400, 150, '#ffe08a', 0.3) + mat(400, 478, 240, '#2f4f6b');
+  // evening on the hillside, a soft light above
+  S.mdh4 = () => L.sky('dusk') + L.sun(400, 300, 60, '#ffb060') + L.glow(400, 70, 120, '#fff3c4', 0.25) + L.peaks(330, '#4a3858', 67, 5, 100) + L.land(370, '#6a5060', 3, 14) + L.land(430, '#5a4248', 6, 10)
+    + mat(250, 492, 220, '#7a3d3d') + mat(560, 492, 220, '#2f4f6b');
+
+  // ---------- 50: the night journey ----------
+  S.isr1 = () => L.sky('night') + L.stars(71, 120, 320) + [[150, 90], [620, 150], [300, 60]].map(([x, y], i) => bigStar(x, y, 1, i)).join('') + L.moon(660, 90, 24) + valley('#1a1f45', '#232a58') + L.land(384, '#3a3658', 4, 10) + L.land(440, '#2a2a48', 6, 8)
+    + L.glow(400, 330, 260, '#fff3c4', 0.2) + kaaba(400, 456, 250, 220, true);
+  S.isr2 = () => L.sky('night') + L.stars(72, 90, 260) + L.moon(160, 100, 30, false) + L.peaks(320, '#1a1f45', 73, 5, 80) + L.land(330, '#2a2f55', 3, 30)
+    + L.town(318, 74, 6, ['#3a3a62', '#44446c'], 0.4, 250, 550, 30, 60) + R(230, 300, 340, 70, '#3a3a5e') + Array.from({ length: 12 }, (_, i) => R(232 + i * 29, 288, 16, 14, '#3a3a5e')).join('') + R(380, 326, 40, 44, '#1e1e3a', 'rx="20"')
+    + L.land(420, '#232a4a', 6, 10) + [[110, 452, 1], [210, 470, 0.8], [600, 462, 1.1], [710, 476, 0.85]].map(([x, y, s], i) => tree(x, y, s, '#4f6f5a', null, 80 + i)).join('') + L.land(476, '#1a1f3a', 8, 6);
+  S.isr3 = () => L.sky('night') + L.stars(75, 220, 460) + L.glow(400, 40, 300, '#fff3c4', 0.5)
+    + [380, 320, 260, 200, 140].map((y, i) => `<path d="M-20 ${y} Q400 ${y - 130} 820 ${y}" stroke="#fff3c4" stroke-opacity="${0.12 + i * 0.07}" stroke-width="${2 + i}" fill="none"/>`).join('')
+    + [[120, 240], [690, 220], [260, 120], [560, 90], [400, 170]].map(([x, y], i) => bigStar(x, y, 1.2, i)).join('') + L.peaks(470, '#0a0c1c', 76, 6, 50);
+  S.isr4 = () => L.sky('night') + L.glow(400, 250, 380, '#fff3c4', 0.6) + L.stars(77, 70, 200) + L.land(400, '#2a3a5a', 3, 10)
+    + tree(140, 446, 1.2, '#3d6a5a', null, 78) + tree(670, 452, 1.3, '#3d6a5a', null, 79) + tree(400, 448, 3.1, '#5a9a7a', '#fff3c4', 90)
+    + [[300, 200], [500, 180], [360, 130], [460, 240], [420, 90], [330, 260]].map(([x, y], i) => `<circle class="tw" style="animation-delay:${i * 0.4}s" cx="${x}" cy="${y}" r="3.5" fill="#fff"/>`).join('') + L.land(472, '#1f2c48', 8, 6);
+
+  // ---------- 101: کاروان نیشابور ----------
+  {
+    // A grey mule («بغلة شهباء», Abu al-Salt) carrying a closed litter («العمارية»); no one is shown inside.
+    // Origin = between the hooves; faces right. step = walking; reins = reins hanging down to the ground in front.
+    const muleBody = (step, reins, c = '#aeacb0') => {
+      const d = '#807e84', legs = step
+        ? `<path d="M-34 -36 L-42 0 L-35 0 L-27 -36Z"/><rect x="-21" y="-36" width="7" height="36"/><path d="M17 -36 L26 0 L33 0 L24 -36Z"/><rect x="30" y="-36" width="7" height="36"/>`
+        : `<rect x="-34" y="-36" width="7" height="36"/><rect x="-21" y="-36" width="7" height="36"/><rect x="17" y="-36" width="7" height="36"/><rect x="30" y="-36" width="7" height="36"/>`;
+      return `<g fill="${d}">${legs}</g><g fill="${c}"><ellipse cx="2" cy="-50" rx="42" ry="19"/><path d="M26 -58 L46 -98 L62 -90 L44 -40Z"/><path d="M44 -100 L76 -86 L80 -72 L58 -71 L48 -84Z"/><path d="M47 -97 L39 -128 L53 -101Z"/><path d="M55 -99 L60 -130 L63 -96Z"/></g>`
+        + `<path d="M77 -82 L80 -72 L66 -71Z" fill="#5f5d62"/><circle cx="61" cy="-89" r="2.2" fill="#1a1410"/><path d="M30 -62 L46 -96" stroke="#6f6d73" stroke-width="4" stroke-linecap="round"/>`
+        + `<path d="M-38 -58 q-14 12 -10 40" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="-48" cy="-16" rx="5" ry="9" fill="#5f5d62"/>`
+        + `<path d="M48 -92 L76 -80 M58 -76 L50 -88" stroke="#5a3a2a" stroke-width="2.5" fill="none"/>`
+        + (reins ? `<path d="M74 -76 Q92 -40 104 -4 L140 0" stroke="#5a3a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>` : '');
+    };
+    const litter = (c1, c2 = P.gold) => `<path d="M-30 -66 L34 -66 L38 -42 L-34 -42Z" fill="${P.terra}"/><rect x="-34" y="-47" width="72" height="5" fill="${c2}"/>`
+      + `<rect x="-32" y="-120" width="68" height="54" rx="3" fill="${P.wood2}"/><rect x="-27" y="-114" width="58" height="46" fill="${c1}"/>`
+      + `<path d="M2 -114 L2 -68" stroke="${c2}" stroke-width="2"/><path d="M-27 -112 q14 16 29 0 q15 16 29 0" stroke="${c2}" stroke-width="2.5" fill="none"/>`
+      + `<path d="M-38 -120 Q2 -158 42 -120Z" fill="${c1}"/><path d="M-38 -120 L42 -120" stroke="${P.wood3}" stroke-width="5" stroke-linecap="round"/><circle cx="2" cy="-145" r="5" fill="${c2}"/>`;
+    const mount = (x, y, s = 1, flip = false, step = false, reins = false, c1 = '#2f6f8b') => G(x, y, s, muleBody(step, reins) + `<g transform="matrix(0.8 0 0 0.8 0.4 -12.8)">${litter(c1)}</g>`, flip);
+    // footprints of many feet, gathered round (no people are drawn)
+    const crowd = (trails, col = '#c4a978') => trails.map(([x, y, n, dx, dy, s = 1.3]) => L.steps(x, y, n, dx, dy, col, s)).join('');
+    const square = (y, c = '#e6d3aa', line = '#d6be8e') => R(0, y, 800, 500 - y, c) + [y + 30, y + 72, y + 124, y + 188].map((yy) => `<line x1="0" y1="${yy}" x2="800" y2="${yy}" stroke="${line}" stroke-width="2"/>`).join('')
+      + [-600, -300, 0, 300, 600].map((dx) => `<line x1="${400 + dx * 0.12}" y1="${y}" x2="${400 + dx}" y2="500" stroke="${line}" stroke-width="2"/>`).join('');
+    const nshTown = (y, seed, x0 = 0, x1 = 800, hMin = 44, hMax = 104, fills = [P.clay1, '#eedcb8', P.clay2]) => L.town(y, seed, Math.max(3, Math.round((x1 - x0) / 80)), fills, 0, x0, x1, hMin, hMax);
+    const crenels = (x, y, w, c, n) => Array.from({ length: n }, (_, i) => R(Math.round(x + (i * w) / n + 4), y - 16, Math.round(w / n - 8), 16, c)).join('');
+    // A gold chain link: face-on ring or edge-on bar, turned along the chain.
+    const link = (x, y, rot, s, face) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">` + (face
+      ? `<ellipse cx="0" cy="0" rx="31" ry="17" fill="none" stroke="#a87a2c" stroke-width="12"/><ellipse cx="0" cy="0" rx="31" ry="17" fill="none" stroke="${P.gold}" stroke-width="7"/><path d="M-22 -10 Q0 -19 22 -10" stroke="#fff0b8" stroke-width="2.5" fill="none" opacity=".8"/>`
+      : `<rect x="-35" y="-7" width="70" height="14" rx="7" fill="#a87a2c"/><rect x="-32" y="-4" width="64" height="5" rx="2.5" fill="${P.gold}"/>`) + `</g>`;
+    // links along a curve from p0 through p1 towards p2, shrinking as they rise
+    const chain = (p0, p1, p2, s0 = 1.2, s1 = 0.6) => {
+      const at = (t) => [(1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0], (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]];
+      const out = []; let t = 0, prev = at(0), i = 0;
+      while (t <= 1 && i < 30) {
+        const s = s0 + (s1 - s0) * t, q = at(Math.min(1, t + 0.01)), rot = Math.round((Math.atan2(q[1] - prev[1], q[0] - prev[0]) * 180) / Math.PI);
+        out.push([Math.round(prev[0]), Math.round(prev[1]), rot, Math.round(s * 100) / 100]);
+        let tt = t, p = prev; while (tt < 1 && Math.hypot(p[0] - prev[0], p[1] - prev[1]) < 46 * s) { tt += 0.002; p = at(tt); }
+        t = tt; prev = p; i++; if (tt >= 1) break;
+      }
+      return out.map(([x, y, r, s], k) => link(x, y, r, s, k % 2 === 0)).join('');
+    };
+
+    // the square of Nishapur in the morning: the grey mule with its litter has stopped, its reins hanging; footprints all round
+    S.nsh1 = () => L.sky('day') + L.sun(130, 92, 36) + L.cloud(580, 80, 1) + L.peaks(250, P.rock1, 101, 6, 80) + nshTown(300, 1011)
+      + tree(64, 312, 0.95, P.leaf2, null, 3) + tree(748, 314, 1.05, P.leaf3, null, 4) + square(300)
+      + crowd([[30, 486, 8, 34, -7], [774, 484, 8, -34, -6], [220, 338, 5, 30, 14, 1.1], [610, 336, 5, -28, 14, 1.1], [130, 410, 5, 40, 6, 1.2], [700, 404, 5, -40, 8, 1.2]])
+      + mount(380, 458, 1.75, false, false, true);
+    // the long road east at sunrise, Nishapur far ahead; the mule and its litter on the way
+    S.nsh2 = () => L.sky('dawn') + L.sun(570, 262, 40) + L.peaks(272, '#7a6a90', 102, 6, 120) + L.peaks(300, '#5a4a72', 103, 5, 70) + L.town(302, 1021, 5, ['#8a6a7a', '#7a5a6a', '#94707e'], 0, 490, 660, 14, 30)
+      + L.land(306, '#c9a070', 4, 10) + Pth('M120 500 Q300 420 420 380 Q530 344 566 310 L584 310 Q560 352 470 394 Q360 446 330 500Z', '#ebd2a0') + L.land(470, '#b98a5a', 8, 6)
+      + L.dust(150, 452, 0.9, '#e9d3a6', 0.45) + mount(290, 452, 1.15, false, true) + L.steps(250, 486, 5, -24, 6, '#a9773f', 1.1);
+    // a gold chain rising from the city into the sky, link after link, until it goes out of sight
+    S.nsh3 = () => L.sky('day') + L.cloud(620, 110, 1.2) + L.cloud(180, 70, 0.8) + L.sun(120, 160, 30) + L.peaks(330, P.rock1, 104, 6, 70) + nshTown(400, 1031, 0, 800, 50, 120) + L.land(404, '#e6d3aa', 3, 4)
+      + chain([150, 330], [300, 150], [700, -70]) + L.flock(560, 250, 105, 5, 80, 0.9) + square(440);
+    // a fortress on a hill: thick walls, two towers, its great gate standing open; footprints going in
+    S.nsh4 = () => {
+      const x = 400, y = 330, w = 420, h = 130, wall = '#c9a87a', tow = '#b8956a';
+      return L.sky('day') + L.sun(660, 90, 38) + L.cloud(200, 90, 1) + L.peaks(250, P.rock1, 106, 5, 70) + Pth('M0 500 L0 360 Q200 300 400 296 Q600 300 800 360 L800 500Z', '#b9a070')
+        + tree(330, 200, 0.75, P.leaf2, null, 7) + tree(470, 196, 0.8, P.leaf3, null, 8) + L.palm(410, 200, 70, 5)
+        + R(x - w / 2, y - h, w, h, wall) + crenels(x - w / 2, y - h, w, wall, 12)
+        + [x - w / 2, x + w / 2].map((tx) => R(tx - 38, y - h - 44, 76, h + 44, tow) + crenels(tx - 44, y - h - 44, 88, tow, 4) + R(tx - 6, y - h - 10, 12, 26, '#6a4a34', 'rx="6"')).join('')
+        + [[x - 150, y - 92], [x + 120, y - 60], [x - 90, y - 40], [x + 60, y - 104], [x - 190, y - 30]].map(([sx, sy]) => R(sx, sy, 40, 12, '#b8956a')).join('')
+        + Pth(`M${x - 48} ${y} v-72 a48 48 0 0 1 96 0 v72Z`, '#7a5a3a') + Pth(`M${x - 40} ${y} v-70 a40 40 0 0 1 80 0 v70Z`, '#f3e3bb')
+        + Pth(`M${x - 40} ${y} L${x - 76} ${y + 12} L${x - 76} ${y - 96} L${x - 40} ${y - 70}Z`, P.wood3) + Pth(`M${x + 40} ${y} L${x + 76} ${y + 12} L${x + 76} ${y - 96} L${x + 40} ${y - 70}Z`, P.wood3)
+        + Pth(`M${x - 40} ${y} L${x + 40} ${y} Q${x + 70} ${y + 90} ${x + 160} 500 L${x - 120} 500 Q${x - 60} ${y + 90} ${x - 40} ${y}Z`, '#e9d3a6')
+        + L.steps(x - 10, 486, 7, 2, -22, '#a9773f', 1.3) + L.flock(560, 150, 107, 6, 90, 1) + L.grass(40, 500, 9, 50, 108, '#6a7a4a') + L.grass(690, 500, 9, 50, 109, '#6a7a4a');
+    };
+    // leaving the city: the mule and its litter on the road out of the gate, a little dust behind
+    S.nsh5 = () => {
+      const gx = 190, gy = 360;
+      return L.sky('day') + L.sun(680, 100, 40) + L.cloud(470, 80, 0.9) + L.peaks(280, P.rock1, 110, 5, 100) + L.land(300, '#e6cf9f', 3, 12)
+        + nshTown(250, 1051, 0, 380, 30, 70) + R(0, gy - 140, 380, 140, '#d9bf94') + crenels(0, gy - 140, 380, '#d9bf94', 9)
+        + Pth(`M${gx - 56} ${gy} v-80 a56 56 0 0 1 112 0 v80Z`, '#94623e') + Pth(`M${gx - 46} ${gy} v-78 a46 46 0 0 1 92 0 v78Z`, '#5a3f2e')
+        + L.land(gy + 4, P.sand1, 5, 6) + Pth(`M${gx - 46} ${gy} L${gx + 46} ${gy} Q420 380 800 420 L800 470 Q400 430 ${gx - 80} 500 L${gx - 200} 500Z`, '#f3e3bb')
+        + crowd([[gx - 20, 470, 4, 10, -26, 1.2], [gx + 40, 478, 4, -4, -26, 1.2], [80, 440, 4, 26, -10, 1.1]], '#c4a978') + L.dust(470, 420, 0.8, '#e9d3a6', 0.5)
+        + L.steps(500, 436, 6, 30, 1, '#a9773f', 1.1) + mount(640, 440, 1.2, false, true) + L.land(486, P.sand3, 9, 4);
+    };
+  }
+
+  // ---------- 56: کندن خندق ----------
+  {
+    // a pickaxe («المعول», Bukhari 4101). Origin = foot of the handle.
+    const pick = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-3.5" y="-98" width="7" height="100" rx="3" fill="${P.wood2}"/><path d="M-48 -80 Q-14 -104 0 -100 Q14 -104 48 -80 Q12 -92 0 -90 Q-12 -92 -48 -80Z" fill="#5d5d68"/><rect x="-7" y="-106" width="14" height="18" rx="3" fill="#45454f"/></g>`;
+    // a heap of dug earth, shaded on its right, with a few clods at its foot
+    const heap = (x, y, w, h, c = '#a07a4f', c2 = '#86684e') => Pth(`M${x - w / 2} ${y} Q${x - w / 4} ${y - h} ${x} ${y - h} Q${x + w / 4} ${y - h} ${x + w / 2} ${y}Z`, c)
+      + Pth(`M${x} ${y - h} Q${x + w / 4} ${y - h} ${x + w / 2} ${y} L${x + w / 6} ${y}Z`, c2, 'opacity=".5"') + E(x - w / 5, y - 3, w / 14, w / 30, c2) + E(x + w / 3, y - 2, w / 18, w / 38, c2);
+    // the clay oven («التنور»): a beehive of clay, open at the top, glowing inside
+    const oven = (x, y, s = 1, covered = false) => G(x, y, s, `<path d="M-66 0 Q-78 -96 -34 -116 L34 -116 Q78 -96 66 0Z" fill="#b9805a"/><path d="M-66 0 Q-78 -96 -34 -116 L-20 -116 Q-56 -92 -46 0Z" fill="#c99470"/>`
+      + (covered ? `<path d="M-40 -112 Q0 -140 40 -112 Q0 -104 -40 -112Z" fill="#e6dcc0"/><path d="M-40 -112 Q-44 -96 -34 -90 M40 -112 Q44 -96 34 -90" stroke="#e6dcc0" stroke-width="6" fill="none"/>` : `<ellipse cx="0" cy="-116" rx="34" ry="9" fill="#5a3422"/><ellipse cx="0" cy="-117" rx="26" ry="6" fill="#ffb347" opacity=".8"/>`)
+      + `<path d="M-16 0 v-22 a16 16 0 0 1 32 0 v22Z" fill="#3a2016"/><g class="flick"><path d="M-10 0 q4 -16 10 -8 q4 -12 10 8Z" fill="#f08a2c"/></g>`);
+    // the pot («البرمة») on its three stones («الأثافي»), a small fire under it, steam rising
+    const hearth = (x, y, s = 1, covered = false) => G(x, y, s, L.glow(0, -14, 90, '#ffb347', 0.4) + `<g class="flick"><path d="M-22 0 C-30 -18 -14 -26 -10 -40 C-2 -28 6 -34 4 -48 C20 -32 28 -18 22 0Z" fill="#f08a2c"/></g>`
+      + E(-40, -2, 17, 12, '#7d7a80') + E(40, -2, 17, 12, '#6d6a70') + L.pot(0, -12, 0.9) + E(0, 6, 18, 11, '#8d8a90')
+      + (covered ? `<path d="M-40 -52 Q0 -84 40 -52 Q0 -44 -40 -52Z" fill="#e6dcc0"/>` : '')
+      + [-14, 6, 24].map((d, i) => `<path class="drift" d="M${d} ${covered ? -66 : -58} q-10 -16 0 -32 q10 -16 0 -32" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity="${0.35 - i * 0.07}"/>`).join(''));
+    // Madina beyond the plain: hills, flat roofs, palms
+    const plain = (kind = 'day') => L.sky(kind) + L.peaks(288, '#8f8296', 561, 5, 70) + L.town(300, 563, 9, [P.clay1, '#eedcb8', P.clay2], 0, 0, 800, 30, 62)
+      + [50, 140, 670, 760].map((x, i) => L.palm(x, 304, 84 + (i % 2) * 18, i % 2 ? 5 : -5)).join('') + L.land(306, '#e0c79a', 3, 6);
+
+    // the trench across the plain before Madina, earth heaped along its far side, a pickaxe in the near heap (Bukhari 4100, 4106)
+    S.khn1 = () => plain('day') + L.sun(640, 90, 34, '#fff3c8') + L.cloud(260, 80, 1, '#ffffff', 0.75)
+      + Pth('M0 396 L800 322 L800 336 L0 474Z', '#4e3524') + Pth('M0 396 L800 322 L800 328 L0 428Z', '#8a6440')
+      + [0.04, 0.17, 0.3, 0.43, 0.56, 0.69, 0.82, 0.94].map((t) => { const x = Math.round(30 + t * 740), k = 1 - x / 1300; return heap(x, Math.round(394 - x * 0.0925), Math.round(130 * k), Math.round(40 * k), '#b08a5c', '#8a6a44'); }).join('')
+      + heap(610, 476, 210, 58, '#c29a68', '#9a7650') + pick(620, 446, 1.15, 14) + pick(250, 474, 0.85, -84) + rocks([[60, 482, 14], [330, 488, 11], [760, 470, 13]], '#9a8676');
+    // a cold morning at the trench: long heaps of earth, dust in the air, pickaxes left on the near side (Bukhari 4099, 4104)
+    const coldSky = () => { const i = L.uid('cs'); return `<defs><linearGradient id="${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9bbf"/><stop offset=".6" stop-color="#c3d2e0"/><stop offset="1" stop-color="#f1e0cc"/></linearGradient></defs><rect width="800" height="500" fill="url(#${i})"/>`; };
+    S.khn2 = () => coldSky() + L.sun(160, 262, 40, '#fff0d0') + L.cloud(560, 110, 1.1, '#eef2f6', 0.75) + L.cloud(300, 70, 0.8, '#eef2f6', 0.65) + L.peaks(300, '#7d84a0', 565, 5, 60) + L.land(306, '#b89a88', 3, 6)
+      + heap(110, 336, 240, 74, '#9a7a62', '#7e604a') + heap(340, 332, 280, 90, '#a68468', '#86684e') + heap(590, 336, 250, 78, '#9a7a62', '#7e604a') + heap(770, 338, 190, 58, '#a68468', '#86684e')
+      + Pth('M0 342 Q400 332 800 342 L800 446 L0 446Z', '#3e2a20') + Pth('M0 342 Q400 332 800 342 L800 366 Q400 356 0 366Z', '#7a5a44')
+      + L.dust(250, 312, 1.3, '#efd9c8', 0.45) + L.dust(560, 306, 1.1, '#efd9c8', 0.4) + L.land(432, '#c2a088', 5, 8)
+      + heap(430, 492, 220, 44, '#b0907a', '#94745e') + pick(160, 478, 1.1, -24) + pick(660, 484, 1.1, 20) + L.dust(430, 470, 0.7, '#efd9c8', 0.35);
+    // down in the trench: the hard rock that the pickaxes could not break (Bukhari 4101 «كدية»)
+    S.khn3 = () => L.sky('day') + L.cloud(400, 70, 0.9, '#ffffff', 0.7)
+      + Pth('M300 190 L500 190 L500 360 L300 360Z', '#5a3f2c') + Pth('M300 190 L500 190 L470 230 L330 230Z', '#7a5a40')
+      + Pth('M0 500 L0 50 L300 190 L300 360Z', '#8a6440') + Pth('M800 500 L800 50 L500 190 L500 360Z', '#6e4e34') + Pth('M0 500 L300 360 L500 360 L800 500Z', '#5e4430')
+      + [[0, 150, 300, 230], [0, 260, 300, 280], [0, 380, 300, 330]].map(([a, b, c, d]) => `<path d="M${a} ${b} L${c} ${d}" stroke="#a07a52" stroke-width="5" opacity=".5"/><path d="M${800 - a} ${b} L${800 - c} ${d}" stroke="#56391f" stroke-width="5" opacity=".5"/>`).join('')
+      + E(400, 452, 190, 26, '#3e2c20') + Pth('M228 452 Q214 350 300 316 Q400 270 492 306 Q580 344 572 452Z', '#8d8a90') + Pth('M300 316 Q400 270 492 306 Q440 300 400 312 Q340 330 300 316Z', '#b3b0b6')
+      + Pth('M492 306 Q580 344 572 452 L520 452 Q540 380 492 306Z', '#6d6a70') + `<path d="M380 318 l-14 40 l20 30 l-10 40 M436 312 l10 36 l-16 26" stroke="#5a575e" stroke-width="3" fill="none" stroke-linecap="round"/>`
+      + pick(612, 476, 1.25, -18) + pick(196, 486, 1, 70) + rocks([[150, 470, 12], [660, 486, 10], [700, 470, 8]], '#7d7a80');
+    // a home's kitchen: the hand mill, the leather bag of barley, the pot on three stones, the clay oven (Bukhari 4101, 4102)
+    S.khn4 = () => room('#6a5040', '#4a382c') + windowArch(150, 230, 'day') + Pth('M106 230 L194 230 L330 500 L150 500Z', '#f6e7c4', 'opacity=".12"')
+      + oven(620, 440, 1.25) + hearth(390, 452, 1.15) + L.mill(170, 476, 0.85) + L.sack(270, 470, 0.62, '#7a5a3a') + E(226, 482, 26, 6, '#e4cf8f');
+    // after the meal: footprints from the open door, the pot and the oven covered with cloths, bread broken and still left over (Bukhari 4101)
+    S.khn5 = () => room('#6a5040', '#4a382c') + openDoor(160, 380, 150, 250, 'day') + Pth('M85 380 L235 380 L330 500 L0 500Z', '#f6e7c4', 'opacity=".16"')
+      + L.steps(130, 470, 7, 34, -10, '#3a2a20', 1.3) + L.steps(160, 492, 7, 36, -14, '#3a2a20', 1.3) + L.steps(110, 440, 6, 34, -8, '#3a2a20', 1.1)
+      + oven(660, 420, 1.1, true) + hearth(480, 440, 1, true)
+      + mat(420, 500, 360, '#e6dcc0') + L.loaf(330, 476, 0.9) + L.loaf(392, 470, 0.8) + bits([[460, 478, -10], [500, 470, 6], [540, 480, 12]]);
+  }
+
+  // ---------- 107: سلمان در جستجوی حقیقت ----------
+  {
+    // a cypress of the Iranian plateau. x,y = foot of the tree
+    const cypress = (x, y, h = 120, c = '#2f5a44') => Pth(`M${x} ${y - h} Q${x + h * 0.17} ${y - h * 0.45} ${x + h * 0.09} ${y} L${x - h * 0.09} ${y} Q${x - h * 0.17} ${y - h * 0.45} ${x} ${y - h}Z`, c);
+    // a stone stand with a metal bowl on top, for a fire that is never let go out. x,y = bottom centre; the bowl's rim is 172*s above y
+    const fireStand = (x, y, s = 1) => G(x, y, s, `<rect x="-70" y="-20" width="140" height="20" fill="#7d7480"/><rect x="-54" y="-40" width="108" height="20" fill="#958c98"/><rect x="-24" y="-132" width="48" height="92" fill="#a39aa6"/><path d="M-24 -100 h48 M-24 -70 h48" stroke="#857c88" stroke-width="3"/><rect x="-40" y="-142" width="80" height="10" fill="#857c88"/><path d="M-66 -172 L66 -172 Q52 -142 0 -142 Q-52 -142 -66 -172Z" fill="#8a6a3a"/><path d="M-66 -172 L66 -172" stroke="#b98d3a" stroke-width="4"/>`);
+    // a small stone church: nave, a square tower, lamplit door and windows. x,y = middle of the nave's foot
+    const church = (x, y, s = 1, lit = true) => {
+      const w = lit ? '#ffd27a' : '#2a2030';
+      return G(x, y, s, `<rect x="-90" y="-96" width="150" height="96" fill="#a89a8c"/><path d="M-100 -96 L-15 -150 L70 -96Z" fill="#6a4a4a"/><rect x="60" y="-150" width="46" height="150" fill="#968878"/><path d="M54 -150 L83 -184 L112 -150Z" fill="#5a3e3e"/><path d="M74 -112 v-12 a9 9 0 0 1 18 0 v12Z" fill="${w}"/>`
+        + `<path d="M-30 0 v-40 a15 15 0 0 1 30 0 v40Z" fill="${w}"/><path d="M-72 -50 v-16 a8 8 0 0 1 16 0 v16Z" fill="${w}"/><path d="M26 -50 v-16 a8 8 0 0 1 16 0 v16Z" fill="${w}"/>`)
+        + (lit ? L.glow(x - 15 * s, y - 20 * s, 70 * s, '#ffcf6b', 0.45) : '');
+    };
+    // a young date palm just set in its hole. x,y = foot
+    const sapling = (x, y, s = 1, inHole = true) => G(x, y, s, (inHole ? `<ellipse cx="0" cy="2" rx="22" ry="7" fill="#5a3f28"/>` : '') + `<path d="M-2 0 L-1 -16 L1 -16 L2 0Z" fill="${P.wood3}"/>` + [[-20, -24], [-12, -34], [0, -38], [12, -34], [20, -24]].map(([dx, dy]) => `<path d="M0 -15 Q${dx * 0.5} ${dy - 6} ${dx} ${dy} Q${dx * 0.45} ${dy * 0.6} 0 -12Z" fill="${P.leaf2}"/>`).join(''));
+    const hole = (x, y, s = 1) => E(x, y, 22 * s, 7 * s, '#5a3f28') + E(x, y - 2 * s, 16 * s, 4 * s, '#3b2a1c');
+    // black lava rock (a harra). pts = jagged outline left to right, base = bottom y
+    const harra = (pts, base, c1, c2) => Pth(`M${pts[0][0]} ${base} ` + pts.map(([px, py]) => `L${px} ${py}`).join(' ') + ` L${pts[pts.length - 1][0]} ${base}Z`, c1) + rocks(pts.slice(1, -1).map(([px, py], i) => [px, py + 26 + (i % 2) * 10, 10 + (i % 3) * 4]), c2);
+
+    // 1. the fire in the house at Jayy, kept burning day and night; a window on the night
+    S.sln1 = () => room('#4a3628', '#2e2119') + windowArch(150, 250, 'night') + L.glow(420, 250, 300, '#ffb347', 0.3) + fireStand(420, 452, 1) + L.fire(420, 282, 0.7)
+      + L.sticks(640, 456, 1.1) + L.sticks(690, 470, 0.9, false) + L.jug(230, 456, 1);
+    // 2. the road to the farm passes a church; sunset over the fields and the cypresses
+    S.sln2 = () => L.sky('dusk') + L.sun(650, 300, 46, '#ffb060') + L.peaks(300, '#5a3f72', 1071, 5, 90) + L.land(330, '#6e5060', 1072, 14) + cypress(130, 362, 120, '#2a3a40') + church(330, 360, 1) + cypress(480, 362, 100, '#2a3a40') + cypress(515, 366, 76, '#2a3a40')
+      + L.land(372, '#7a5a50', 1073, 8) + Array.from({ length: 5 }, (_, i) => R(0, 392 + i * 22, 800, 22, i % 2 ? '#8a6a48' : '#7d6040')).join('') + `<path d="M140 500 Q230 430 314 364" stroke="#e8cfa0" stroke-width="30" fill="none" opacity=".55"/>`
+      + L.steps(168, 478, 6, 24, -18, '#5a4030', 1) + L.flock(520, 150, 1074, 6, 90, 0.9, '#2a2036');
+    // 3. teacher to teacher: a long road through the hills from town to town, a caravan at first light
+    S.sln3 = () => L.sky('dawn') + L.sun(400, 300, 50) + L.peaks(290, '#6a5a8a', 1075, 6, 110) + L.land(320, '#8a6a7a', 1076, 22)
+      + [[110, 300], [400, 288], [690, 296]].map(([tx, ty], i) => L.town(ty, 1077 + i, 3, ['#c9b09a', '#b99a88'], 1, tx - 50, tx + 50, 14, 26)).join('')
+      + L.land(360, '#9a7a6a', 1080, 12) + `<path d="M400 500 Q250 450 330 410 Q420 370 250 340 Q180 326 110 304 M330 410 Q520 380 560 350 Q600 320 690 298 M250 340 Q330 314 400 290" stroke="#e8cfa0" stroke-width="12" fill="none" opacity=".55"/>`
+      + L.land(440, '#a8846a', 1081, 8) + [0, 1, 2].map((i) => L.camel(300 + i * 110, 470 - i * 6, 0.75, i % 2 ? P.rock4 : P.rock3) + L.sack(294 + i * 110, 432 - i * 6, 0.3, '#b99a6b')).join('') + L.shrub(120, 480, 1, 1082) + L.shrub(720, 470, 0.9, 1083);
+    // 4. "a land between two fields of black rock, with palm trees between them": Madina from afar
+    S.sln4 = () => L.sky('day') + L.sun(400, 80, 36) + L.cloud(620, 90, 0.9) + L.land(300, '#d9c08f', 1084, 10)
+      + harra([[0, 250], [60, 238], [130, 262], [200, 276], [260, 300], [310, 336], [340, 376]], 500, '#3a3438', '#2a2628') + harra([[460, 376], [490, 336], [560, 296], [620, 270], [690, 252], [750, 240], [800, 246]], 500, '#3a3438', '#2a2628')
+      + [250, 290, 330, 370, 410, 450, 490, 530].map((x, i) => L.palm(x, 336 + (i % 2) * 6, 56 + (i % 3) * 10, i % 2 ? 4 : -4)).join('') + L.town(352, 1085, 4, [P.clay1, P.clay2], 0, 320, 480, 18, 30)
+      + Pth('M150 500 Q250 400 310 352 Q400 334 490 352 Q550 400 650 500Z', '#cdb27e') + [250, 330, 410, 490, 560].map((x, i) => L.palm(x, 430 + (i % 2) * 14, 96 + (i % 2) * 22, i % 2 ? -6 : 6)).join('')
+      + harra([[0, 392], [80, 372], [160, 398], [230, 440], [270, 500]], 500, '#2a2628', '#1d1a1c') + harra([[530, 500], [580, 436], [650, 400], [730, 384], [800, 392]], 500, '#2a2628', '#1d1a1c');
+    // 5. three hundred young palms set in their holes, the grown grove behind; a digging hoe and a basket
+    S.sln5 = () => L.sky('day') + L.sun(130, 90, 38) + L.cloud(560, 80, 1) + L.land(260, '#cfe0b0', 1086, 10) + [40, 120, 200, 280, 360, 440, 520, 600, 680, 760].map((x, i) => L.palm(x, 276, 70 + (i % 3) * 12, i % 2 ? 4 : -4)).join('')
+      + R(0, 280, 800, 220, '#b08a5c') + `<path d="M0 300 Q400 290 800 304" stroke="${P.sea1}" stroke-width="5" fill="none" opacity=".8"/>`
+      + [[310, 9, 0.6], [350, 8, 0.8], [400, 7, 1], [460, 6, 1.2]].map(([y, n, s]) => Array.from({ length: n }, (_, i) => { const x = Math.round(400 + (i - (n - 1) / 2) * (800 / n) * 0.9); return (i === 0 && y === 460) ? hole(x, y, s) : sapling(x, y, s); }).join('')).join('')
+      + `<g transform="translate(168 494) rotate(-26) scale(.9)"><rect x="-4" y="-120" width="8" height="120" rx="3" fill="${P.wood2}"/><path d="M-4 -120 L-36 -112 L-34 -96 L-4 -106Z" fill="#8d8a90"/></g>` + G(700, 486, 1, `<path d="M-40 -40 L40 -40 L32 0 L-32 0Z" fill="#c9a06a"/><path d="M-40 -40 L40 -40" stroke="#a8743f" stroke-width="5"/><path d="M-36 -26 h72 M-34 -12 h68" stroke="#a8743f" stroke-width="2.5"/>`) + sapling(684, 448, 0.8, false) + sapling(712, 450, 0.7, false);
+  }
+
+  // ---------- 65: روز بخشش ----------
+  {
+    // three colourings for the idols, so a crowd of them does not look like one repeated stone
+    const idolC = [['#6d6672', '#8b8490', '#9a939f'], ['#7a5a44', '#94704f', '#a8825c'], ['#5e5a52', '#7d786c', '#918b7e']];
+    const idolRow = (n, x0, x1, y, s, seed, dy = 0) => { const r = L.rng(seed); let o = ''; for (let i = 0; i < n; i++) { const x = Math.round(x0 + ((x1 - x0) * (i + 0.5)) / n + (r() - 0.5) * 10); o += idol(x, Math.round(y + (r() - 0.5) * dy), Math.round(s * (0.8 + r() * 0.35) * 100) / 100, idolC[Math.floor(r() * 3)]); } return o; };
+    // a tuft of dry grass: thin and pale yellow-green
+    const dryGrass = (x, y, s = 1, seed = 1) => L.grass(x, y, 7, 46 * s, seed, '#b7b25e') + L.grass(x + 6, y, 5, 34 * s, seed + 1, '#9fa04e');
+    // the way down into Makka from the hills at sunrise: the town, the Ka'ba, and camels on the path (Bukhari 4281: he came on his she-camel)
+    S.fth1 = () => L.sky('dawn') + L.glow(560, 250, 300, '#ffd9a0', 0.45) + L.sun(560, 252, 48) + L.peaks(290, '#6a5a8a', 651, 5, 150) + L.peaks(326, '#58487a', 652, 6, 96)
+      + L.town(354, 653, 9, ['#b89a8a', '#a88a7e', '#c8aa96'], 0, 330, 800, 22, 44) + L.land(358, '#9a7a72', 3, 4) + E(560, 366, 74, 9, '#c8aa8e') + kaaba(560, 368, 46, 44, true)
+      + Pth('M0 500 L0 300 Q130 300 230 362 Q320 420 380 500Z', '#7a5a6a') + Pth('M0 316 Q140 324 214 378 Q262 418 296 500 L344 500 Q296 414 238 370 Q150 306 0 300Z', '#c9a888')
+      + [[40, 318, 0.3], [104, 330, 0.36], [168, 350, 0.44], [222, 390, 0.56], [266, 450, 0.7]].map(([x, y, s], i) => L.camel(x, y, s, i % 2 ? '#3a2c48' : '#2f2440')).join('')
+      + L.flock(640, 150, 654, 5, 70, 0.9, '#3a2c48') + L.land(476, '#5a4248', 8, 6);
+    // the House with idols set all round it (Bukhari 4287: «وحول البيت ستون وثلاثمائة نصب»)
+    S.fth2 = () => L.sky('noon') + L.sun(130, 80, 36) + valley() + L.land(400, P.sand2, 5, 6) + idolRow(9, 150, 650, 404, 0.3, 661, 4) + kaaba(400, 436, 200, 190, true)
+      + idolRow(7, 20, 270, 448, 0.42, 662, 10) + idolRow(7, 530, 780, 448, 0.42, 663, 10) + idolRow(9, 0, 800, 492, 0.58, 664, 8) + L.land(496, P.sand3, 9, 3);
+    // close to the House: its door open, the plain wall inside with the pictures wiped away (Kafi 4/225), light falling on the empty ground
+    S.fth3 = () => L.sky('day') + L.sun(720, 70, 32) + L.cloud(80, 90, 0.8) + kaaba(400, 452, 540, 392, false) + R(124, 54, 552, 10, '#6a6058')
+      + R(330, 196, 140, 256, P.wood4) + R(344, 210, 112, 242, '#f3e6c8') + L.glow(400, 330, 120, '#fff3c4', 0.6) + R(344, 210, 112, 8, '#e6d6b2') + R(330, 196, 14, 256, P.wood2) + R(456, 196, 14, 256, P.wood2)
+      + Pth('M470 452 L470 196 L538 214 L538 452Z', P.wood3) + [250, 300, 350, 400].map((y) => `<circle cx="522" cy="${y}" r="3.5" fill="${P.gold}"/>`).join('')
+      + L.land(452, P.sand3, 6, 3) + Pth('M344 452 L456 452 L560 500 L240 500Z', '#f6e7c4', 'opacity=".3"') + L.dove(150, 482, 0.8) + L.dove(660, 488, 0.75, '#dfe3e7', true);
+    // late afternoon over Makka: the Ka'ba, lamplit houses, doves coming down to the ground
+    S.fth5 = () => L.sky('dusk') + L.sun(400, 300, 60, '#ffb060') + L.glow(400, 300, 260, '#ff9a40', 0.35) + L.peaks(306, '#4a3858', 655, 5, 150) + L.peaks(334, '#3e3050', 656, 6, 80)
+      + L.town(358, 657, 10, ['#5a4248', '#4e3a44', '#64484e'], 0.35, 0, 800, 24, 50) + L.land(362, '#4a3438', 3, 4) + E(400, 380, 130, 12, '#6a5048') + kaaba(400, 384, 92, 86, true) + R(350, 292, 100, 92, '#2a2036', 'opacity=".3"')
+      + L.flock(260, 150, 658, 7, 110, 1, '#2a2036') + L.flock(580, 120, 659, 5, 90, 0.9, '#2a2036') + L.land(440, '#3a2a30', 8, 6)
+      + L.dove(250, 470, 0.85, '#e8dcd0') + L.dove(330, 480, 0.7, '#d8ccc0', true) + L.dove(560, 474, 0.8, '#e8dcd0', true) + L.land(492, '#2e2228', 9, 3);
+    // the sanctuary: doves on the ground, a thorn tree, fresh grass and tufts of dry grass, the Ka'ba beyond (Kafi 4/226; Bukhari 1834)
+    S.fth4 = () => L.sky('day') + L.sun(660, 86, 36) + L.cloud(220, 80, 0.9) + valley() + L.land(400, P.sand2, 5, 8) + kaaba(400, 408, 92, 86, true)
+      + acacia(130, 440, 1.15) + acacia(690, 424, 0.8, '#6a8a56') + L.land(440, P.sand3, 6, 6)
+      + L.grass(40, 470, 8, 50, 665, P.leaf2) + dryGrass(230, 476, 1, 666) + dryGrass(520, 470, 0.9, 667) + L.grass(700, 486, 8, 46, 668, P.leaf1)
+      + L.dove(330, 462, 0.95) + L.dove(420, 476, 0.8, '#dfe3e7', true) + L.dove(610, 466, 0.85, '#e4e6ea') + L.flock(480, 170, 669, 6, 90, 0.9) + L.land(496, P.sand4, 9, 3);
+  }
+
+  // ---------- 67: پرچم خیبر ----------
+  {
+    // A stone fortress on a rise: wall with battlements, two towers, an arched gate (Bukhari 4211 «الحصن»). Origin = middle of the base.
+    const fort = (x, y, s = 1, c = ['#a08a72', '#8a7660', '#5e4e40'], lit = 0) => {
+      const [c1, c2, c3] = c;
+      let o = R(-130, -80, 260, 80, c1);
+      for (let i = 0; i < 10; i++) o += R(-96 + i * 20, -93, 12, 14, c1);
+      for (let j = 1; j < 4; j++) o += `<line x1="-100" y1="${-j * 20}" x2="100" y2="${-j * 20}" stroke="${c3}" stroke-width="2" opacity=".3"/>`;
+      for (const tx of [-150, 100]) {
+        o += R(tx, -132, 50, 132, c2);
+        for (let i = 0; i < 3; i++) o += R(tx + i * 19, -146, 12, 15, c2);
+        o += R(tx + 21, -110, 8, 22, lit ? '#ffd27a' : c3, 'rx="4"');
+      }
+      o += `<path d="M-26 0 V-42 A26 26 0 0 1 26 -42 V0Z" fill="${c3}"/><path d="M-19 0 V-40 A19 19 0 0 1 19 -40 V0Z" fill="${lit ? '#2a2030' : P.wood3}"/>`;
+      return G(x, y, s, o);
+    };
+    // a rocky rise with a flat top at (x, top)
+    const mound = (x, top, w, c) => Pth(`M${x - w} 500 Q${x - w * 0.55} ${top} ${x} ${top} Q${x + w * 0.55} ${top} ${x + w} 500Z`, c);
+    // a row of date palms (Khaybar's palms: al-Kafi 5/266)
+    const grove = (y, seed, count, x0 = 0, x1 = 800, hMin = 80, c = null) => { const r = L.rng(seed); let o = ''; for (let i = 0; i < count; i++) { const x = x0 + (i + 0.5) * ((x1 - x0) / count) + (r() - 0.5) * 30; o += L.palm(Math.round(x), Math.round(y + r() * 16), Math.round(hMin + r() * 40), Math.round((r() - 0.5) * 22), c || P.wood3, c || P.leaf3); } return o; };
+    // the flag: furled for the night, or flying
+    const furled = (x, y, h = 190, c = '#2f7a4a') => `<g transform="translate(${x} ${y})"><rect x="-3" y="${-h}" width="6" height="${h}" fill="${P.wood3}"/><path d="M-6 ${-h} L0 ${-h - 18} L6 ${-h}Z" fill="#9aa0aa"/><path d="M3 ${-h + 6} q18 34 7 74 q-4 16 -7 26Z" fill="${c}"/><path d="M3 ${-h + 30} l10 7 M3 ${-h + 58} l9 7" stroke="#1d4a30" stroke-width="2.5"/></g>`;
+    const flagUp = (x, y, h = 300, c = '#2f7a4a') => `<g transform="translate(${x} ${y})"><rect x="-4" y="${-h}" width="8" height="${h}" fill="${P.wood3}"/><path d="M-7 ${-h} L0 ${-h - 24} L7 ${-h}Z" fill="#c9c6cf"/><path class="flag" d="M4 ${-h + 6} q60 -18 124 4 q-12 42 0 86 q-62 -20 -124 0Z" fill="${c}"/><path d="M4 ${-h + 52} q60 -16 120 4" stroke="#256a3e" stroke-width="3" fill="none" opacity=".6"/></g>`;
+    const redCamel = (x, y, s, c, flip = false, kneel = false) => G(x, y, 1, L.camel(0, 0, s, c, kneel), flip);
+    // Khaybar by day: the fortress on a dark rocky rise, date palms and fields below (al-Kafi 5/266 «أرضها ونخلها»)
+    S.khb1 = () => L.sky('day') + L.sun(660, 80, 36) + L.cloud(180, 80, 1) + L.cloud(470, 116, 0.7) + L.peaks(282, '#9a90a0', 671, 6, 70)
+      + mound(610, 226, 210, '#6a626c') + mound(220, 242, 250, '#585058') + fort(220, 246, 0.85)
+      + L.land(362, '#cbb488', 673, 10) + grove(424, 674, 10, 0, 800, 64) + L.land(450, '#9cb06a', 675, 8) + L.land(480, '#86a05a', 676, 5);
+    // the night before: the camp below the dark fortress, the flag furled beside a tent
+    S.khb2 = () => L.sky('night') + L.stars(677, 90, 250) + L.moon(650, 84, 24) + mound(230, 248, 250, '#1d1b32') + fort(230, 252, 0.85, ['#2c2a44', '#26243e', '#15132a'], 1)
+      + mound(620, 236, 200, '#232139') + L.land(372, '#161632', 678, 10)
+      + camp(436, [110, 250, 560, 700], 0.9, '#3a3660', '#6a5a8a', 0.4) + L.glow(400, 360, 120, '#ffcf6b', 0.18) + furled(400, 452) + L.palm(30, 480, 140, 10, '#0d0f24', '#0d0f24') + L.palm(780, 484, 120, -10, '#0d0f24', '#0d0f24') + L.land(474, '#0f1230', 680, 6);
+    // morning: the flag flying before the camp, the sun coming up beside the fortress
+    S.khb3 = () => L.sky('dawn') + L.glow(500, 300, 300, '#ffd9a0', 0.45) + L.sun(500, 300, 46) + mound(230, 240, 250, '#4c3c54') + fort(230, 244, 0.8, ['#7d6472', '#6c5564', '#4a3848'])
+      + mound(670, 254, 200, '#56425c') + L.land(364, '#8a6a68', 681, 10)
+      + camp(414, [100, 210, 610, 720], 0.85, '#e6d2b8', P.terra) + L.glow(380, 220, 170, '#fff3c4', 0.35) + flagUp(330, 486, 310) + L.land(476, '#6a4a48', 682, 5);
+    // red camels at pasture: «حُمْر النَّعَم», the most prized of possessions
+    S.khb4 = () => L.sky('day') + L.sun(130, 90, 38) + L.cloud(560, 90, 1) + L.peaks(300, '#a99aa6', 683, 5, 70) + L.land(330, '#e0c79a', 684, 12)
+      + acacia(740, 372, 0.85) + acacia(110, 360, 0.65) + L.land(384, P.sand2, 685, 8) + L.grass(40, 500, 8, 40, 686, '#8a9a5a') + L.grass(700, 500, 8, 40, 687, '#8a9a5a')
+      + redCamel(640, 412, 0.8, '#a9573a', true) + redCamel(250, 436, 1.15, '#b5633f') + redCamel(450, 428, 1.0, '#a4502f', true) + redCamel(360, 482, 1.0, '#c0714a', false, true) + redCamel(590, 478, 1.3, '#9e4a2c', true);
+    // the fortress gate: a great closed door, a road up to it, dust, and the flag at the foot of the road
+    S.khb5 = () => L.sky('noon') + L.sun(120, 70, 34) + L.peaks(300, '#9a90a0', 688, 5, 60) + mound(560, 190, 420, '#5e5660')
+      + R(300, 150, 500, 250, '#a08a72') + Array.from({ length: 13 }, (_, i) => R(304 + i * 38, 134, 22, 18, '#a08a72')).join('') + [1, 2, 3, 4, 5].map((j) => `<line x1="300" y1="${150 + j * 44}" x2="800" y2="${150 + j * 44}" stroke="#5e4e40" stroke-width="2" opacity=".25"/>`).join('')
+      + R(290, 90, 90, 310, '#8a7660') + [0, 1, 2].map((i) => R(292 + i * 32, 74, 22, 18, '#8a7660')).join('') + R(330, 150, 10, 30, '#5e4e40', 'rx="5"')
+      + L.door(570, 400, 160, 210) + L.land(442, '#8a7a68', 689, 8) + Pth('M490 400 L650 400 L580 500 L270 500Z', '#d6bf90')
+      + rocks([[200, 452, 28], [90, 478, 40], [720, 470, 34], [780, 446, 22]], '#4f4850') + L.dust(330, 478, 1) + flagUp(150, 490, 250);
+  }
+
+  // ---------- 81: زیر یک عبا ----------
+  {
+    // a large striped woollen cloak (kisa) spread on the floor, seen in perspective, with a fringe; origin = middle of its near edge
+    const kisa = (x, y, w = 340, h = 90, k = 0.74, base = '#7a4a34', band = '#d9b77a') => {
+      const id = L.uid('ks'), d = `M${-w / 2} 0 Q${-w / 4} 8 0 3 Q${w / 4} -2 ${w / 2} 4 L${(w * k) / 2} ${-h} Q0 ${-h - 6} ${(-w * k) / 2} ${-h}Z`;
+      let st = ''; for (let xb = -w / 2 + 22; xb < w / 2 - 10; xb += 46) st += `<path d="M${xb} 12 L${xb + 11} 12 L${Math.round((xb + 11) * k)} ${-h - 10} L${Math.round(xb * k)} ${-h - 10}Z" fill="${band}"/><path d="M${xb + 18} 12 L${xb + 22} 12 L${Math.round((xb + 22) * k)} ${-h - 10} L${Math.round((xb + 18) * k)} ${-h - 10}Z" fill="${band}" opacity=".55"/>`;
+      const fr = Array.from({ length: Math.floor(w / 11) }, (_, i) => { const fx = Math.round(-w / 2 + 6 + i * 11); return `<line x1="${fx}" y1="2" x2="${fx - 2}" y2="15" stroke="${band}" stroke-width="2.2"/>`; }).join('');
+      return `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><g transform="translate(${x} ${y})">${fr}<path d="${d}" fill="${base}"/><g clip-path="url(#${id})">${st}<ellipse cx="${-w / 6}" cy="${-h / 2}" rx="${w / 5}" ry="${h / 3}" fill="#000" opacity=".1"/><ellipse cx="${w / 5}" cy="${-h / 3}" rx="${w / 6}" ry="${h / 4}" fill="#fff" opacity=".07"/></g></g>`;
+    };
+    // a wrap woven of black hair with a pattern of small saddle shapes (Muslim 2424: «مرط مرحل من شعر أسود»), hung over a pole; origin = middle of the pole
+    const mirt = (x, y, w = 220, h = 200) => {
+      const id = L.uid('mr'), d = `M${-w / 2} 0 L${w / 2} 0 L${w / 2 + 10} ${h} Q${w / 4} ${h - 12} 0 ${h - 2} Q${-w / 4} ${h + 8} ${-w / 2 - 10} ${h - 6}Z`;
+      let pat = ''; for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) { const px = Math.round(-w / 2 + 24 + c * ((w - 48) / 5) + (r % 2 ? 10 : 0)), py = 34 + r * 44; pat += `<path d="M${px - 12} ${py + 9} L${px - 6} ${py - 5} L${px + 6} ${py - 5} L${px + 12} ${py + 9}" stroke="#a8977e" stroke-width="3" fill="none" stroke-linejoin="round"/>`; }
+      return `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><g transform="translate(${x} ${y})"><path d="${d}" fill="#2a2628"/><g clip-path="url(#${id})">${pat}${[0, 1, 2, 3].map((r) => R(-w / 2 - 20, 56 + r * 44, w + 40, 3, '#4a4244')).join('')}<path d="M${-w / 6} 0 Q${-w / 6 - 8} ${h / 2} ${-w / 6 + 4} ${h}" stroke="#000" stroke-opacity=".3" stroke-width="10" fill="none"/></g>${R(-w / 2 - 44, -7, w + 88, 12, P.wood3, 'rx="6"')}</g>`;
+    };
+    // the cloak spread on a mat in a room with an open door (al-Kafi 1/287: under the kisa, in the house of Umm Salama)
+    S.kis1 = () => room('#6a4f3c', '#4a3528') + openDoor(640, 380, 130, 240, 'day') + Pth('M575 380 L705 380 L770 500 L480 500Z', '#f6e7c4', 'opacity=".18"') + niche(150, 340, 90, 160, '#3b2a22') + L.jug(150, 334, 0.8)
+      + L.glow(360, 430, 220, '#fff3c4', 0.22) + mat(370, 496, 520, '#2f6f8b') + kisa(370, 474, 380, 92) + cushions([[140, 470, -12], [600, 478, 12]]);
+    // Madina by day: flat-roofed houses, palms, doves on a roof
+    S.kis2 = () => L.sky('day') + L.sun(140, 90, 38) + L.cloud(560, 80, 1) + L.town(322, 811, 9, [P.clay1, '#eedcb8', P.clay2], 0, 0, 800, 40, 90) + L.land(328, P.sand1, 3, 6)
+      + L.palm(80, 440, 170, 8) + L.palm(690, 440, 150, -8) + L.house(220, 460, 360, 150, '#ead2aa', { win: true, winAt: 0.8, doorAt: 0.3 }) + L.dove(300, 293, 0.8) + L.dove(372, 292, 0.7, '#dfe3e7', true) + L.flock(520, 150, 812, 5, 80, 0.9) + R(0, 460, 800, 40, '#d9c08f');
+    // a quiet room: daylight through an arched window, a scroll on a mat, a jug in the niche
+    S.kis3 = () => room('#6a5444', '#4a3a2e') + windowArch(560, 250, 'day') + Pth('M516 250 L604 250 L700 500 L380 500Z', '#f6e7c4', 'opacity=".16"') + L.glow(560, 200, 120, '#fff3c4', 0.4) + L.dove(590, 238, 0.55, '#eef0f2', true)
+      + niche(180, 372, 110, 200, '#3b2a22') + L.jug(180, 366, 0.9) + mat(420, 482, 320, '#2f6f8b') + scroll(420, 450, 1.5, -4);
+    // the doorway of the room, its curtain tied back; a jug, a bowl, and the cloak folded by the wall
+    S.kis4 = () => room('#6a4f3c', '#4a3528') + openDoor(400, 380, 150, 260, 'day') + Pth('M325 380 L475 380 L560 500 L240 500Z', '#f6e7c4', 'opacity=".2"')
+      + Pth('M309 140 L372 140 Q352 250 374 304 Q342 330 336 380 L309 380Z', '#7a3d4a') + `<path d="M326 150 Q320 260 324 370 M344 150 Q336 250 350 300" stroke="#5a2a36" stroke-width="4" fill="none"/>` + E(366, 300, 9, 6, P.gold)
+      + L.jug(160, 470, 1) + L.bowl(250, 482, 0.8) + kisa(620, 482, 220, 46, 0.86);
+  }
 }

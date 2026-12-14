@@ -20,6 +20,18 @@ const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<'
 const faNum = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const num = (n, lang = 'fa') => (lang === 'fa' ? faNum(n) : String(n));
 const byId = Object.fromEntries(CATALOG.map((s) => [s.id, s]));
+// Our other apps, the same «برنامه‌های دیگر ما» that Noorestan and the Tasnim player show: cards in Settings
+// (#/set/apps scrolls to them) and one line under the story list. Each opens the app's own site in a new tab.
+const OTHER_APPS = [
+  { id: 'noorestan', name: 'نورستان', tag: 'بازی فهمیدن قرآن برای بچه‌ها و خانواده', url: 'https://noorestan.com', cta: 'رفتن به نورستان',
+    text: 'با یادگیری ۴۸۰ واژهٔ پرتکرار، ۷۰ درصد واژه‌های قرآن را بفهمید؛ با صدای قاری، بازی‌های گوناگون، گروه خانوادگی، دوئل و لیگ.' },
+  { id: 'tasnim', name: 'تسنیم', tag: 'صوت درس تفسیر آیت‌الله جوادی آملی', url: 'https://tafsir-tasnim.com', cta: 'رفتن به تسنیم',
+    text: 'جلسه‌های درس تفسیر قرآن آیت‌الله جوادی آملی (تفسیر تسنیم) را به ترتیب سوره یا با جستجوی آیه بشنوید؛ رایگان، روی گوشی و رایانه، با امکان دانلود و شنیدن بدون اینترنت.' },
+];
+// A story picture shown whole, never cropped, whatever the shape of its box (a wide iPad, a desktop window, the side-by-side
+// landscape layout): the picture fits inside, and a soft blurred copy of it fills whatever space is left around it.
+const whole = (id) => `<div class="artbg" aria-hidden="true">${scene(id, 'still')}</div>${scene(id).replace('xMidYMid slice', 'xMidYMid meet')}`;
+const appIcon = (a, size) => `<img src="${ROOT}icons/apps/${a.id}.png" alt="${size > 20 ? 'نشان ' + a.name : ''}" width="${size}" height="${size}">`;
 const mods = {};
 async function loadStory(id) {
   if (!mods[id]) mods[id] = (await import(`../content/stories/${String(id).padStart(3, '0')}.js`)).default;
@@ -170,7 +182,8 @@ function home() {
     <div class="filters"><div class="row">${gp.map(([k, v]) => `<button class="pill sm ${ui.group === k ? 'on' : ''}" data-act="group" data-id="${k}">${v}</button>`).join('')}</div>
     <div class="row">${sh.filter(([k]) => !(kid && (k === 'ready' || k === 'small'))).map(([k, v]) => `<button class="pill sm ${ui.show === k ? 'on' : ''}" data-act="show" data-id="${k}">${v}</button>`).join('')}</div></div>
     <p class="count">${faNum(list.length)} قصه · ${faNum(readN)} تا خوانده شده</p>
-    <div class="grid">${list.map(card).join('') || '<p class="empty">قصه‌ای با این انتخاب نیست.</p>'}</div></main>`;
+    <div class="grid">${list.map(card).join('') || '<p class="empty">قصه‌ای با این انتخاب نیست.</p>'}</div>
+    <p class="family">از همین سازنده: ${OTHER_APPS.map((a) => `<a href="${a.url}" target="_blank" rel="noopener" title="${a.tag}">${appIcon(a, 16)}${a.name}</a>`).join(' · ')} · <a href="#/set/apps">بیشتر</a></p></main>`;
 }
 
 function rootsPanel(st, c, lang) {
@@ -214,7 +227,7 @@ function intro(c) {
   const lang = st.title.en && ui.lang === 'en' ? 'en' : 'fa', t = T[lang], dir = lang === 'en' ? 'ltr' : 'rtl';
   if (!st.short) ui.ver = 'full';
   const p = st.prep[lang] || st.prep.fa, fav = !!Store.d.favs[c.id], n = Store.entries(c.id, set().who).length;
-  return header('home', lang) + `<main class="intro" dir="${dir}" lang="${lang}"><div class="hero">${scene(st.cover || c.cover)}</div><div class="body">
+  return header('home', lang) + `<main class="intro" dir="${dir}" lang="${lang}"><div class="hero">${whole(st.cover || c.cover)}</div><div class="body">
     <span class="no">${lang === 'fa' ? 'قصهٔ ' + faNum(c.id) : 'Story ' + c.id}${n ? ` · ${I.check} ${num(n, lang)}` : ''}</span>
     <h1>${esc(st.title[lang])}</h1>
     <p class="chips">${ageChip(c.age)}${kid ? '' : sealChip(c.type, lang)}<button class="chip favbtn ${fav ? 'on' : ''}" data-act="fav">${I.heart}</button></p>
@@ -268,18 +281,18 @@ function reader(c) {
   if (!last) {
     const paras = pg[lang] || pg.fa;
     const refs = (pg.refs || []).map((id) => st.roots.list.find((x) => x.id === id)).filter(Boolean);
-    body = `<div class="rart">${scene(pg.art)}${!rec && pg.amb && AMB_LABEL[pg.amb] ? `<span class="amb">♪ ${AMB_LABEL[pg.amb][lang]}</span>` : ''}</div>
+    body = `<div class="rart">${whole(pg.art)}${!rec && pg.amb && AMB_LABEL[pg.amb] ? `<span class="amb">♪ ${AMB_LABEL[pg.amb][lang]}</span>` : ''}</div>
       <article class="rtext">${play && play.missing ? '<p class="sub">صدای این صفحه روی این دستگاه نیست.</p>' : ''}${paras.map((x) => `<p>${rich(x, lang, (!!kid && !rec) || !!play)}</p>`).join('')}
       ${!kid && !rec && !play && set().src && refs.length ? `<div class="refs">${refs.map((x) => `<button class="chip ref" data-act="sheet" data-id="${x.id}">${I.root} ${esc(x.ref[lang] || x.ref.fa)}</button>`).join('')}</div>` : ''}</article>`;
   } else if (rec) {
     const n = Object.keys(rec.takes).length, total = Object.values(rec.takes).reduce((a, x) => a + x.dur, 0);
-    body = `<div class="rart">${scene(pages[pages.length - 1].art)}</div><article class="rtext end"><h2>ضبط تمام شد</h2>
+    body = `<div class="rart">${whole(pages[pages.length - 1].art)}</div><article class="rtext end"><h2>ضبط تمام شد</h2>
       <div class="box"><p>${faNum(n)} صفحه با صدای ${esc(rec.by)} · ${fmtT(total)}</p><p class="sub">این صدا فقط روی همین دستگاه می‌ماند و جایی فرستاده نمی‌شود.</p>
       <div class="rowbtn"><button class="btn big" data-act="recSave">ذخیره</button><a class="btn ghost" href="#/s/${c.id}">دور بریز</a></div></div></article>`;
   } else {
     const kids = Store.d.kids, k = st.keep, more = st.more && (st.more[lang] || st.more.fa);
     const moreMin = more ? Math.max(1, Math.round(more.join(' ').split(/\s+/).length / 75)) : 0;
-    body = `<div class="rart">${scene(pages[pages.length - 1].art)}</div><article class="rtext end">
+    body = `<div class="rart">${whole(pages[pages.length - 1].art)}</div><article class="rtext end">
       <h2>${t.end}</h2>
       ${st.lesson ? `<div class="box"><h4>${t.lesson}</h4><p>${esc(st.lesson[lang] || st.lesson.fa)}</p></div>` : ''}
       ${st.talk ? `<div class="box"><h4>${t.talk}</h4><ul>${(st.talk[lang] || st.talk.fa).map((q) => `<li>${esc(q)}</li>`).join('')}</ul></div>` : ''}
@@ -332,6 +345,9 @@ function settings() {
       <div class="rowbtn"><button class="btn" data-act="export">گرفتن پشتیبان</button><label class="btn ghost">بازگرداندن<input type="file" accept="application/json,.json" data-chg="import" hidden></label></div></section>
     <section><h3>صدای خانواده</h3><p class="sub">${faNum(Store.d.recs.length)} قصه با صدای خانواده روی این دستگاه ضبط شده است. صداها جایی فرستاده نمی‌شوند و در «پشتیبان» هم نیستند. برای بردن یک صدا به دستگاه دیگر، در صفحهٔ همان قصه دکمهٔ فرستادن را بزنید و فایل را اینجا باز کنید.</p>
       <div class="rowbtn"><label class="btn ghost">افزودن صدا از فایل<input type="file" accept="application/json,.json" data-chg="voiceIn" hidden></label></div></section>
+    <section id="other-apps" class="apps"><h3>برنامه‌های دیگر ما</h3><p class="sub">از همین سازنده، برای آشنایی خانواده با قرآن:</p>
+      ${OTHER_APPS.map((a) => `<div class="appcard"><div class="apphead">${appIcon(a, 52)}<div><b>${a.name}</b><span>${a.tag}</span></div></div>
+        <p>${a.text}</p><a class="btn ghost" href="${a.url}" target="_blank" rel="noopener">${a.cta} <span aria-hidden="true">↖</span></a></div>`).join('')}</section>
     <section class="about"><h3>دربارهٔ قصص</h3>
       <p>هر قصه از قرآن یا کتاب‌های کهن گرفته شده و با زبان ساده بازنویسی شده است. منبع و متن عربی هر قصه در بخش «ریشهٔ قصه» آمده است. چیزی به رویدادها افزوده نشده است.</p>
       <p>در تصویرها چهرهٔ پیامبران و امامان (ع) کشیده نمی‌شود. صداها فقط صدای طبیعت و محیط است.</p>
@@ -354,7 +370,7 @@ function parse() {
   const h = location.hash.replace(/^#\/?/, '').split('/');
   if (h[0] === 's' && h[1]) return { v: h[2] === 'read' ? 'read' : 'intro', id: +h[1] };
   if (h[0] === 'sky') return { v: 'sky' };
-  if (h[0] === 'set') return { v: 'set' };
+  if (h[0] === 'set') return { v: 'set', sub: h[1] };
   return { v: 'home' };
 }
 let route = { v: 'home' }, lastKey = '', playKey = '', pageKey = '', tickH = null;
@@ -401,6 +417,7 @@ async function go() {
   applyMoved();
   if (route.v === 'intro' && ui.story) Count.ev('open', { s: route.id, l: langOf(ui.story) }, 'open' + route.id);
   render(); if (key !== lastKey) window.scrollTo(0, 0); lastKey = key;
+  if (route.v === 'set' && route.sub === 'apps') { const a = app.querySelector('#other-apps'); if (a) a.scrollIntoView({ block: 'start' }); }
 }
 function render() {
   const c = byId[route.id];

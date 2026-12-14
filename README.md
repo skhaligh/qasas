@@ -26,6 +26,7 @@ Then open http://localhost:4173. To install it on a phone or tablet (and use it 
 | `fa/`, `en/`, `sitemap.xml`, `robots.txt`, `llms.txt`, `<key>.txt` | Generated. Do not edit by hand. |
 | `js/count.js` | Anonymous usage counting. Sends to the counter, which lives beside the Noorestan API (`api/qasas.js` in that project). |
 | `stats.html` | The owner's private usage page. Asks for the stats key. |
+| `icons/apps/` | The icons of our other apps, Noorestan and Tasnim, for «برنامه‌های دیگر ما» (`OTHER_APPS` in `js/app.js`: cards in Settings, one line under the story list). The same section exists in both of those apps. |
 | `privacy.html`, `LICENSE.md` | What families are told about privacy, and the licence (CC BY-NC 4.0). |
 | `js/art/` | Pictures, drawn in code (`lib.js` = shared pieces, `scenes.js` and `scenes2.js` = one function per picture). |
 | `js/audio.js` | Sounds, synthesised in the browser (no audio files). |

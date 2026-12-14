@@ -163,6 +163,7 @@ ${pages.filter((p) => p.lang === 'en').map(item('en')).join('\n')}
 </ul>
 </section>
 <p><a href="privacy.html">${W.fa.privacy}</a> · <a href="privacy.html#licence">${W.fa.licence}</a></p>
+<p>از همین سازنده: <a href="https://noorestan.com">نورستان</a>، بازی فهمیدن قرآن برای بچه‌ها و خانواده · <a href="https://tafsir-tasnim.com">تسنیم</a>، صوت درس تفسیر آیت‌الله جوادی آملی</p>
 <script type="application/ld+json">${json({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'قصص (Qasas)',
   itemListElement: pages.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: url(p.lang, p.c.id), name: p.st.title[p.lang] })) })}</script>
 </article>`;
