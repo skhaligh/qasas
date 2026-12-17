@@ -129,7 +129,7 @@
 | 87 | آب برای لشکر تشنه | He gives water to the thousand riders sent to stop him, and to their horses; both sides pray behind him | ارشاد مفید ۲/۷۶–۸۰ · تاریخ طبری ۵/۴۰۰–۴۰۲ | T | 6+ | |
 | 88 | بازگشت حُر | "I see myself between Paradise and the Fire"; the commander who crossed over on the morning of Ashura | ارشاد مفید ۲/۹۹–۱۰۴ · تاریخ طبری ۵/۴۲۷–۴۲۸ · لهوف | T | 9+ | |
 | 113 | نمازِ ظهرِ عاشورا | One night's delay asked only for prayer; at noon in the battle: "this is the beginning of its time" | ارشاد مفید ۲/۹۰–۱۰۵ · تاریخ طبری ۵/۴۳۹ · لهوف · بحار ۴۵/۲۱ | T | 9+ | |
-| 89 | حضرت عباس (ع) و مشک آب | The water-carrier who would not drink before the children | ارشاد مفید · مقاتل‌الطالبیین · بحار ج۴۵ | T | 9+ | |
+| 89 | حضرت عباس (ع) و مشک آب | The standard-bearer called al-Saqqa: the night water party, the safe-conduct refused, "to live on after you?", his stand by the Euphrates, and Imam Sajjad's words about him | ارشاد مفید ۲/۸۹–۱۱۰ · تاریخ طبری ۵/۴۱۲ · مقاتل‌الطالبیین ص۸۹ · خصال ۱/۶۸ · کامل‌الزیارات ص۲۶۹ | T | 9+ | |
 | 90 | حضرت زینب (س)، بانوی صبر | "I saw nothing but beauty" | لهوف · بحار ج۴۵ | T | 9+ | |
 
 ### The other Imams (ع)
@@ -160,7 +160,7 @@
 | # | عنوان | What happens | Source | Type | Age | |
 |---|---|---|---|---|---|---|
 | 107 | سلمان در جستجوی حقیقت | A boy from Iran travels from teacher to teacher until Madina | مسند احمد ح ۲۳۷۳۷ · سیره ابن هشام ۱/۱۳۹–۱۴۵ · کمال‌الدین ۱/۱۶۱ ح ۲۰ (ح ۲۱، روایتِ دیگر، راویِ بی‌نام دارد و پیروی نشد) · رجال کشی ح ۲۵ · بخاری ح ۳۹۴۷ | T | 6+ | |
-| 108 | ابوذر، تنها در بیابان | His camel fails; he walks on alone to catch the caravan | سیره ابن هشام ج۴ · داستان راستان «وامانده قافله» | T | 6+ | |
+| 108 | ابوذر، تنها در بیابان | His camel fails on the road to Tabuk; he walks on alone, keeps the rainwater he finds for the Prophet, and hears: you will live alone and die alone | تفسیر قمی ۱/۲۹۴–۲۹۶ · الخرائج ۱/۹۹ · رجال کشی ۱/۶۵ · سیره ابن هشام ۲/۵۲۳ | T | 6+ | |
 | 109 | بلال: «اَحَد، اَحَد» | Under the hot rock he says one word; the adhan comes by revelation and is taught to him; he calls it from the Ka'ba | سیره ابن هشام ۱/۳۱۷ · کافی ۳/۳۰۲ ح۲ (حسن) · فقیه ۱/۲۸۲–۲۹۸ · اعلام‌الوری (بحار ۲۱/۱۳۲) | H | 6+ | |
 | 110 | نصیحت‌های لقمان حکیم | A father's advice to his son | 31:12–19 · کافی ج۱ ص۱۶ · تفسیر قمی ج۲ | Q+H | 6+ | |
 
