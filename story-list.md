@@ -99,7 +99,7 @@
 | 67 | پرچم خیبر | "Tomorrow I give the flag to one who loves God and His messenger" | بخاری ۴۲۱۰، ۳۷۰۲، ۴۲۱۱ · مسلم ۲۴۰۶، ۱۸۰۷، ۲۴۰۵ · کافی ۵/۲۶۶ ح ۱ · 3:31 · ارشاد مفید ۱/۱۲۴–۱۲۹ (no full chain; compared only) | H | 9+ | |
 | 68 | انگشتر در رکوع | A poor man asks in the mosque; a ring is given during prayer | 5:55 · مجمع‌البیان ۳/۳۶۱ (Abu Dharr) · امالی صدوق مجلس ۲۶ (Imam Baqir) · تفسیر قمی ۱/۱۷۰ | Q+H | 3+ | |
 | 69 | غدیر خم | The caravans stop in the heat; the raised hand | 5:67 · 5:3 · ارشاد مفید ج۱ ص۱۷۴ · کافی ج۱ ص۲۸۷–۲۸۹ · کافی ج۴ ص۱۴۹ | Q+H | 6+ | |
-| 70 | مسیحی و زره | The caliph stands in court like anyone else, and loses | الغارات · بحار ج۴۱ · داستان راستان «مسیحی و زره علی» | T | 6+ | |
+| 70 | مسیحی و زره | The caliph takes his claim to his own judge, has no witness, and the ruling goes against him; the man comes back, tells the truth, and is given the armour | الغارات ۱/۱۲۴ · بحار ۳۴/۳۱۶ · تاریخ دمشق ۴۲/۴۸۷ · نهج‌البلاغه نامهٔ ۴۶ · کافی ۷/۴۱۳ | T | 6+ | |
 | 71 | همسفر راه کوفه | He walks a non-Muslim fellow traveller part of his way: the right of a companion | کافی ج۲ ص۶۷۰ · قرب‌الاسناد · داستان راستان «مسلمان و کتابی» | H | 6+ | |
 | 72 | تنور و بچه‌های یتیم | He carries flour to a widow, bakes the bread and plays with her children | مناقب ابن شهرآشوب ج۲ · بحار ج۴۱ ⚠ | T | 6+ | |
 | 73 | برادر و آهن داغ | Aqil asks for more from the public treasury | نهج‌البلاغه خطبهٔ ۲۲۴ · امالی صدوق ح۹۸۸ · کافی ج۸ ص۱۸۲ | H | 9+ | |
