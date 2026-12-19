@@ -67,7 +67,7 @@
 | 43 | حضرت خدیجه (س)، اولین یار | The honest young trader, the caravan, and the first to believe | سیره ابن هشام ج۱ | T | 6+ | |
 | 44 | کوه حرا | His yearly retreat on Mount Hira, and "Read!"; the first three to pray | 96:1–5 · نهج‌البلاغه خطبهٔ ۱۹۲ · تفسیر قمی ج۲ · اعلام‌الوری ج۱ · بحار ج۱۸ | Q+H | 6+ | |
 | 45 | دعوت خویشان | The meal for forty kinsmen; Abu Lahab scatters them; on the second day only the youngest, Imam Ali, stands | 26:214 · امالی طوسی ص۵۸۱–۵۸۳ · تاریخ طبری ۲/۳۱۹ · ارشاد مفید ۱/۴۸–۵۰ · علل‌الشرایع ۱/۱۷۰ | Q+H | 6+ | |
-| 46 | خورشید در دست راست | "Even if they put the sun in my right hand…" | سیره ابن هشام ج۱ | T | 6+ | |
+| 46 | خورشید در دستِ راست | Quraysh press and threaten Hazrat Abu Talib; "if they put the sun in my right hand and the moon in my left…"; "by God, I will never forsake you" | سیره ابن هشام ۱/۲۶۴–۲۶۶ · مناقب ۱/۵۸ · مجمع‌البیان ۸/۷۲۶ · بحار ۳۵/۸۷ · کافی ۱/۴۴۸ | T | 6+ | |
 | 47 | مهاجران و پادشاه حبشه | Ja'far speaks before the just king; the king weeps at Sura Maryam | تفسیر قمی ج۱ ص۱۷۶–۱۷۸ · اعلام‌الوری ج۱ · سیره ابن هشام ج۱ · تهذیب ج۳ ص۱۸۶ · 19:25–26 · 5:83 | Q+T | 9+ | |
 | 48 | موریانه و پیمان‌نامه | Three or four hungry years in the valley; Abu Talib guards the Prophet by night; the termite eats the unjust pact and leaves only God's name | اعلام‌الوری ۱/۱۲۵–۱۲۹ · مناقب ۱/۶۳–۶۶ · احتجاج ۱/۲۱۵ · نهج‌البلاغه نامه ۹ · سیره ابن هشام ۱/۳۵۰ و ۳۷۴ | T | 9+ | |
 | 49 | سفر طائف | Stones, a vineyard, a bunch of grapes, and a prayer instead of anger | اعلام‌الوری ج۱ ص۱۳۳–۱۳۶ · مناقب ج۱ ص۶۸ · سیره ابن هشام ج۱ ص۴۱۹–۴۲۱ · 21:107 | T | 9+ | |
@@ -122,7 +122,7 @@
 | # | عنوان | What happens | Source | Type | Age | |
 |---|---|---|---|---|---|---|
 | 82 | وضوی پیرمرد | Hasan and Husayn teach an old man wudu without embarrassing him | مناقب ابن شهرآشوب ۳/۴۰۰ · بحار ۴۳/۳۱۹ (no chain) | T | 3+ | ★ |
-| 83 | مهمانِ بدزبان | A stranger from Sham insults Imam Hasan and is offered a home | مناقب ج۴ · بحار ج۴۳ | T | 6+ | |
+| 83 | مهمانِ بدزبان | A stranger from Sham speaks ill of Imam Hasan, who waits, greets him, and offers him food, clothing and a home | مناقب ۴/۱۹ · بحار ۴۳/۳۴۴ · الکامل (مبرّد) ۳/۶۱ · تاریخ دمشق ۱۳/۲۴۷ · کشف‌الغمّه ۱/۵۶۱ | T | 6+ | |
 | 84 | غلام و سگ | A servant shares his bread with a dog; Imam Hasan frees him and gives him the garden | بحار ج۴۳ ⚠ | T | 3+ | |
 | 85 | دستهٔ ریحان | A maid greets Imam Husayn with a bunch of basil and he frees her; "when greeted, answer with better" | 4:86 · کشف‌الغمّة ج۱ · نزهة‌الناظر · بحار ج۴۴ | H | 3+ | |
 | 86 | سفرهٔ فقیران | Imam Husayn sits down with poor men to share their bread, then invites them home | تفسیر عیاشی ۲/۲۵۷ (ذیل نحل ۲۳، no full chain) · بحار ۴۴/۱۸۹ | H | 3+ | |
