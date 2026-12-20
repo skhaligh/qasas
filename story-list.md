@@ -140,7 +140,7 @@
 | 92 | ظرف آب و سه جمله | A ewer slips from a servant's hand; three parts of one ayah | 3:134 · امالی صدوق مجلس ۳۶ · ارشاد مفید ۲/۱۴۶ | H | 3+ | |
 | 93 | خدمتکار ناشناس کاروان | Imam Sajjad travels with strangers so he may serve them | عیون اخبار الرضا ج۲ ص۱۴۵ · کافی ج۱ ص۴۶۷ · اقبال‌الاعمال | H | 6+ | |
 | 94 | سلام پیامبر | Old Jabir delivers a greeting he has kept for years, to the boy Baqir | کافی ج۱ ص۴۶۹ · امالی صدوق مجلس ۵۶ · رجال کشی | H | 6+ | |
-| 95 | امام باقر (ع) و مرد مسیحی | Answering mockery with calm | مناقب ج۴ · بحار ج۴۶ · داستان راستان | T | 6+ | |
+| 95 | امام باقر (ع) و مرد مسیحی | A man twists his title into "cow" and speaks ill of his mother; three calm answers; the caliph mocks the same name and Zayd replies | مناقب ۴/۲۰۷ · بحار ۴۶/۲۸۹ · کافی ۱/۴۶۹ · عیون‌الاخبار ۱/۳۱۲ · کافی ۲/۱۱۲ | T | 6+ | |
 | 96 | نان در شب بارانی | Imam Sadiq with a sack of bread on a rainy night (told by Mu'alla) | کافی ۴/۸–۹، ح ۳ | H | 6+ | |
 | 97 | سودِ زیادی | He refuses a profit made from other people's need | کافی ج۵ ص۱۶۱ و ۱۶۶ · تهذیب ج۷ · داستان راستان «بازار سیاه» | H | 9+ | |
 | 98 | «بنده است یا آزاد؟» | One sentence from Imam Kazim at a door changes Bishr's life | منهاج‌الکرامة (a later source) · داستان راستان | T | 6+ | |
@@ -148,7 +148,7 @@
 | 100 | همه سرِ یک سفره | Imam Reza eats at one cloth with every servant | کافی ۸/۲۳۰، ح ۲۹۶ · عیون اخبار الرضا ۲/۱۵۹ و ۲/۱۸۴ · کافی ۶/۲۹۸ | H | 3+ | |
 | 101 | کاروان نیشابور | On the way to Marw, the hadith scholars of Nishapur hold the bridle of Imam Reza’s mule; from his litter he tells the hadith of the fortress, “with its conditions” | امالی صدوق مجلس ۴۱ · عیون اخبار الرضا ج۲ · توحید صدوق · کافی ج۱ | H | 6+ | |
 | 112 | نماز عیدِ امام رضا (ع) | He goes out to the Eid prayer barefoot, as the Prophet did; the city weeps and Ma'mun turns him back (was R9) | کافی ۱/۴۸۸–۴۹۰ ح۷ (صحیح) · عیون اخبار الرضا ۲/۱۵۰ · ارشاد مفید ۲/۲۶۴ | H | 9+ | |
-| 102 | مرد ناشناس در حمام | A man asks a stranger in the bathhouse to scrub his back; it is the Imam | مناقب ج۴ · بحار ج۴۹ ⚠ | T | 6+ | |
+| 102 | مرد ناشناس در حمام | A man in the bathhouse tells a stranger "scrub me"; it is Imam Reza, who goes on scrubbing; joined with reports of his conduct | مناقب ۴/۳۶۲ · بحار ۴۹/۹۹ · کافی ۶/۵۰۳ · عیون ۲/۱۸۴ · کافی ۶/۲۹۸ · کافی ۲/۱۲۴ | T | 6+ | |
 | 103 | کودکی که فرار نکرد | The children run from the caliph's riders; young Jawad stays and explains why | مطالب‌السؤول ص ۳۰۴ · کشف‌الغمّة ۳/۱۳۵ · مناقب ۴/۳۸۸ (no chain, doubted; kept at the parent's request) | T | 3+ | ★ |
 | 111 | درِ بزرگ | Imam Reza's letter to his son: use the big door, carry gold and silver, give to whoever asks | کافی ۴/۴۳، ح ۵ (صحیح) · عیون اخبار الرضا ۲/۸ | H | 3+ | |
 | 104 | امام هادی (ع) و شیرها | The lions' enclosure | الخرائج و الجرائح · بحار ج۵۰ ⚠ | T | 6+ | |

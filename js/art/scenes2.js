@@ -1213,4 +1213,41 @@ export default function add(S, H) {
   S.ghl5 = () => L.sky('day') + L.sun(660, 90, 40) + L.cloud(190, 90, 1.1) + L.land(290, '#a9d0a0', 3, 22) + [100, 260, 420, 580, 740].map((x, i) => tree(x, 344, 1, P.leaf2, '#d4472a', 847 + i)).join('') + L.land(352, '#bfe0a8', 5, 10)
     + [170, 400, 630].map((x, i) => tree(x, 452, 1.7, i === 1 ? P.leaf3 : P.leaf2, i === 1 ? '#f0a030' : '#d4472a', 853 + i)).join('') + L.land(456, P.leaf2, 8, 8) + L.flock(400, 120, 857, 8, 120, 1) + L.dove(290, 474, 0.9) + dog(540, 482, 1.2);
   S.ghl6 = () => sofra() + L.loaf(300, 420, 1) + L.loaf(380, 440, 0.9) + L.bowl(470, 430, 0.9) + L.jug(540, 418, 0.8) + halfLoaf(600, 484, 0.9) + dog(700, 486, 1.2, true);
+
+  // ---------- 102. The stranger in the bathhouse ----------
+  // a town bathhouse from outside: low walls, three domes with glass roundels. Origin = middle of its base.
+  const hmHouse = (x, y, s = 1) => G(x, y, s, [-130, 0, 130].map((dx) => `<path d="M${dx - 64} -156 A64 64 0 0 1 ${dx + 64} -156Z" fill="#cdb088"/><circle cx="${dx - 26}" cy="-180" r="6" fill="#bfe6ee"/><circle cx="${dx}" cy="-198" r="6" fill="#bfe6ee"/><circle cx="${dx + 26}" cy="-180" r="6" fill="#bfe6ee"/>`).join('')
+    + `<rect x="-214" y="-150" width="428" height="150" fill="#dcc099"/><rect x="-220" y="-160" width="440" height="14" fill="#b98d5c"/><path d="M-44 0 v-76 a44 44 0 0 1 88 0 v76Z" fill="#a67c4e"/><path d="M-34 0 v-74 a34 34 0 0 1 68 0 v74Z" fill="#4a3226"/>`
+    + [-150, 150].map((dx) => `<path d="M${dx - 14} -70 v-22 a14 14 0 0 1 28 0 v22Z" fill="#6a4a3a"/>`).join(''));
+  const steam = (x, y, s = 1, op = 0.45) => G(x, y, s, `<g class="bob" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="${op}"><path d="M-24 0 q-14 -22 0 -44 q14 -22 0 -44"/><path d="M4 -8 q-14 -22 0 -44 q14 -22 0 -44"/><path d="M30 0 q-14 -22 0 -44 q14 -22 0 -44"/></g>`);
+  // inside the bathhouse: stone walls, arched alcoves, light falling from the roundels in the dome
+  const hmRoom = () => room('#c9b89a', '#9a8f80') + [130, 400, 670].map((x) => `<path d="M${x - 92} 392 v-170 a92 92 0 0 1 184 0 v170Z" fill="#b5a385"/>`).join('')
+    + [250, 400, 550].map((x) => `<circle cx="${x}" cy="34" r="13" fill="#fff3c4"/>` + Pth(`M${x - 13} 34 L${x + 13} 34 L${x + 74} 500 L${x - 74} 500Z`, '#fff3c4', 'opacity=".12"')).join('');
+  const lung = (x, y, s = 1, c = '#b5433a') => G(x, y, s, `<rect x="-52" y="-24" width="104" height="24" rx="7" fill="${c}"/><rect x="-52" y="-18" width="104" height="4" fill="#f1e2c0"/><rect x="-52" y="-9" width="104" height="4" fill="#f1e2c0"/>`);
+  // a plate of «جوزينج» (walnut-and-sugar sweets)
+  const jawz = (x, y, s = 1) => G(x, y, s, `<ellipse cx="0" cy="0" rx="70" ry="17" fill="${brass}"/><ellipse cx="0" cy="-4" rx="62" ry="13" fill="${P.gold}"/>`
+    + [[-34, -8], [0, -6], [34, -8], [-17, -20], [17, -20], [0, -33]].map(([dx, dy]) => `<path d="M${dx - 18} ${dy} l18 -9 l18 9 l-18 9Z" fill="#d9a85c"/><path d="M${dx - 18} ${dy} l18 9 l18 -9 v5 l-18 9 l-18 -9Z" fill="#b9803a"/><ellipse cx="${dx}" cy="${dy - 1}" rx="5" ry="3.5" fill="#7a4a2a"/>`).join(''));
+  S.hmm1 = () => L.sky('day') + L.sun(660, 90, 36) + L.cloud(190, 90, 1) + L.town(336, 1021, 8, [P.clay1, '#eedcb8', P.clay2], 0, 0, 800, 36, 70) + L.land(340, '#e6cf9f', 3, 6)
+    + steam(280, 250, 0.9, 0.5) + steam(540, 256, 0.8, 0.45) + hmHouse(400, 446, 1) + L.palm(90, 456, 170, 6) + L.palm(720, 458, 150, -8) + L.land(452, P.sand2, 6, 6) + L.steps(400, 492, 4, 0, -11, '#b89868', 1.2);
+  S.hmm2 = () => hmRoom() + E(400, 440, 240, 52, '#8d8a90') + E(400, 432, 222, 44, P.sea1) + `<path class="ripple" d="M300 430 q25 -8 50 0 q25 8 50 0 q25 -8 50 0 q25 8 50 0" stroke="#d8f0f4" stroke-width="2.5" fill="none"/>`
+    + steam(310, 400, 1, 0.5) + steam(500, 396, 1.1, 0.45) + L.bowl(130, 474, 1.1, brass, true) + L.jug(690, 470, 1.1, brass) + lung(640, 486, 0.8);
+  S.hmm3 = () => hmRoom() + L.glow(400, 330, 220, '#fff3c4', 0.4) + R(180, 430, 440, 30, '#8d8a90', 'rx="6"') + R(180, 430, 440, 8, '#a5a2a8', 'rx="4"') + L.bowl(400, 428, 1.7, brass, true)
+    + `<path class="ripple" d="M366 412 q17 -6 34 0 q17 6 34 0" stroke="#d8f0f4" stroke-width="2" fill="none"/>` + lung(250, 430, 0.9) + L.jug(560, 428, 1, brass) + steam(400, 380, 1, 0.5) + sandal(330, 486, -10) + sandal(380, 492, 8);
+  S.hmm4 = () => front() + openDoor(400, 434, 150, 250, 'day') + steam(400, 190, 1, 0.5) + windowArch(150, 300, 'day') + windowArch(650, 300, 'day')
+    + [[250, 470, -12], [292, 480, 6], [520, 466, 10], [562, 478, -8], [330, 452, 4], [470, 450, -6], [610, 462, 14], [200, 458, 8]].map(([x, y, r]) => sandal(x, y, r)).join('');
+  S.hmm5 = () => room('#4a4060', '#33294a') + windowArch(170, 230, 'night') + windowArch(630, 230, 'night') + hangLamp(400, 150, 60) + L.glow(400, 330, 240, '#ffcf6b', 0.3)
+    + mat(400, 474, 560, '#7a3d4a') + cushions([[180, 436, -8], [292, 420], [400, 414], [508, 420], [620, 436, 8]]);
+  S.hmm6 = () => sofra() + jawz(400, 426, 1.5) + L.loaf(250, 436, 0.8) + L.bowl(550, 432, 0.8) + L.jug(600, 404, 0.7);
+
+  // ---------- 95. Imam Baqir and the Christian man ----------
+  S.bqr1 = () => masjid() + niche(400, 392, 130, 210, '#b98d5c') + hangLamp(400, 120, 50) + mat(400, 486, 360, '#2f6f8b') + L.glow(400, 446, 130, '#fff3c4', 0.5) + scroll(330, 452, 1.2, -8) + scroll(472, 456, 1.1, 10);
+  S.bqr2 = () => L.sky('day') + L.sun(400, 110, 38, '#fff0a8') + L.town(400, 951, 4, [P.clay1, P.clay2], 0, 250, 550, 60, 110) + lane('#dcc099', '#cdb088', '#ecd9b0') + laneDoors(false)
+    + L.steps(270, 484, 4, 26, -8, '#a08060', 1.3) + L.steps(530, 452, 4, -26, 6, '#a08060', 1.3);
+  S.bqr3 = () => room('#cdb28a', '#a8865c') + R(0, 96, 800, 14, '#a67c4e') + windowArch(640, 230, 'day') + R(90, 250, 250, 10, P.wood2) + [130, 200, 270].map((x) => L.bowl(x, 250, 0.6, P.clay3, false)).join('') + L.jug(315, 250, 0.6)
+    + L.glow(300, 440, 110, '#ffb347', 0.45) + E(256, 480, 20, 13, '#7d7a80') + E(344, 480, 20, 13, '#6d6a70') + L.fire(300, 484, 0.7) + L.pot(300, 462, 1.5) + L.sticks(500, 478, 1) + L.loaf(620, 470, 1) + L.loaf(636, 456, 0.9);
+  S.bqr4 = () => L.sky('day') + L.sun(400, 130, 48, '#fff0a8') + L.glow(400, 130, 280, '#fff3c4', 0.5) + L.cloud(150, 110, 1) + L.cloud(660, 90, 0.9) + L.land(330, '#e6cf9f', 3, 14) + L.palm(110, 420, 190, 8) + L.palm(700, 424, 170, -8)
+    + L.land(420, P.sand2, 6, 8) + L.dove(320, 452, 1.4) + L.dove(480, 452, 1.4, '#dfe3e7', true) + L.grass(200, 470, 6, 16, 953) + L.grass(600, 474, 6, 16, 954);
+  S.bqr5 = () => room('#5a3f2e', '#3b2a22') + openDoor(400, 384, 180, 290, 'day') + Pth('M310 384 L490 384 L610 500 L190 500Z', '#f6e7c4', 'opacity=".22"') + L.flock(400, 230, 955, 4, 40, 0.8) + L.steps(400, 492, 4, 0, -24, '#f6e7c4', 1.2);
+  S.bqr6 = () => court() + hangLamp(200, 130, 60) + hangLamp(600, 130, 60) + throne(400, 378, 0.9);
+  S.bqr7 = () => majlis() + L.glow(400, 330, 200, '#fff3c4', 0.35) + mat(400, 474, 560, '#2f6f8b') + cushions([[180, 436, -8], [292, 420], [508, 420], [620, 436, 8]]) + cushions([[400, 404]], ['#7a3d4a']) + scroll(400, 452, 1, 0) + L.jug(720, 404, 0.8);
 }
