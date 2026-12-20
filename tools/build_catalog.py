@@ -56,6 +56,7 @@ READY = {
     81: ("The Five Under the Cloak", "kis1", 0),
     70: ("The Christian and the Armour", "zrh2", 0),
     46: ("The Sun in My Right Hand", "aft4", 0), 83: ("The Harsh-Tongued Guest", "shm5", 0),
+    72: ("The Oven and the Orphans", "tnr5", 0), 84: ("The Servant and the Dog", "ghl2", 0),
     89: ("Hazrat ʿAbbas and the Waterskin", "abs5", 0), 108: ("Abu Dharr, Alone in the Desert", "abz3", 0),
 }
 rows, group = [], None

@@ -101,7 +101,7 @@
 | 69 | غدیر خم | The caravans stop in the heat; the raised hand | 5:67 · 5:3 · ارشاد مفید ج۱ ص۱۷۴ · کافی ج۱ ص۲۸۷–۲۸۹ · کافی ج۴ ص۱۴۹ | Q+H | 6+ | |
 | 70 | مسیحی و زره | The caliph takes his claim to his own judge, has no witness, and the ruling goes against him; the man comes back, tells the truth, and is given the armour | الغارات ۱/۱۲۴ · بحار ۳۴/۳۱۶ · تاریخ دمشق ۴۲/۴۸۷ · نهج‌البلاغه نامهٔ ۴۶ · کافی ۷/۴۱۳ | T | 6+ | |
 | 71 | همسفر راه کوفه | He walks a non-Muslim fellow traveller part of his way: the right of a companion | کافی ج۲ ص۶۷۰ · قرب‌الاسناد · داستان راستان «مسلمان و کتابی» | H | 6+ | |
-| 72 | تنور و بچه‌های یتیم | He carries flour to a widow, bakes the bread and plays with her children | مناقب ابن شهرآشوب ج۲ · بحار ج۴۱ ⚠ | T | 6+ | |
+| 72 | تنور و بچه‌های یتیم | He carries a widow's water-skin, brings food, feeds her orphans while she bakes, and lights the oven; "taste, ʿAli…" | مناقب ۲/۱۱۵–۱۱۶ · بحار ۴۱/۵۲ · کشف‌الیقین ۱۱۵ · کافی ۱/۴۰۶ · کافی ۷/۵۱ | T | 6+ | |
 | 73 | برادر و آهن داغ | Aqil asks for more from the public treasury | نهج‌البلاغه خطبهٔ ۲۲۴ · امالی صدوق ح۹۸۸ · کافی ج۸ ص۱۸۲ | H | 9+ | |
 | 74 | دو پیراهن | He buys two shirts and gives the better one to Qanbar | الغارات ج۱ ص۱۰۵ · مکارم‌الاخلاق · امالی صدوق مجلس ۴۷ · کافی ج۸ | H | 3+ | |
 | 75 | بار هستهٔ خرما | "A hundred thousand palm trees, God willing"; the spring at Yanbu' given to travellers | کافی ۵/۷۴ ح ۶ · کافی ۷/۵۴ ح ۹ (صحیح) · کافی ۸/۱۶۵ · نهج‌البلاغه نامه ۲۴ | H | 3+ | |
@@ -123,7 +123,7 @@
 |---|---|---|---|---|---|---|
 | 82 | وضوی پیرمرد | Hasan and Husayn teach an old man wudu without embarrassing him | مناقب ابن شهرآشوب ۳/۴۰۰ · بحار ۴۳/۳۱۹ (no chain) | T | 3+ | ★ |
 | 83 | مهمانِ بدزبان | A stranger from Sham speaks ill of Imam Hasan, who waits, greets him, and offers him food, clothing and a home | مناقب ۴/۱۹ · بحار ۴۳/۳۴۴ · الکامل (مبرّد) ۳/۶۱ · تاریخ دمشق ۱۳/۲۴۷ · کشف‌الغمّه ۱/۵۶۱ | T | 6+ | |
-| 84 | غلام و سگ | A servant shares his bread with a dog; Imam Hasan frees him and gives him the garden | بحار ج۴۳ ⚠ | T | 3+ | |
+| 84 | غلام و سگ | A servant shares his bread with a dog; Imam Hasan frees him and gives him the garden; the Imam himself shares his meal with a dog | تاریخ بغداد ۶/۳۳ · تاریخ دمشق ۱۳/۲۴۶ · البدایة و النهایة ۸/۳۸ · بحار ۴۳/۳۵۲ · کافی ۴/۵۸ | T | 3+ | |
 | 85 | دستهٔ ریحان | A maid greets Imam Husayn with a bunch of basil and he frees her; "when greeted, answer with better" | 4:86 · کشف‌الغمّة ج۱ · نزهة‌الناظر · بحار ج۴۴ | H | 3+ | |
 | 86 | سفرهٔ فقیران | Imam Husayn sits down with poor men to share their bread, then invites them home | تفسیر عیاشی ۲/۲۵۷ (ذیل نحل ۲۳، no full chain) · بحار ۴۴/۱۸۹ | H | 3+ | |
 | 87 | آب برای لشکر تشنه | He gives water to the thousand riders sent to stop him, and to their horses; both sides pray behind him | ارشاد مفید ۲/۷۶–۸۰ · تاریخ طبری ۵/۴۰۰–۴۰۲ | T | 6+ | |

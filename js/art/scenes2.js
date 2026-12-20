@@ -1182,4 +1182,35 @@ export default function add(S, H) {
   S.aft4 = () => L.sky('night') + L.stars(464, 70, 250) + L.glow(170, 130, 90, '#dfe6ff', 0.35) + L.moon(170, 130, 44) + L.glow(640, 140, 250, '#ffd27a', 0.8) + L.sun(640, 140, 58, '#ffe08a') + makkaNight('#3a3358', '#2a2548', '#5a4a5e') + L.land(430, '#6a5560', 6, 8) + L.glow(400, 400, 170, '#fff3c4', 0.3) + kaaba(400, 446, 124, 128, true);
   S.aft5 = () => room('#cdb28a', '#a8865c') + R(0, 96, 800, 14, '#a67c4e') + windowArch(160, 230, 'day') + openDoor(610, 384, 140, 250, 'day') + L.glow(610, 300, 190, '#fff3c4', 0.5) + mat(250, 470, 300, '#7a3d4a') + cushions([[196, 424], [308, 428, 6]]) + L.steps(340, 436, 5, 46, -5, '#6a4a2e', 1.8) + L.steps(566, 452, 4, -46, 5, '#2f5f3a', 1.8);
   S.aft6 = () => L.sky('night') + L.stars(466, 110, 280) + L.moon(660, 90, 28) + makkaNight('#1a1c3e', '#141838', '#262148') + L.land(430, '#20224a', 6, 8) + kaaba(450, 444, 150, 156, true) + L.house(90, 456, 200, 116, '#2a2c5a', { win: true, lit: true, winAt: 0.5 }) + L.glow(190, 400, 130, '#ffcf6b', 0.4) + L.land(478, '#0f1230', 6, 6);
+
+  // ---------- 72. The oven and the orphans ----------
+  // a hand basket («زنبيل») with food in it. Origin = middle of its base.
+  const zanbil = (x, y, s = 1) => G(x, y, s, `<path d="M-36 -34 Q0 -100 36 -34" stroke="#a07a44" stroke-width="5" fill="none"/><path d="M-26 -34 q8 -16 20 -8 q8 -12 22 -2 q10 -6 14 10Z" fill="#e6c98a"/><circle cx="-12" cy="-40" r="7" fill="#7a3d2a"/><circle cx="12" cy="-42" r="7" fill="#8a4a30"/><path d="M-44 -34 Q-40 0 -30 0 L30 0 Q40 0 44 -34Z" fill="#c9a064"/><path d="M-42 -24 H42 M-38 -12 H38" stroke="#a07a44" stroke-width="3" fill="none"/><path d="M-44 -34 Q0 -24 44 -34" stroke="#8a6a3c" stroke-width="4" fill="none"/>`);
+  // the clay bread oven («التنور»), with its fire lit or not. Origin = middle of its base.
+  const tanur = (x, y, s = 1, lit = true) => G(x, y, s, `<path d="M-66 0 Q-78 -96 -34 -116 L34 -116 Q78 -96 66 0Z" fill="#b9805a"/><path d="M-66 0 Q-78 -96 -34 -116 L-20 -116 Q-56 -92 -46 0Z" fill="#c99470"/><ellipse cx="0" cy="-116" rx="34" ry="9" fill="#5a3422"/>`
+    + (lit ? `<ellipse cx="0" cy="-117" rx="26" ry="6" fill="#ffb347" opacity=".9"/><g class="flick"><path d="M-22 -116 C-30 -140 -12 -150 -8 -170 C0 -152 8 -160 6 -180 C22 -158 30 -140 22 -116Z" fill="#f08a2c"/><path d="M-10 -116 C-14 -130 -4 -138 0 -150 C6 -138 12 -130 10 -116Z" fill="#ffd27a"/></g>` : '')
+    + `<path d="M-16 0 v-22 a16 16 0 0 1 32 0 v22Z" fill="#3a2016"/>`);
+  const shutDoor = (x, y, w, h) => `<path d="M${x - w / 2 - 10} ${y} v${-h + w / 2} a${w / 2 + 10} ${w / 2 + 10} 0 0 1 ${w + 20} 0 v${h - w / 2}Z" fill="#a67c4e"/><path d="M${x - w / 2} ${y} v${-h + w / 2} a${w / 2} ${w / 2} 0 0 1 ${w} 0 v${h - w / 2}Z" fill="#6a4a2e"/><path d="M${x} ${y} v${-h}" stroke="#4a3220" stroke-width="3"/><circle cx="${x - 14}" cy="${y - h * 0.45}" r="6" fill="#c9a23a"/><circle cx="${x + 14}" cy="${y - h * 0.45}" r="6" fill="#c9a23a"/>`;
+  S.tnr1 = () => L.sky('day') + L.sun(400, 110, 38, '#fff0a8') + L.town(400, 721, 4, [P.clay1, P.clay2], 0, 250, 550, 60, 110) + lane('#dcc099', '#cdb088', '#ecd9b0') + laneDoors(false) + skin(330, 468, 1.6) + L.steps(420, 470, 6, 30, -11, '#a08060', 1.3);
+  S.tnr2 = () => L.sky('night') + L.stars(722, 90, 260) + L.moon(650, 90, 30) + L.town(330, 722, 9, ['#1a1c3e', '#20224a', '#262854'], 0.15, 0, 800, 40, 90) + L.land(334, '#141838', 3, 6) + L.house(250, 452, 240, 130, '#2a2c5a', { win: true, lit: true, winAt: 0.5 }) + L.glow(370, 396, 150, '#ffcf6b', 0.4) + L.land(474, '#0f1230', 6, 6) + zanbil(580, 478, 1.1);
+  S.tnr3 = () => front() + shutDoor(420, 434, 130, 230) + windowArch(180, 300, 'day') + zanbil(590, 470, 1.3) + L.steps(730, 480, 4, -30, -3, '#b89868', 1.3);
+  S.tnr4 = () => room('#cdb28a', '#a8865c') + R(0, 96, 800, 14, '#a67c4e') + windowArch(160, 230, 'day') + mat(300, 480, 380, '#7a3d4a') + L.bowl(210, 446, 1.3, P.clay3, false) + Pth('M165 418 Q210 384 255 418Z', '#f3e6c8')
+    + E(390, 448, 54, 13, '#b98d3a') + E(390, 444, 46, 10, P.gold) + [[-24, -2], [-8, -6], [8, -3], [22, -6], [0, -12]].map(([dx, dy]) => E(390 + dx, 442 + dy, 9, 5.5, '#5a2e1e')).join('')
+    + E(585, 470, 17, 12, '#7d7a80') + E(665, 470, 17, 12, '#6d6a70') + L.glow(625, 450, 80, '#ffb347', 0.4) + L.fire(625, 476, 0.55) + L.pot(625, 458, 1.1);
+  S.tnr5 = () => room('#5a4636', '#3b2a22') + L.glow(400, 300, 320, '#ffb347', 0.5) + tanur(400, 474, 1.9) + L.glow(400, 200, 130, '#ffd27a', 0.5) + L.sticks(640, 474, 1) + L.bowl(170, 462, 1.1, P.clay3, false) + Pth('M132 438 Q170 410 208 438Z', '#f3e6c8');
+  S.tnr6 = () => room('#dcc59c', '#b9976a') + R(0, 96, 800, 14, '#b98d5c') + openDoor(580, 384, 150, 260, 'day') + L.glow(580, 300, 200, '#fff3c4', 0.5) + L.glow(200, 330, 110, '#ffb347', 0.4) + tanur(200, 474, 1.25) + zanbil(370, 474, 1) + skin(490, 480, 1.1);
+
+  // ---------- 84. The servant and the dog ----------
+  const halfLoaf = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-34 0 A34 34 0 0 1 34 0Z" fill="#d9a85c"/><path d="M-26 -2 A26 26 0 0 1 26 -2Z" fill="#edc98a"/><path d="M-34 0 l8 -4 l8 5 l9 -5 l9 5 l9 -5 l9 5 l8 -4 l8 3Z" fill="#f6e2b4"/></g>`;
+  // a walled garden («حائط»): fruit trees behind a low clay wall
+  const orchard = (seed) => L.sky('day') + L.sun(130, 90, 38) + L.cloud(600, 90, 1) + L.land(300, '#a9c79a', 3, 20) + [90, 250, 410, 570, 730].map((x, i) => tree(x, 372, 1.15, i % 2 ? P.leaf3 : P.leaf2, i % 2 ? '#f0a030' : '#d4472a', seed + i)).join('')
+    + R(0, 340, 800, 50, '#d6b98a') + R(0, 334, 800, 10, '#c4a070') + L.land(396, '#cfe0b0', 6, 8);
+  S.ghl1 = () => orchard(841) + L.flock(430, 130, 842, 6, 90, 1) + L.loaf(310, 456, 1.2) + dog(500, 470, 1.6);
+  S.ghl2 = () => L.sky('day') + L.land(240, '#a9c79a', 3, 20) + tree(110, 340, 1.7, P.leaf2, '#d4472a', 843) + tree(700, 336, 1.6, P.leaf3, '#f0a030', 844) + L.land(350, '#cfe0b0', 6, 10) + L.glow(360, 430, 220, '#fff3c4', 0.5)
+    + halfLoaf(250, 462, 1.7, -8) + halfLoaf(400, 466, 1.7, 8) + dog(590, 474, 2.1);
+  S.ghl3 = () => orchard(845) + smallDoor(400, 392, 74, 112) + L.steps(430, 420, 6, 44, 10, '#9db08a', 1.4) + halfLoaf(190, 462, 1) + dog(280, 472, 1.3);
+  S.ghl4 = () => orchard(846) + openDoor(400, 392, 84, 122, 'day') + L.glow(400, 380, 150, '#fff3c4', 0.5) + L.steps(690, 478, 6, -44, -9, '#9db08a', 1.4) + dog(250, 472, 1.3);
+  S.ghl5 = () => L.sky('day') + L.sun(660, 90, 40) + L.cloud(190, 90, 1.1) + L.land(290, '#a9d0a0', 3, 22) + [100, 260, 420, 580, 740].map((x, i) => tree(x, 344, 1, P.leaf2, '#d4472a', 847 + i)).join('') + L.land(352, '#bfe0a8', 5, 10)
+    + [170, 400, 630].map((x, i) => tree(x, 452, 1.7, i === 1 ? P.leaf3 : P.leaf2, i === 1 ? '#f0a030' : '#d4472a', 853 + i)).join('') + L.land(456, P.leaf2, 8, 8) + L.flock(400, 120, 857, 8, 120, 1) + L.dove(290, 474, 0.9) + dog(540, 482, 1.2);
+  S.ghl6 = () => sofra() + L.loaf(300, 420, 1) + L.loaf(380, 440, 0.9) + L.bowl(470, 430, 0.9) + L.jug(540, 418, 0.8) + halfLoaf(600, 484, 0.9) + dog(700, 486, 1.2, true);
 }
