@@ -64,7 +64,7 @@
 |---|---|---|---|---|---|---|
 | 41 | کودکی در صحرا | Halima takes the orphan baby no one wanted; her milk, the old camel, the thin donkey and the flock are all blessed | سیره ابن هشام ۱/۱۶۲–۱۶۴ · الخرائج (بحار ۱۵/۳۳۱) · کافی ۲/۱۶۱ (خواهر شیری) | T | 3+ | |
 | 42 | محمدِ امین (ص) و سنگ سیاه | The tribes quarrel over the Black Stone; the Trustworthy solves it with a cloak | کافی ج۴ ص۲۱۷–۲۱۸ · سیره ابن هشام ج۱ | H | 6+ | |
-| 43 | حضرت خدیجه (س)، اولین یار | The honest young trader, the caravan, and the first to believe | سیره ابن هشام ج۱ | T | 6+ | |
+| 43 | حضرت خدیجه (س)، اولین یار | She entrusts her goods to the Trustworthy for the journey to Sham; Hazrat Abu Talib's address; the first woman to believe, who steadied him and gave her wealth; little Fatima's question | سیره ابن هشام ۱/۱۸۷–۱۸۹ و ۱/۲۴۰ · اعلام‌الوری ۱/۱۰۴ · کافی ۵/۳۷۴ · امالی طوسی ص۱۷۵ و ص۴۶۸ · امالی صدوق ص۲۲۲ | T | 6+ | |
 | 44 | کوه حرا | His yearly retreat on Mount Hira, and "Read!"; the first three to pray | 96:1–5 · نهج‌البلاغه خطبهٔ ۱۹۲ · تفسیر قمی ج۲ · اعلام‌الوری ج۱ · بحار ج۱۸ | Q+H | 6+ | |
 | 45 | دعوت خویشان | The meal for forty kinsmen; Abu Lahab scatters them; on the second day only the youngest, Imam Ali, stands | 26:214 · امالی طوسی ص۵۸۱–۵۸۳ · تاریخ طبری ۲/۳۱۹ · ارشاد مفید ۱/۴۸–۵۰ · علل‌الشرایع ۱/۱۷۰ | Q+H | 6+ | |
 | 46 | خورشید در دستِ راست | Quraysh press and threaten Hazrat Abu Talib; "if they put the sun in my right hand and the moon in my left…"; "by God, I will never forsake you" | سیره ابن هشام ۱/۲۶۴–۲۶۶ · مناقب ۱/۵۸ · مجمع‌البیان ۸/۷۲۶ · بحار ۳۵/۸۷ · کافی ۱/۴۴۸ | T | 6+ | |
@@ -75,7 +75,7 @@
 | 51 | شب هجرت | Ali sleeps in the Prophet's bed so he can leave safely | 8:30 · 2:207 · امالی طوسی مجلس ۱۶ · خصال ج۲ · تفسیر قمی ج۱ · کافی ج۸ ص۳۴۰ | Q+H | 6+ | |
 | 52 | غار ثور | "Do not be sad, God is with us"; the spider's web at the cave mouth | 9:40 · سیره ابن هشام ۱/۴۸۵ · web: مسند احمد ۳۲۵۱، تفسیر قمی ۱/۲۷۶ | Q+T | 3+ | ★ |
 | 53 | شتر و مسجد مدینه | He waits at Quba for Imam Ali; the camel chooses; he pays the orphans for the land; all build the mosque together | کافی ج۸ ص۳۳۹ · اعلام‌الوری ج۱ · کافی ج۳ ص۲۹۵ | H | 3+ | |
-| 54 | پیمان برادری | Every migrant gets a brother in Madina; the Prophet chooses Ali | سیره ابن هشام ج۲ | T | 6+ | |
+| 54 | پیمان برادری | Every Migrant gets a brother in Madina; the Helpers share palms, houses and food; Imam Ali is left to the end: "you are my brother in this world and the next" | 59:8–9 · 49:10 · سیره ابن هشام ۱/۵۰۴–۵۰۷ · تفسیر قمی ۲/۱۰۹ · امالی طوسی ص۵۸۷ · کنزالفوائد ۱/۲۸۲ · کافی ۲/۱۶۶ | Q+T | 6+ | |
 | 55 | تیراندازان کوه اُحُد | Fifty archers at the mouth of the pass; "whether we win or lose, do not move"; they leave for the spoils and victory turns; Imam Ali stays | 3:152–155 · تفسیر قمی ۱/۱۱۰–۱۲۴ · علل‌الشرایع ۱/۷ · کافی ۸/۱۱۰ و ۸/۳۱۸ · مجمع‌البیان ۲/۸۲۴ | Q+H | 9+ | |
 | 56 | کندن خندق | The Prophet digs and carries earth with everyone, hungry like them; Jabir's small meal feeds the whole trench (Salman's idea left out: no sound chain) | 33:9–11, 21–22, 25 · صحیح بخاری ۴۰۹۹–۴۱۰۴، ۴۱۰۶، ۶۶۲۰ | Q+H | 6+ | |
 | 57 | ستون حنّانه | The palm trunk that cried when he moved to the minbar | الخرائج ج۱ · اعلام‌الوری ج۱ · مناقب ج۱ · تفسیر منسوب به امام عسکری (ع) · صحیح بخاری (مناقب) | H | 3+ | |

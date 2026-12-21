@@ -1250,4 +1250,45 @@ export default function add(S, H) {
   S.bqr5 = () => room('#5a3f2e', '#3b2a22') + openDoor(400, 384, 180, 290, 'day') + Pth('M310 384 L490 384 L610 500 L190 500Z', '#f6e7c4', 'opacity=".22"') + L.flock(400, 230, 955, 4, 40, 0.8) + L.steps(400, 492, 4, 0, -24, '#f6e7c4', 1.2);
   S.bqr6 = () => court() + hangLamp(200, 130, 60) + hangLamp(600, 130, 60) + throne(400, 378, 0.9);
   S.bqr7 = () => majlis() + L.glow(400, 330, 200, '#fff3c4', 0.35) + mat(400, 474, 560, '#2f6f8b') + cushions([[180, 436, -8], [292, 420], [508, 420], [620, 436, 8]]) + cushions([[400, 404]], ['#7a3d4a']) + scroll(400, 452, 1, 0) + L.jug(720, 404, 0.8);
+
+  // ---------- 43. Lady Khadija, the first to stand by him ----------
+  const bale = (x, y, s = 1, c = '#a34a3a', band = '#e6c98a') => G(x, y, s, `<rect x="-40" y="-46" width="80" height="46" rx="10" fill="${c}"/><rect x="-40" y="-46" width="80" height="12" rx="6" fill="#ffffff" opacity=".12"/><rect x="-22" y="-46" width="6" height="46" fill="${band}"/><rect x="16" y="-46" width="6" height="46" fill="${band}"/>`);
+  const loaded = (x, y, s = 1, c = '#a34a3a', kneel = false) => L.camel(x, y, s, '#a9824f', kneel) + bale(x - 2 * s, y - (kneel ? 36 : 58) * s, s * 0.5, c);
+  const cellTower = (x, y, s = 1) => G(x, y, s, `<rect x="-46" y="-150" width="92" height="150" fill="#cdb79a"/><rect x="-46" y="-150" width="22" height="150" fill="#dcc8ac"/><path d="M-56 -150 Q0 -214 56 -150Z" fill="#a8866a"/><path d="M-14 -62 v-34 a14 14 0 0 1 28 0 v34Z" fill="#3b2a22"/><circle cx="0" cy="-76" r="5" fill="#ffcf6b"/><path d="M-18 0 v-34 a18 18 0 0 1 36 0 v34Z" fill="#5a3f2e"/>` + [[-30, -120], [22, -128], [-8, -24], [30, -40]].map(([a, b]) => `<rect x="${a}" y="${b}" width="14" height="7" rx="2" fill="#b9a184"/>`).join(''));
+  const makka = (sun = 650) => L.sky('day') + L.sun(sun, 90, 36) + valley() + L.town(372, 431, 7, [P.clay1, P.clay2, P.clay3], 0, 0, 800, 36, 76) + L.land(404, P.sand3, 6, 8);
+  S.khd1 = () => makka() + L.house(40, 470, 250, 150, '#e3c99c', { win: true, winAt: 0.72, doorAt: 0.3 })
+    + bale(380, 476, 1.1) + bale(470, 478, 1.1, '#2f6f8b') + bale(424, 432, 1.05, '#8a6a2a') + L.sack(560, 478, 1.1) + L.sack(612, 482, 1, '#a98a5b') + L.jug(680, 480, 1) + L.jug(722, 484, 0.85, P.clay2) + chest(330, 484, 0.8);
+  S.khd2 = () => L.sky('day') + L.sun(660, 90, 40) + L.cloud(180, 90, 1) + L.peaks(300, '#c9a98a', 432, 5, 80) + L.land(316, '#e6cf9f', 3, 12)
+    + [0, 1, 2].map((i) => loaded(400 + i * 92, 338 - i * 3, 0.72, ['#a34a3a', '#2f6f8b', '#5a7a4a'][i])).join('')
+    + L.land(392, P.sand2, 6, 8) + cellTower(704, 430, 1) + E(250, 452, 150, 20, '#8a7a5a', 'opacity=".35"') + tree(250, 452, 1.9, P.leaf2, null, 433)
+    + L.grass(120, 470, 5, 16, 434) + L.grass(420, 474, 5, 14, 435);
+  S.khd3 = () => bazaar() + scales(400, 470, 0.95, 0) + bale(160, 478, 1.1) + bale(238, 480, 1.1, '#2f6f8b') + bale(198, 434, 1.05, '#8a6a2a') + bale(590, 478, 1.1, '#5a7a4a') + bale(668, 480, 1.1) + bale(628, 434, 1.05, '#2f6f8b')
+    + [[330, 484], [346, 480], [362, 486], [440, 484], [456, 480], [472, 486]].map(([x, y]) => coin(x, y)).join('');
+  S.khd4 = () => L.sky('night') + L.stars(436, 60, 260) + L.moon(140, 90, 28) + L.peaks(330, '#141838', 437, 5, 70) + L.town(360, 438, 7, ['#2a2853', '#34315f', '#262148'], 0.4, 0, 800, 36, 70) + L.land(392, '#1b1838', 4, 8)
+    + L.glow(400, 330, 170, '#ffcf6b', 0.35) + L.house(280, 468, 240, 170, '#3d3766', { win: true, lit: true, winAt: 0.7, doorAt: 0.3 }) + L.lamp(560, 470, 1.2)
+    + L.steps(700, 486, 5, -30, -3, '#6a6590', 1.2);
+  S.khd5 = () => L.sky('day') + L.sun(130, 90, 38) + L.cloud(600, 90, 1) + valley() + L.land(410, P.sand3, 6, 8) + kaaba(400, 404, 150, 150, true)
+    + mat(400, 492, 620, '#7a3d4a') + cushions([[170, 462, -8], [260, 452], [540, 452], [630, 462, 8]]) + tray(400, 464, 0.8) + L.jug(700, 452, 0.8);
+  S.khd6 = () => room('#3a3050', '#2a2238') + windowArch(660, 240, 'night') + hangLamp(400, 110, 60) + L.glow(400, 330, 220, '#ffcf6b', 0.3)
+    + smat(400, 420, 0.8, '#2f6f8b') + smat(300, 486, 0.95, '#7a3d4a') + smat(520, 486, 0.95, '#5a7a4a');
+  S.khd7 = () => L.sky('night') + L.stars(439, 80, 300) + L.glow(400, 130, 170, '#fff6d8', 0.6) + bigStar(400, 130, 4, 0) + [[300, 180], [500, 180], [350, 90], [450, 90]].map(([x, y], i) => bigStar(x, y, 1.3, i + 1)).join('')
+    + nightHills() + L.glow(400, 440, 90, '#ffcf6b', 0.35) + L.house(330, 474, 140, 86, '#2f2b55', { win: true, lit: true, winAt: 0.7, doorAt: 0.3 });
+  // ---------- 54. The pact of brotherhood ----------
+  const madina = (sun = 400) => L.sky('day') + L.sun(sun, 100, 40) + L.cloud(160, 90, 0.9) + L.town(310, 541, 9, [P.clay1, '#eedcb8', P.clay2], 0, 0, 800, 34, 70) + [40, 130, 670, 760].map((x, i) => L.palm(x, 314, 100, i % 2 ? 5 : -5)).join('') + L.land(316, P.sand1, 3, 6);
+  const dates = (x, y, s = 1) => G(x, y, s, [[-8, 0], [0, 6], [8, 0], [-4, 12], [4, 12], [0, 20]].map(([a, b]) => `<ellipse cx="${a}" cy="${b}" rx="5" ry="7" fill="#8a4a20"/>`).join(''));
+  const keyS = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><circle cx="-34" cy="0" r="15" fill="none" stroke="${P.gold}" stroke-width="8"/><rect x="-20" y="-4" width="66" height="8" rx="3" fill="${P.gold}"/><rect x="28" y="2" width="7" height="14" fill="${P.gold}"/><rect x="40" y="2" width="6" height="10" fill="${P.gold}"/></g>`;
+  S.ukh1 = () => madina(620) + Pth('M330 500 Q380 400 400 318 Q420 400 470 500Z', '#ecd9b0') + L.steps(396, 486, 7, 2, -22, '#b99a6b', 1.3) + L.steps(424, 476, 6, -2, -22, '#b99a6b', 1.2)
+    + bale(180, 478, 0.9, '#8a6a2a') + L.sack(236, 482, 0.9) + staff(150, 480, 120, -12) + L.sack(620, 480, 0.9, '#a98a5b') + L.jug(664, 484, 0.8);
+  S.ukh2 = () => madina() + mat(400, 498, 700, '#cdb07a')
+    + cushions([[120, 444, -6], [196, 444, 6], [330, 432, -6], [406, 432, 6], [540, 444, -6], [616, 444, 6], [224, 484, -6], [300, 484, 6], [470, 484, -6], [546, 484, 6]], ['#7a3d4a', '#7a3d4a', '#2f6f8b', '#2f6f8b', '#5a7a4a', '#5a7a4a', '#8a6a2a', '#8a6a2a', '#6a2f6e', '#6a2f6e'])
+    + L.dove(676, 474, 1.1) + L.dove(726, 480, 1, '#dfe3e7', true);
+  S.ukh3 = () => L.sky('day') + L.sun(130, 90, 38) + L.cloud(600, 90, 1) + L.land(300, '#a9c79a', 3, 20) + [90, 250, 410, 570, 730].map((x, i) => L.palm(x, 380, 190 + (i % 2) * 24, i % 2 ? 8 : -8) + dates(x + (i % 2 ? 22 : -4), 380 - 176 - (i % 2) * 24, 1.3)).join('')
+    + L.land(396, '#8fb37a', 5, 10) + zanbil(300, 478, 1.2) + zanbil(480, 480, 1.2) + L.grass(120, 480, 6, 18, 542) + L.grass(660, 482, 6, 18, 543);
+  S.ukh4 = () => L.sky('night') + L.stars(544, 60, 260) + L.moon(660, 90, 28) + L.town(340, 545, 8, ['#2a2853', '#34315f', '#262148'], 0.6, 0, 800, 34, 70) + L.palm(70, 352, 110, 6, '#0d0f24', '#0d0f24') + L.palm(730, 352, 100, -6, '#0d0f24', '#0d0f24') + L.land(352, '#1b1838', 4, 8)
+    + L.glow(400, 440, 190, '#ffb347', 0.4) + mat(400, 498, 520, '#5a3f4e') + L.fire(400, 430, 0.8) + L.pot(400, 410, 1.2)
+    + L.bowl(250, 470, 0.9, P.clay3, false) + L.bowl(320, 478, 0.9, P.clay3, false) + L.bowl(480, 478, 0.9, P.clay3, false) + L.bowl(550, 470, 0.9, P.clay3, false) + halfLoaf(214, 486, 1, -8) + halfLoaf(590, 486, 1, 8);
+  S.ukh5 = () => masjid() + niche(400, 392, 130, 210, '#b98d5c') + hangLamp(400, 120, 50) + L.glow(400, 440, 170, '#fff3c4', 0.55) + smat(318, 478, 0.9, '#2f6f8b') + smat(482, 478, 0.9, '#2f6f8b');
+  S.ukh6 = () => L.sky('night') + L.stars(546, 70, 280) + L.moon(400, 90, 30) + L.peaks(340, '#141838', 547, 5, 60) + L.land(372, '#1b1838', 4, 8)
+    + L.glow(250, 400, 110, '#ffcf6b', 0.3) + L.glow(550, 400, 110, '#ffcf6b', 0.3) + L.house(150, 462, 200, 120, '#3d3766', { win: true, lit: true, winAt: 0.3, doorAt: 0.72 }) + L.house(450, 462, 200, 120, '#34315f', { win: true, lit: true, winAt: 0.7, doorAt: 0.28 })
+    + L.palm(400, 462, 150, 0, '#0d0f24', '#0d0f24') + Pth('M300 462 Q400 500 500 462 L500 472 Q400 512 300 472Z', '#6a6590', 'opacity=".5"') + keyS(400, 486, 0.6, -10);
 }
