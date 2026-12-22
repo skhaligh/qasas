@@ -130,7 +130,7 @@
 | 88 | بازگشت حُر | "I see myself between Paradise and the Fire"; the commander who crossed over on the morning of Ashura | ارشاد مفید ۲/۹۹–۱۰۴ · تاریخ طبری ۵/۴۲۷–۴۲۸ · لهوف | T | 9+ | |
 | 113 | نمازِ ظهرِ عاشورا | One night's delay asked only for prayer; at noon in the battle: "this is the beginning of its time" | ارشاد مفید ۲/۹۰–۱۰۵ · تاریخ طبری ۵/۴۳۹ · لهوف · بحار ۴۵/۲۱ | T | 9+ | |
 | 89 | حضرت عباس (ع) و مشک آب | The standard-bearer called al-Saqqa: the night water party, the safe-conduct refused, "to live on after you?", his stand by the Euphrates, and Imam Sajjad's words about him | ارشاد مفید ۲/۸۹–۱۱۰ · تاریخ طبری ۵/۴۱۲ · مقاتل‌الطالبیین ص۸۹ · خصال ۱/۶۸ · کامل‌الزیارات ص۲۶۹ | T | 9+ | |
-| 90 | حضرت زینب (س)، بانوی صبر | "I saw nothing but beauty" | لهوف · بحار ج۴۵ | T | 9+ | |
+| 90 | حضرت زینب (س)، بانوی صبر | Patient and brave after Ashura: her brother's counsel, Kufa, "I saw nothing but beauty", the road home | طبری ۵/۴۲۰ و ۴۵۷ و ۴۶۲ · ارشاد ۲/۱۱۵–۱۱۷ · امالیِ مفید ص ۳۲۱ · لهوف ص ۲۰۱ و ۲۱۸ | T | 9+ | |
 
 ### The other Imams (ع)
 
@@ -143,7 +143,7 @@
 | 95 | امام باقر (ع) و مرد مسیحی | A man twists his title into "cow" and speaks ill of his mother; three calm answers; the caliph mocks the same name and Zayd replies | مناقب ۴/۲۰۷ · بحار ۴۶/۲۸۹ · کافی ۱/۴۶۹ · عیون‌الاخبار ۱/۳۱۲ · کافی ۲/۱۱۲ | T | 6+ | |
 | 96 | نان در شب بارانی | Imam Sadiq with a sack of bread on a rainy night (told by Mu'alla) | کافی ۴/۸–۹، ح ۳ | H | 6+ | |
 | 97 | سودِ زیادی | He refuses a profit made from other people's need | کافی ج۵ ص۱۶۱ و ۱۶۶ · تهذیب ج۷ · داستان راستان «بازار سیاه» | H | 9+ | |
-| 98 | «بنده است یا آزاد؟» | One sentence from Imam Kazim at a door changes Bishr's life | منهاج‌الکرامة (a later source) · داستان راستان | T | 6+ | |
+| 98 | «بنده است یا آزاد؟» | One sentence from Imam Kazim at a door turns Bishr back; three hadiths on repentance | منهاج‌الکرامة ص ۵۹ (بی‌سند) · کافی ۲/۴۳۰، ۴۳۵، ۴۵۳ · تاریخ بغداد ۷/۵۴۵ | T | 6+ | |
 | 99 | مزرعه مرد بدزبان | Imam Kazim visits the farm of a man who insults him | ارشاد مفید ج۲ ص۲۳۳ · تاریخ بغداد ج۱۳ · بحار ج۴۸ · کافی ج۲ ص۱۰۷–۱۰۹ | T | 6+ | |
 | 100 | همه سرِ یک سفره | Imam Reza eats at one cloth with every servant | کافی ۸/۲۳۰، ح ۲۹۶ · عیون اخبار الرضا ۲/۱۵۹ و ۲/۱۸۴ · کافی ۶/۲۹۸ | H | 3+ | |
 | 101 | کاروان نیشابور | On the way to Marw, the hadith scholars of Nishapur hold the bridle of Imam Reza’s mule; from his litter he tells the hadith of the fortress, “with its conditions” | امالی صدوق مجلس ۴۱ · عیون اخبار الرضا ج۲ · توحید صدوق · کافی ج۱ | H | 6+ | |
@@ -151,7 +151,7 @@
 | 102 | مرد ناشناس در حمام | A man in the bathhouse tells a stranger "scrub me"; it is Imam Reza, who goes on scrubbing; joined with reports of his conduct | مناقب ۴/۳۶۲ · بحار ۴۹/۹۹ · کافی ۶/۵۰۳ · عیون ۲/۱۸۴ · کافی ۶/۲۹۸ · کافی ۲/۱۲۴ | T | 6+ | |
 | 103 | کودکی که فرار نکرد | The children run from the caliph's riders; young Jawad stays and explains why | مطالب‌السؤول ص ۳۰۴ · کشف‌الغمّة ۳/۱۳۵ · مناقب ۴/۳۸۸ (no chain, doubted; kept at the parent's request) | T | 3+ | ★ |
 | 111 | درِ بزرگ | Imam Reza's letter to his son: use the big door, carry gold and silver, give to whoever asks | کافی ۴/۴۳، ح ۵ (صحیح) · عیون اخبار الرضا ۲/۸ | H | 3+ | |
-| 104 | امام هادی (ع) و شیرها | The lions' enclosure | الخرائج و الجرائح · بحار ج۵۰ ⚠ | T | 6+ | |
+| 104 | امام هادی (ع) و شیرها | The false "Zaynab", the six lions and the ladder | الخرائج و الجرائح ۱/۴۰۴–۴۰۶ (بی‌سند) · مروج‌الذهب ۴/۱۳۸ | T | 6+ | |
 | 105 | زندانبان‌ها | The worst guards turn to prayer; the most hostile is humbled in a day; among the beasts he stands praying; he never says a word to them | کافی ۱/۵۰۸، ۵۱۲، ۵۱۳ · ارشاد مفید ۲/۳۲۹–۳۳۵ · اعلام‌الوری ۲/۱۴۰ | H | 9+ | |
 | 106 | نماز کودک | Three signs; the child pulls his uncle's cloak and leads his father's funeral prayer | کمال‌الدین صدوق ۲/۴۷۵–۴۷۶ (found written, no connected chain) · کافی ۱/۵۰۵ | T | 6+ | |
 

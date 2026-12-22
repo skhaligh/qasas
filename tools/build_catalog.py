@@ -59,6 +59,7 @@ READY = {
     72: ("The Oven and the Orphans", "tnr5", 0), 84: ("The Servant and the Dog", "ghl2", 0),
     95: ("Imam Baqir and the Christian Man", "bqr4", 0), 102: ("The Stranger in the Bathhouse", "hmm2", 0),
     43: ("Lady Khadija, the First to Stand by Him", "khd2", 0), 54: ("The Pact of Brotherhood", "ukh5", 0),
+    90: ("Lady Zaynab, the Lady of Patience", "znb3", 0), 98: ("A Servant or a Free Man?", "bsh4", 0), 104: ("Imam Hadi and the Lions", "hdi5", 0),
     89: ("Hazrat ʿAbbas and the Waterskin", "abs5", 0), 108: ("Abu Dharr, Alone in the Desert", "abz3", 0),
 }
 rows, group = [], None
