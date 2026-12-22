@@ -116,7 +116,7 @@
 | 79 | گردنبند پربرکت | One necklace feeds a hungry man, clothes him, frees a slave, and comes home | بشارة‌المصطفی ص۱۳۷–۱۳۹ · بحار ج۴۳ | H | 6+ | |
 | 80 | هدیه‌ای بهتر از خدمتکار | Tired hands from the mill; the Prophet's gift of the tasbih | من لا یحضره الفقیه ج۱ ص۳۲۰ · علل‌الشرایع ج۲ · کافی ج۳ ص۳۴۲ | H | 6+ | |
 | 81 | زیر یک عبا | The five under the cloak | 33:33 · کافی ج۱ ص۲۸۶–۲۸۸ | Q+H | 6+ | |
-| 115 | روزِ مباهله | The Christians of Najran come to Madina and are left to pray in the mosque; the verses about Jesus and the call to mubahala; the Prophet comes with only Imam Ali, Lady Fatima, Imam Hasan and Imam Husayn; Najran draws back and makes peace | 3:59–61 · تفسیر قمی ۱/۱۰۴ · صحیح مسلم ۴/۱۸۷۱ · ارشاد ۱/۱۶۸ · فتوح‌البلدان ۱/۷۲ | Q+H | 9+ | |
+| 115 | روزِ مباهله | The Christians of Najran come to Madina and are left to pray in the mosque; the verses about Jesus and the call to mubahala; the Prophet comes with only Imam Ali, Lady Fatima, Imam Hasan and Imam Husayn; Najran draws back and makes peace | 3:59–61 · تفسیر قمی ۱/۱۰۴ · صحیح مسلم ۴/۱۸۷۱ · ارشاد ۱/۱۶۸ | Q+H | 9+ | |
 
 ### Imam Hasan (ع), Imam Husayn (ع) and Karbala
 
