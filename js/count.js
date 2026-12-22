@@ -3,9 +3,10 @@
 // (language, short/full, a star count, the site that linked here). Never names, ages, notes or audio.
 // The counter is a separate service, so it does not depend on the address this site is served from.
 import { Store } from './store.js';
+import { NATIVE } from './native.js';
 
 const API = 'https://api.noorestan.com/qasas/v1/track';
-const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
+const LOCAL = !NATIVE && ['localhost', '127.0.0.1'].includes(location.hostname);   // the Android app serves itself from localhost too
 const VID = 'qasas.vid', QUEUE = 'qasas.q', DEV = 'qasas.api';   // DEV: set to a local counter's address to test
 const ls = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* blocked */ } } };
 
@@ -17,7 +18,7 @@ function visitor() {
 }
 const endpoint = () => ls.get(DEV) || (LOCAL ? null : API);
 const enabled = () => Store.d.set.count !== false && !navigator.webdriver && !!endpoint();
-const platform = () => (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true ? 'pwa' : 'web');
+const platform = () => (NATIVE ? 'android' : matchMedia('(display-mode: standalone)').matches || navigator.standalone === true ? 'pwa' : 'web');
 
 // Events that could not be sent (offline at bedtime is normal here) wait on the device and go out next time.
 const waiting = () => { try { return JSON.parse(ls.get(QUEUE)) || []; } catch (e) { return []; } };

@@ -4,6 +4,7 @@ import { CATALOG, GROUPS } from '../content/catalog.js';
 import { Store } from './store.js';
 import { Clips, Mic, Voice, toB64, fromB64 } from './rec.js';
 import { Count } from './count.js';
+import { NATIVE, Native } from './native.js';
 
 window.__qasas = 1;   // tells the page's fallback timer that the app has started
 // The app's own folder, wherever the site is hosted, and the story page this visit landed on (fa/4/, en/4/), if any.
@@ -76,6 +77,7 @@ function applyTheme() {
   document.documentElement.dataset.theme = night ? 'night' : 'day';
   document.documentElement.style.setProperty('--size', set().size);
   document.querySelector('meta[name=theme-color]').content = night ? '#0d1322' : '#f6efe2';
+  Native.bars(night);
   return night;
 }
 
@@ -360,6 +362,7 @@ function settings() {
 // ---------- router ----------
 let wake = null;
 async function keepAwake(on) {
+  Native.awake(on);
   try {
     if (on && 'wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); }
     else if (!on && wake) { await wake.release(); wake = null; }
@@ -516,7 +519,9 @@ const ACT = {
   recSend: async (el) => {
     const r = Store.d.recs.find((x) => x.id === el.dataset.id); if (!r) return; const pages = [];
     for (let i = 0; i < r.pages; i++) { const c = await Clips.get(`r:${r.id}:${i}`).catch(() => null); if (!c) { alert('صدای این قصه روی این دستگاه کامل نیست.'); return; } pages.push({ mime: c.mime, dur: c.dur, cues: c.cues || [], b64: toB64(c.buf) }); }
-    const file = new File([JSON.stringify({ app: 'qasas-voice', v: 1, meta: r, pages })], `qasas-voice-${r.story}-${r.id}.json`, { type: 'application/json' });
+    const name = `qasas-voice-${r.story}-${r.id}.json`, text = JSON.stringify({ app: 'qasas-voice', v: 1, meta: r, pages });
+    if (NATIVE) { try { await Native.saveFile(name, text); } catch (e) { alert('فایل ساخته نشد.'); } return; }
+    const file = new File([text], name, { type: 'application/json' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'قصص' }); return; } catch (e) { if (e.name === 'AbortError') return; } }
     const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   },
@@ -543,7 +548,11 @@ const ACT = {
   playNote: async (el) => { Voice.prime(); const clip = await Clips.get('n:' + el.dataset.id).catch(() => null); if (clip) Voice.play(clip); else alert('این صدا روی این دستگاه نیست.'); },
   kidAdd: () => { const n = app.querySelector('#newName').value.trim(), a = +app.querySelector('#newAge').value; if (!n || !a) return; Store.addKid(n, a); render(); },
   kidDel: (el) => { const k = Store.kid(el.dataset.id); if (k && confirm(`«${k.name}» از فهرست حذف شود؟ دفتر قصه‌ها می‌ماند.`)) { Store.removeKid(k.id); render(); } },
-  export: () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([Store.exportText()], { type: 'application/json' })); a.download = `qasas-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); },
+  export: async () => {
+    const name = `qasas-${new Date().toISOString().slice(0, 10)}.json`;
+    if (NATIVE) { try { await Native.saveFile(name, Store.exportText()); } catch (e) { alert('فایل ساخته نشد.'); } return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([Store.exportText()], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  },
 };
 function refreshNote() { const box = app.querySelector('.vnote'); if (box) box.innerHTML = noteCtl(); }
 const CHG = {
@@ -592,6 +601,13 @@ document.addEventListener('keydown', (e) => {
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && route.v === 'read') keepAwake(true); });
 window.addEventListener('hashchange', go);
+// Android's back button, in the app: close an open source sheet, then reader → the story's first page → the list; at the list the app steps aside.
+Native.onBack(() => {
+  if (route.v === 'read' && ui.sheet) { ui.sheet = null; render(); return true; }
+  if (route.v === 'home') return false;
+  location.hash = route.v === 'read' ? '#/s/' + route.id : '#/';
+  return true;
+});
 
 if ('serviceWorker' in navigator && !['localhost', '127.0.0.1'].includes(location.hostname)) {
   const hadWorker = !!navigator.serviceWorker.controller;
