@@ -1,6 +1,6 @@
 # Qasas — story list
 
-114 stories (110 in the first plan, plus «درِ بزرگ», added in batch 2). Tell me changes by number ("drop 39", "swap 47 for R3", "make 14 6+").
+115 stories (110 in the first plan; «درِ بزرگ», three prayer stories and «روزِ مباهله» were added later). Tell me changes by number ("drop 39", "swap 47 for R3", "make 14 6+").
 
 **How to read the table**
 
@@ -116,6 +116,7 @@
 | 79 | گردنبند پربرکت | One necklace feeds a hungry man, clothes him, frees a slave, and comes home | بشارة‌المصطفی ص۱۳۷–۱۳۹ · بحار ج۴۳ | H | 6+ | |
 | 80 | هدیه‌ای بهتر از خدمتکار | Tired hands from the mill; the Prophet's gift of the tasbih | من لا یحضره الفقیه ج۱ ص۳۲۰ · علل‌الشرایع ج۲ · کافی ج۳ ص۳۴۲ | H | 6+ | |
 | 81 | زیر یک عبا | The five under the cloak | 33:33 · کافی ج۱ ص۲۸۶–۲۸۸ | Q+H | 6+ | |
+| 115 | روزِ مباهله | The Christians of Najran come to Madina and are left to pray in the mosque; the verses about Jesus and the call to mubahala; the Prophet comes with only Imam Ali, Lady Fatima, Imam Hasan and Imam Husayn; Najran draws back and makes peace | 3:59–61 · تفسیر قمی ۱/۱۰۴ · صحیح مسلم ۴/۱۸۷۱ · ارشاد ۱/۱۶۸ · فتوح‌البلدان ۱/۷۲ | Q+H | 9+ | |
 
 ### Imam Hasan (ع), Imam Husayn (ع) and Karbala
 
@@ -175,7 +176,7 @@
 | R3 | درخت خرمای سَمُره («لا ضرر») | کافی ج۵ | 9+ |
 | R4 | مردی که کمک خواست | کافی ج۲ · داستان راستان | 6+ |
 | R5 | نماز کوتاه برای گریه کودک | کافی ج۶ | 3+ |
-| R6 | مباهله | 3:61 | 9+ |
+| R6 | مباهله (now story 115) | 3:61 | 9+ |
 | R7 | هشام و فرزدق | مناقب · داستان راستان | 9+ |
 | R8 | عرق کار (امام کاظم در مزرعه) | کافی ج۵ · داستان راستان | 3+ |
 | R9 | نماز عید امام رضا (now story 112) | عیون اخبار الرضا · ارشاد | 9+ |

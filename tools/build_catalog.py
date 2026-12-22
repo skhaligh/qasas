@@ -61,6 +61,8 @@ READY = {
     43: ("Lady Khadija, the First to Stand by Him", "khd2", 0), 54: ("The Pact of Brotherhood", "ukh5", 0),
     90: ("Lady Zaynab, the Lady of Patience", "znb3", 0), 98: ("A Servant or a Free Man?", "bsh4", 0), 104: ("Imam Hadi and the Lions", "hdi5", 0),
     89: ("Hazrat ʿAbbas and the Waterskin", "abs5", 0), 108: ("Abu Dharr, Alone in the Desert", "abz3", 0),
+    # added on request after the first 114
+    115: ("The Day of Mubahala", "mbh6", 0),
 }
 rows, group = [], None
 for line in open(os.path.join(root, "story-list.md"), encoding="utf-8"):
@@ -77,7 +79,7 @@ for line in open(os.path.join(root, "story-list.md"), encoding="utf-8"):
             if READY[i][0]: r["en"] = READY[i][0]
             if READY[i][2]: r["caution"] = 1
         rows.append(r)
-assert len(rows) == 114, len(rows)
+assert len(rows) == 115, len(rows)
 groups = {"A": {"fa": "قرآن و پیامبران", "en": "Qur'an and the prophets"}, "B": {"fa": "پیامبر (ص)", "en": "The Prophet"},
           "C": {"fa": "اهل بیت (ع)", "en": "Ahl al-Bayt"}, "D": {"fa": "یاران و حکیمان", "en": "Companions and the wise"}}
 with open(os.path.join(root, "content", "catalog.js"), "w", encoding="utf-8") as f:
